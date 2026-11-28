@@ -10,10 +10,6 @@ sidebar_label: Integración con Joomla
 
 Esta guía cubre el componente plugNmeet para Joomla. Ofrece las mismas funciones completas que los plugins de WordPress y Moodle: control total de salas, grabaciones con fusión, artefactos con exportación de analíticas y acceso basado en permisos de Joomla, todo dentro de su sitio.
 
-:::info Disponibilidad del Agente de IA
-El Agente de IA de plugNmeet (un asistente de voz y pizarra 1 a 1) ya está disponible a través de la API de plugNmeet. Las próximas actualizaciones de la extensión de Joomla añadirán controles directos para él. Consulte la [descripción general del Agente de IA](/docs/ai-agent/overview) y la [guía para desarrolladores y de la API](/docs/ai-agent/developer-guide).
-:::
-
 ---
 
 ## 1. Funciones principales de la integración con Joomla
@@ -87,7 +83,7 @@ El formulario de sala incluye estas pestañas:
 - **Máximo de participantes:** `0` para ilimitado.
 
 **Funciones de Sala**
-Opciones principales: cámaras web, silenciar al entrar, compartir pantalla, ver otras cámaras o la lista de usuarios, solo cámaras de administradores, analíticas, fondo virtual, levantar la mano, reacciones, generar ID de usuario y duración de la sala (minutos, `0` = sin límite). **El moderador entra primero:** si se activa, los asistentes ven «la reunión aún no ha comenzado» hasta que entra un moderador; es distinto de la Sala de Espera, donde sí pueden esperar dentro.
+Opciones principales: cámaras web, silenciar al entrar, compartir pantalla, ver otras cámaras o la lista de usuarios, solo cámaras de administradores, analíticas, fondo virtual, levantar la mano, reacciones, generar identificadores de usuario y duración de la sala (minutos, `0` = sin límite). **El moderador entra primero:** si se activa, los asistentes ven «la reunión aún no ha comenzado» hasta que entra un moderador; es distinto de la Sala de Espera, donde sí pueden esperar dentro.
 
 **Funciones de Grabación**
 Interruptor general más grabación en la nube, inicio automático de la grabación en la nube y grabación local.
@@ -159,17 +155,78 @@ Dispone de dos tipos de menú en **Plug N Meet**:
 
 ---
 
-## 4. La experiencia del asistente
+## 4. Salas con agente de IA (beta)
 
-Al pulsar el elemento de menú, el usuario ve título, descripción y formulario de acceso.
+:::info Disponibilidad del agente de IA (beta)
+El Agente de IA de plugNmeet (un asistente de voz y pizarra 1 a 1) sigue en **beta** y aún no está disponible de forma general. Los detalles de la integración con Joomla descritos en esta sección corresponden a la implementación beta y pueden cambiar antes del lanzamiento general. En la beta se configura por sala con el ajuste **Modo de sala** (Room mode). Consulte la [descripción general del Agente de IA](/docs/ai-agent/overview) y la [guía para desarrolladores y de la API](/docs/ai-agent/developer-guide).
+:::
 
-- Introduce su nombre y la contraseña de la sala, luego pulsa **Unirse**. La reunión se abre en una pestaña nueva; al cerrarla regresa con `?returned=true`.
+El agente se ejecuta en su servidor plugNmeet, por lo que el servidor debe tener habilitado el servicio de Agente de IA, ya sea el servicio de IA alojado de plugNmeet o su propio proveedor (BYOK). Joomla no puede iniciar una sesión sin él.
+
+**Configuración global** (**Sistema > Configuración Global > plugNmeet > Agente de IA**):
+
+- **Habilitar agente de IA** (Enable AI Agent) está activado de forma predeterminada. Si lo desactiva, se desactivan tanto las sesiones autónomas del agente como el agente dentro de la sala en todo el sitio, y las salas ya guardadas en modo de agente de IA se comportan como salas de conferencia normales hasta que vuelva a activarlo.
+- **Permitir el acceso web** (Allow web fetch) debe estar activado aquí *y* en cada sala para que el agente pueda leer las URL de conocimiento (solo HTTPS).
+- **Permitir avatar de IA** (Allow AI avatar) está desactivado de forma predeterminada; las salas solo pueden habilitar el avatar parlante después de activarlo.
+- **Máximo de sesiones simultáneas** (Maximum concurrent sessions, 10 de forma predeterminada), **Duración predeterminada de la sesión** (Default session duration, 30 minutos) y **Duración máxima de la sesión** (Maximum session duration, 60 minutos de forma predeterminada, con un tope máximo de 120 minutos) acotan lo que las salas pueden solicitar.
+- **Servidores MCP** (MCP servers) ofrece dos ranuras, cada una con una URL, una lista de herramientas permitidas y un ámbito de aplicación (agente de IA, chat de texto con IA o ambos).
+
+### Modos de sala
+
+El formulario de edición de sala comienza con un selector **Modo de sala** (Room mode):
+
+- **Conferencia web** — una sala multiusuario normal. Active **Ejecutar el agente de IA en esta sala** para que el agente participe como un participante adicional. No se crea ninguna sesión autónoma por usuario; el agente se ejecuta en el modo de sesión `0`.
+- **Agente de IA autónomo → Sesión controlada para usuarios seleccionados** (modo `1`) — la sala solo aloja sesiones del agente. Cada usuario registrado seleccionado recibe una sesión privada que se inicia de forma automática. Elija hasta 32 usuarios en **Participantes permitidos**; se pide a los invitados que inicien sesión y se rechaza a los usuarios con sesión iniciada que no estén en la lista. Los usuarios con permiso **Entrar como administrador** para la sala no se filtran.
+- **Agente de IA autónomo → Sesión abierta para cada usuario** (modo `2`) — todos los visitantes, incluidos los invitados, reciben una sesión privada que se inicia de forma automática. El **Máximo de sesiones simultáneas** de la sala sigue limitado por el máximo global.
+
+### Inicio de sesión e identidad del usuario
+
+- En las salas de agente, el botón de acceso aparece como **Start AI session** (Iniciar una sesión con IA), que es la forma habitual de entrar: la sesión se crea en cuanto accede.
+- Los usuarios que han iniciado sesión se vinculan a su cuenta de Joomla (`ex_user_id`), de modo que las sesiones y los informes quedan asociados a un usuario real. Los identificadores de usuario generados automáticamente están desactivados en las sesiones de IA.
+- **El moderador entra primero** se ignora en las salas de agente: la sesión se inicia con el primer participante permitido, sin necesidad de un moderador humano.
+
+### Qué activan las salas de agente
+
+Las salas de agente siempre activan la pizarra, el bloc de notas compartido, las encuestas, el chat, las analíticas y las salas de grupo, y fuerzan la desactivación de E2EE. Los permisos del agente por sala determinan si puede escribir en la pizarra, usar la captura visual, crear encuestas, escribir en el bloc de notas y publicar mensajes de chat.
+
+### Límites y salvaguardas
+
+- **Duración de la sesión:** las salas se limitan al máximo global configurado (60 minutos de forma predeterminada; tope máximo de 120 minutos). La misma duración acota el presupuesto de audio de IA y el avatar.
+- **Concurrencia:** el límite efectivo es el menor entre el ajuste de la sala y el máximo global.
+- **Acceso web:** requiere el interruptor global y la activación en la sala.
+- **Avatar:** requiere el interruptor global, **Habilitar un avatar parlante** en la sala y se ejecuta como máximo durante la duración de la sesión.
+
+### Informes de sesión de IA
+
+Vaya a **Componentes > Plug N Meet > Artefactos**, seleccione la sala y abra el artefacto que produjo la sesión del agente. Su página de detalles muestra el resumen y las puntuaciones de la sesión, la evaluación del cuestionario, el registro de progreso, la actividad en el espacio de trabajo, además del uso de tokens y de avatar (duración, proveedor y costo estimado). Utilice **Descargar informe de Excel** (Download Excel report) para exportarlo.
+
+---
+
+## 5. Experiencia de los participantes
+
+Al pulsar el elemento de menú, el usuario ve el título, la descripción y el formulario de acceso.
+
+- Introduce su nombre y la contraseña de la sala, luego pulsa **Unirse**. Con **Carga del cliente = Remoto**, la reunión se abre en una pestaña nueva; al cerrarla regresa con `?returned=true`. Con **Carga del cliente = Redirección**, el usuario sale de Joomla y entra directamente en la URL de su servidor plugNmeet.
 - Los grupos con permiso **Entrar sin contraseña** no ven el campo de contraseña.
+- En las salas de conferencia, si **El moderador entra primero** está activado y ningún moderador ha iniciado la sala, los asistentes ven «La reunión aún no ha comenzado» y no pueden entrar.
 - Si tiene permiso de **Ver grabaciones**, bajo el formulario aparece la tabla de grabaciones con botones **Reproducir / Descargar / Eliminar** según sus permisos.
 
 ![Joomla-28.png](/img/Joomla/Joomla-28.png)
 
-## 5. Gestión posterior a la sesión (administración)
+**Cómo entrar en una sala de agente de IA**
+
+Entrar en una sala de agente de IA funciona igual que en cualquier otra sala: el visitante la abre desde su elemento de menú y entra. La sesión de IA se inicia de forma automática en cuanto accede, sin página de inicio de sesión del agente, sin una URL externa del agente y sin ningún paso adicional para empezar. Además, como **El moderador entra primero** está desactivado en las salas de agente, nadie tiene que esperar a que un anfitrión humano abra la sala.
+
+Lo que necesita un visitante depende del **Modo de sala** seleccionado:
+
+- **Sesión controlada para usuarios seleccionados**: los requisitos de inicio de sesión y de lista de participantes autorizados se describen en la [sección 4](#4-salas-con-agente-de-ia-beta).
+- **Sesión abierta para cada usuario**: todos los visitantes, incluidos los invitados, reciben una sesión privada en cuanto entran, dentro de los límites de sesiones simultáneas.
+
+Cada participante obtiene su propia sesión de agente aislada, vinculada a su cuenta de Joomla cuando ha iniciado sesión.
+
+---
+
+## 6. Gestión posterior a la sesión (administración)
 
 Todos los recursos se gestionan desde **Componentes > Plug N Meet**, sin salir de Joomla.
 
@@ -189,7 +246,7 @@ Vaya a **Componentes > Plug N Meet > Artefactos**:
 2. Pulse un ID de artefacto para ver su detalle: tabla de analíticas de la sala, tabla por usuario (entradas, salidas, tiempo de palabra, calidad de conexión) y resumen de la reunión si existe.
 3. Use **Descargar** para archivos, **Descargar Excel** para informes de analíticas y **Eliminar** para borrar.
 
-## 6. Configuración avanzada
+## 7. Configuración avanzada
 
 ### Personalización del diseño
 
@@ -204,7 +261,7 @@ Ajuste valores razonables en **Ajustes Avanzados** por sala: cámara `h720`, pan
 
 ---
 
-## 7. Seguridad y privacidad
+## 8. Seguridad y privacidad
 
 - **Control de datos:** usted controla el servidor (autoalojado o nube privada), así que controla sus datos.
 - **Alojamiento local:** el servidor open-source de plugNmeet puede correr en su propio hardware para cargas sensibles (RGPD/HIPAA).

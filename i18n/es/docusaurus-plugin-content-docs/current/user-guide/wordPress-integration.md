@@ -1,7 +1,7 @@
 ---
 title: Plugin de plugNmeet para WordPress | Añada Videoconferencias a Su Sitio
 description: Cómo instalar y configurar el plugin de plugNmeet para WordPress para añadir videoconferencias seguras y autoalojadas directamente en su sitio web de WordPress.
-keywords: [wordpress, plugin, integración wordpress, videoconferencia wordpress, webrtc wordpress, alternativa a zoom wordpress]
+keywords: [wordpress, plugin, integración wordpress, videoconferencia wordpress, webrtc wordpress, alternativa a zoom wordpress, agente de ia wordpress, tutor de ia wordpress]
 sidebar_position: 4
 sidebar_label: Integración con WordPress
 ---
@@ -9,10 +9,6 @@ sidebar_label: Integración con WordPress
 # Cómo añadir videoconferencias a WordPress con el plugin de plugNmeet
 
 Bienvenido a la guía definitiva para integrar **plugNmeet**, la potente solución de videoconferencia de código abierto, en su sitio web de WordPress. Este documento proporciona un recorrido completo, desde la instalación hasta el aprovechamiento de las funciones avanzadas, permitiéndole alojar reuniones de video seguras y ricas en funciones directamente desde su propio dominio. Con plugNmeet, puede crear una experiencia de reunión virtual fluida que se siente como una parte nativa de su sitio.
-
-:::info Disponibilidad del Agente de IA
-El Agente de IA de plugNmeet (un asistente de voz y pizarra 1 a 1) ya está disponible a través de la API de plugNmeet. Las próximas actualizaciones del plugin de WordPress añadirán controles directos para él. Consulte la [descripción general del Agente de IA](/docs/ai-agent/overview) y la [guía para desarrolladores y de la API](/docs/ai-agent/developer-guide).
-:::
 
 ---
 
@@ -25,6 +21,7 @@ El plugin de plugNmeet es más que una simple forma de incrustar una videollamad
 *   **Análisis Avanzados Post-Sesión:** Vaya más allá de la simple asistencia. Obtenga informes detallados sobre la participación de los asistentes, el tiempo de habla y la calidad de la conexión, todo exportable a Excel.
 *   **Control Total de Activos:** Acceda, descargue y gestione fácilmente todos los activos de la sala, incluyendo grabaciones, transcripciones de voz y resúmenes de reuniones generados por IA.
 *   **Permisos Basados en Roles:** Utilice los roles de usuario estándar de WordPress para controlar quién puede unirse a las reuniones como moderador y quién puede gestionar las grabaciones.
+*   **Salas con agente de IA (beta):** Ejecute un agente autónomo de voz y pizarra 1 a 1, o deje que un agente se una a una conferencia normal, desde la misma pantalla de configuración de la sala.
 *   **Amigable para Desarrolladores:** Amplíe la funcionalidad del plugin conectándose a eventos de webhook para procesar datos de sus reuniones en tiempo real.
 
 ---
@@ -88,6 +85,12 @@ Este formulario le da un control granular sobre cada aspecto de la sesión.
 
 ![La interfaz de configuración detallada de la sala para el plugin de PlugNmeet para WordPress, mostrando múltiples pestañas para personalización.](/img/wordpress/3.png)
 
+#### Modo de sala
+Cuando el Agente de IA está habilitado en todo el sitio, el encabezado de la página muestra un selector **Modo de sala** (Room mode) sobre las pestañas:
+
+-   **Conferencia web en vivo** (Live Web Conference): una sala multiusuario normal. El agente de IA puede participar en ella en cuanto habilite **Ejecutar el agente de IA en esta sala** (Run AI agent in this room) en **Insights e IA** (Insights).
+-   **Agente de IA autónomo (1 a 1)** corresponde a **Autonomous AI Agent (1-on-1)** en la interfaz: la sala solo aloja sesiones del agente de IA. Cada participante tiene su propia sesión y varias pueden ejecutarse a la vez hasta el límite de sesiones simultáneas de la sala. Véase la [Sección 4](#4-salas-con-agente-de-ia-beta).
+
 #### Básico
 Esta pestaña cubre la información esencial para su sala.
 - **Título y Descripción:** Dé a su sala de reuniones un título claro y una descripción opcional.
@@ -112,8 +115,8 @@ Esta pestaña ofrece una amplia gama de ajustes para controlar funcionalidades e
 - **Llamada SIP:** Configure opciones para que los usuarios se unan mediante una llamada telefónica SIP.
 - **Cifrado de Extremo a Extremo:** Habilite E2EE para una máxima seguridad.
 
-#### IA de Insights
-En esta pestaña, puede habilitar o deshabilitar funciones impulsadas por IA para la reunión, como la transcripción automática y los resúmenes de reuniones.
+#### Insights e IA
+Esta pestaña contiene dos tarjetas. **Herramientas para reuniones de Insights e IA** (Insights & AI meeting tools) habilita la transcripción, la traducción del chat y los resúmenes de reuniones. **Agente de IA y sesión autónoma 1 a 1** (AI Agent & 1-on-1 autonomous session; beta, visible cuando el Agente de IA está habilitado en todo el sitio) contiene las instrucciones del agente, las salvaguardas, las herramientas del espacio de trabajo y los límites; véase la [Sección 4](#4-salas-con-agente-de-ia-beta).
 
 #### Ajustes de bloqueo predeterminados
 Configure el estado inicial de "bloqueo" para varias funciones cuando un participante se une. Por ejemplo, puede iniciar la reunión con los micrófonos, webcams o la pizarra bloqueados para mantener el orden. Los moderadores pueden desbloquear estas funciones durante la reunión.
@@ -172,7 +175,76 @@ Ahora, todos sus enlaces directos a las salas se abrirán en un diseño limpio y
 
 ---
 
-## 4. Gestión Post-Sesión
+## 4. Salas con agente de IA (beta)
+
+:::info Disponibilidad del Agente de IA (beta)
+El Agente de IA de plugNmeet sigue en fase beta y aún no está disponible de forma general. La integración con WordPress descrita en esta sección documenta la implementación beta y puede cambiar antes de su lanzamiento general. Consulte la [descripción general del Agente de IA](/docs/ai-agent/overview) y la [guía para desarrolladores y de la API](/docs/ai-agent/developer-guide).
+:::
+
+El agente se ejecuta en su servidor de plugNmeet, por lo que el servidor debe tener habilitado el servicio de Agente de IA: ya sea el servicio de IA alojado por plugNmeet o su propio proveedor (BYOK). Sin él, WordPress no puede iniciar una sesión.
+
+### Ajustes del sitio
+
+Configure el comportamiento para todo el sitio en **plugNmeet > Ajustes** (Settings):
+
+-   **Habilitar Agente de IA** (Enable AI Agent), predeterminado **Sí**. Si lo desactiva, desaparecen el selector **Modo de sala** (Room mode) y la tarjeta del agente, y las salas guardadas en modo de agente de IA vuelven a una conferencia normal.
+-   **Máximo de sesiones de IA simultáneas** (Maximum concurrent AI sessions), predeterminado 10, limita lo que una sala puede solicitar.
+-   **Duración predeterminada de la sesión de IA** (Default AI session duration): 30 minutos por defecto. **Duración máxima de la sesión de IA** (Maximum AI session duration): 60 minutos por defecto, con un tope máximo de 120 minutos. Ambos ajustes acotan cada sesión.
+-   **Permitir acceso web de forma global** (Allow web fetch globally), predeterminado **No**, debe estar activo para que una sala permita al agente leer URL de conocimiento.
+-   **Permitir avatar de IA** (Allow AI avatar), predeterminado **No**, debe estar activo para que una sala habilite el avatar parlante.
+-   **Servidores MCP** (MCP servers): hay tres ranuras disponibles y cada una tiene un interruptor de activación, un nombre, una URL, encabezados, herramientas permitidas y un ámbito (solo agente de IA, solo chat de texto con IA o compartido).
+-   **AI Avatar (BYOK)** y **Habilitar proveedor de IA personalizado** (Enable custom AI provider) le permiten usar credenciales y modelos propios de avatar (Beyond Presence, Anam, Simli) o de IA (Google Gemini, compatible con OpenAI) en lugar de los predeterminados de plugNmeet.
+
+### Modos de sala
+
+Ajuste el selector **Modo de sala** (Room mode) en la parte superior del formulario de edición de la sala:
+
+-   **Conferencia web en vivo** (Live Web Conference): una sala multiusuario normal. Habilite **Ejecutar el agente de IA en esta sala** (Run AI agent in this room) en la tarjeta del agente para que el agente participe como un participante adicional. No se crea ninguna sesión autónoma por usuario.
+-   **Agente de IA autónomo (1 a 1) → Sesión abierta para cada usuario** (Open session for each user, predeterminada): cada visitante, invitados incluidos, obtiene una sesión privada que comienza al entrar, hasta el **Máximo de sesiones simultáneas** (Maximum concurrent sessions) de la sala.
+-   **Agente de IA autónomo (1 a 1) → Sesión controlada para usuarios seleccionados** (Controlled session for selected users): solo los usuarios de WordPress que usted elija pueden iniciar una sesión. Use **Seleccionar usuarios** (Select users) para buscar por nombre, correo electrónico o rol; se permiten entre 1 y 32 usuarios.
+
+La lista de salas incluye una columna **Modo** (Mode) para distinguir las salas de conferencia de las de agente.
+
+### Configuración del agente
+
+La tarjeta **Agente de IA y sesión autónoma 1 a 1** (AI Agent & 1-on-1 autonomous session) admite:
+
+-   **Tema de la sesión** (Session topic, 200 caracteres como máximo) e **Instrucciones del agente** (Agent instructions): ambos obligatorios. **Instrucciones predefinidas** (Preset instructions) rellena las instrucciones con un mensaje listo para usar (atención al cliente, demostración de producto, tutor 1 a 1, entrenador de idiomas, filtro de entrevistas); mantenga **Instrucciones personalizadas** (Custom instructions) para escribir las suyas.
+-   **Nombre visible del agente** (Agent display name, predeterminado "AI Assistant") y **Duración máxima de la sesión** (Maximum session duration). En **Idioma y voz** (Language & voice): idioma hablado, idioma de respuesta, idioma de las instrucciones, voz y velocidad del habla (0,5–2,0).
+-   **Herramientas del espacio de trabajo** (Workspace tools): escritura y visión en la pizarra, encuestas, escritura en el bloc de notas y mensajes de chat; además, **Permitir acceso web** (Allow web fetch) con **URL de conocimiento** (Knowledge URLs) cuando el acceso web está permitido en todo el sitio, y **Habilitar servidores MCP** (Enable MCP servers) cuando hay al menos un servidor configurado.
+-   **Límites de tema y salvaguardas** (Topic boundaries & guardrails): subtemas permitidos, temas prohibidos, aplicación estricta del tema y el intervalo del recordatorio de tema (3–12 turnos).
+-   **Acciones y hitos obligatorios del agente** (Mandatory agent actions & milestones): mínimo de dibujos en la pizarra, cuestionarios, entradas en el bloc de notas y ejercicios para los participantes (0–20 cada uno) y hasta 16 hitos obligatorios de 240 caracteres cada uno.
+
+### Qué cambia el modo de agente de IA
+
+Una sala de agente de IA autónomo siempre habilita la pizarra, el bloc de notas compartido, las encuestas, el chat, los análisis y las salas de grupo, y desactiva obligatoriamente el cifrado de extremo a extremo (E2EE). Ignora el límite de participantes y los ajustes de bloqueo predeterminados de la sala, y **Moderador entra primero** (Moderator join first) no se aplica: la sesión comienza con el primer participante permitido. El interruptor **Ejecutar el agente de IA en esta sala** permanece oculto porque el agente siempre se ejecuta.
+
+### Cómo unirse a una sala de agente de IA
+
+Las salas de agente usan el mismo shortcode o enlace directo que cualquier otra sala. La página muestra el nombre del agente y el tema de la sesión con una insignia **Sesión de IA autónoma 1 a 1** (1-on-1 Autonomous AI Session), y el botón de acceso dice **Iniciar una sesión de IA** (Start AI Session). La sesión comienza al entrar: no hay un inicio de sesión de agente aparte, una URL de agente externa ni un paso adicional para comenzar.
+
+Lo que necesita el visitante depende del modo de la sesión:
+
+-   **Sesión abierta para cada usuario** (Open session for each user): cualquier visitante se une de inmediato, dentro del límite de sesiones simultáneas.
+-   **Sesión controlada para usuarios seleccionados** (Controlled session for selected users): el visitante debe haber iniciado sesión y estar en la lista **Participantes permitidos** (Allowed participants). Los invitados ven un aviso que les pide iniciar sesión y los usuarios autenticados que no están en la lista son rechazados. Los moderadores quedan exentos de la lista de participantes permitidos.
+
+Los usuarios autenticados quedan vinculados a su cuenta de WordPress, de modo que el informe de la sesión se asocia a un usuario real. Las contraseñas de la sala siguen aplicándose por rol, y la tabla de grabaciones no se muestra en las páginas de salas de agente porque una sesión 1 a 1 no tiene grabación que mostrar.
+
+### Límites y salvaguardas
+
+-   **Duración de la sesión:** la sala puede solicitar hasta el máximo configurado en el sitio (60 minutos por defecto, con un tope máximo de 120 minutos). Esa misma duración limita el presupuesto de audio de la IA y el avatar.
+-   **Simultaneidad:** el límite efectivo es el menor entre el ajuste de la sala y el máximo de todo el sitio.
+-   **Acceso web:** requiere el interruptor global, la habilitación en la sala y solo URL HTTPS (hasta 32).
+-   **Avatar:** requiere el interruptor global y **Habilitar un avatar parlante** (Enable a talking avatar) en la sala, y se ejecuta como máximo durante la duración de la sesión.
+-   **Herramientas MCP:** solo servidores habilitados en los ajustes con el ámbito de agente de IA o compartido, y solo mientras **Habilitar servidores MCP** (Enable MCP servers) siga activo.
+
+### Informes de sesión de IA
+
+Abra **plugNmeet > Artefactos** (Artifacts), elija la sala y abra el artefacto que generó la sesión del agente. Su página de detalles muestra el **Informe de sesión de IA** (AI Session Report): agente, tema, hora de inicio y de fin, motivo de finalización, redirecciones por salirse del tema, duración, turnos, tokens totales y costo estimado, la puntuación general y el nivel de dominio, el resumen narrativo, las notas de la rúbrica, los conceptos dominados, practicados o con dificultades, los términos clave, la evaluación del cuestionario, el registro de progreso, la actividad en el espacio de trabajo (pizarra, bloc de notas y herramientas usadas), el plan de la siguiente sesión, el uso de tokens por rol y el uso del avatar. **Descargar Excel** (Download Excel) exporta el informe.
+
+---
+
+## 5. Gestión Post-Sesión
 
 Después de que una reunión concluye, todos los activos generados se organizan de forma ordenada y son accesibles desde la página **plugNmeet > Salas** en su área de administración de WordPress. Desde la lista de salas, puede acceder a las **Grabaciones** y **Artefactos** de cada sesión.
 
@@ -192,12 +264,13 @@ La página de **Artefactos** contiene todos los demás archivos y datos generado
 - **Informes de Análisis:** Descargue análisis completos post-reunión en formato Excel, detallando la participación de los asistentes, tiempo de habla, calidad de la conexión y más.
 - **Resúmenes Generados por IA:** Acceda y descargue resúmenes de reuniones creados por la IA.
 - **Archivos de Transcripción:** Descargue transcripciones de voz a texto del audio de la reunión.
+- **Informes de Sesión de IA (beta)** (AI Session Reports): abra el artefacto de una sesión de agente 1 a 1 para ver su informe —puntuaciones, resumen narrativo, evaluación del cuestionario, registro de progreso, actividad en el espacio de trabajo, uso de tokens y uso del avatar— y expórtelo con **Descargar Excel** (Download Excel). Véase la [Sección 4](#4-salas-con-agente-de-ia-beta).
 
 ![Detalles del artefacto](/img/wordpress/8.png)
 
 ---
 
-## 5. Configuración avanzada
+## 6. Configuración avanzada
 
 ### Anulación de plantillas del plugin para desarrolladores de temas
 
@@ -242,9 +315,10 @@ function mi_manejador_webhook_plugnmeet( $data ) {
 
 ---
 
-## 6. Seguridad y privacidad
+## 7. Seguridad y privacidad
 
 La seguridad es una fortaleza central de la plataforma plugNmeet.
 *   **Control de Datos:** Como usted controla el servidor (ya sea autoalojado o a través de nuestro servicio en la nube privado), usted controla sus datos.
 *   **Alojamiento On-Premises:** Para una máxima privacidad, el servidor de código abierto de plugNmeet puede instalarse en su propio hardware local, asegurando que los datos sensibles nunca salgan de su red. Esto es ideal para organizaciones con estrictas necesidades de cumplimiento de datos (p. ej., GDPR, HIPAA).
-*   **Cifrado:** Toda la comunicación está cifrada de forma predeterminada usando estándares WebRTC. Para una máxima seguridad, puede habilitar el **Cifrado de Extremo a Extremo (E2EE)** para sus reuniones.
+*   **Cifrado:** Toda la comunicación está cifrada de forma predeterminada usando estándares WebRTC. Para una máxima seguridad, puede habilitar el **Cifrado de Extremo a Extremo (E2EE)** para sus reuniones. En las salas con agente de IA autónomo, E2EE se desactiva obligatoriamente.
+*   **Credenciales de IA:** los valores BYOK guardados en **plugNmeet > Ajustes** (Settings), como la clave del proveedor de IA personalizado, la clave de API del avatar y los encabezados MCP, se almacenan en texto plano en la tabla de opciones de WordPress. Restrinja en consecuencia el acceso de administrador.

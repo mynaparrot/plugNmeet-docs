@@ -12,10 +12,6 @@ This guide covers the plugNmeet component for Joomla. It brings the same full fe
 
 ---
 
-:::info AI Agent Availability
-The plugNmeet AI Agent (a 1-on-1 voice and whiteboard assistant) is available today through the plugNmeet API. Upcoming Joomla extension updates will add direct UI controls for it. See the [AI Agent overview](/docs/ai-agent/overview) and the [Developer & API Guide](/docs/ai-agent/developer-guide).
-:::
-
 ## 1. Key Features of the Joomla Integration
 
 - **Full Room Control:** Create rooms with all plugNmeet features — waiting room, breakout rooms, polls, whiteboard, E2EE, SIP dial-in, and Insights AI (transcription, chat translation, AI summary).
@@ -159,18 +155,78 @@ You have two menu item types under **Plug N Meet**:
 
 ---
 
-## 4. The Attendee Experience
+## 4. AI Agent Rooms (beta)
+
+:::info AI Agent Availability (beta)
+The plugNmeet AI Agent (a 1-on-1 voice and whiteboard assistant) is still in **beta** and has not been released for general availability. The Joomla integration details in this section describe the beta implementation and may change before general release. In beta it is configured per room with a **Room mode** setting. See the [AI Agent overview](/docs/ai-agent/overview) and the [Developer & API Guide](/docs/ai-agent/developer-guide).
+:::
+
+The agent runs on your plugNmeet server, so the server must have the AI Agent service enabled — either the plugNmeet hosted AI service or your own provider (BYOK). Joomla cannot start a session without it.
+
+**Global configuration** (**System > Global Configuration > plugNmeet > AI Agent**):
+
+- **Enable AI Agent** is on by default. Turning it off disables both autonomous agent sessions and the in-room agent across the site, and rooms already saved in AI agent mode behave as regular conference rooms until it is turned back on.
+- **Allow web fetch** must be on here *and* per room before the agent may read knowledge URLs (HTTPS only).
+- **Allow AI avatar** is off by default; rooms can only enable the talking avatar after it is on.
+- **Maximum concurrent sessions** (default 10), **Default session duration** (default 30 minutes) and **Maximum session duration** (default 60 minutes, hard cap 120 minutes) bound what rooms may request.
+- **MCP servers** provides two slots, each with a URL, allowed-tool list and scope (AI agent, AI text chat, or both).
+
+### Room modes
+
+A room edit form starts with a **Room mode** selector:
+
+- **Web Conference** — a normal multi-user room. Enable **Run AI agent in this room** to let the agent take part as an additional participant. No per-user autonomous session is created; the agent runs in session mode `0`.
+- **Autonomous AI Agent → Controlled session for selected users** (mode `1`) — the room only hosts agent sessions. Each selected registered user gets a private session that starts automatically. Pick up to 32 users in **Allowed participants**; guests are asked to log in and logged-in users outside the list are rejected. Users granted **Join as admin** permission for the room are not filtered.
+- **Autonomous AI Agent → Open session for each user** (mode `2`) — every visitor, guests included, gets a private session that starts automatically. The room's **Maximum concurrent sessions** is still capped by the global limit.
+
+### Login and user identity
+
+- In agent rooms the join button reads **Start AI session** — it is the normal join action, and the session is created on entry.
+- Logged-in users are linked to their Joomla account (`ex_user_id`), so sessions and reports are tied to a real user. Auto-generated user IDs are disabled for AI sessions.
+- **Moderator join first** is ignored in agent rooms — the session starts with the first allowed participant, no human moderator needed.
+
+### What agent rooms turn on
+
+Agent rooms always enable whiteboard, shared notepad, polls, chat, analytics and breakout rooms, and force E2EE off. Per-room agent permissions decide whether it may write on the whiteboard, use vision capture, create polls, write in the notepad and post chat messages.
+
+### Limits and guardrails
+
+- **Session length:** rooms are capped by the configured global maximum (default 60 minutes; hard cap 120 minutes). The same duration caps the AI audio budget and the avatar.
+- **Concurrency:** the effective limit is the lower of the room setting and the global maximum.
+- **Web fetch:** requires the global toggle plus the room opt-in.
+- **Avatar:** requires the global toggle, a per-room **Enable a talking avatar**, and runs at most for the session duration.
+
+### AI session reports
+
+Go to **Components > Plug N Meet > Artifacts**, select the room and open the artifact the agent session produced. Its details page shows the session summary and scores, quiz evaluation, progress log, workspace activity, plus token and avatar usage (duration, provider, estimated cost). Use **Download Excel report** to export it.
+
+---
+
+## 5. The Attendee Experience
 
 When a user clicks the menu item, they see the room title, description, and a join form.
 
 - They enter their name and the room password, then click **Join**. With **Client load = Remote**, the meeting opens in a new tab; closing it returns via `?returned=true`. With **Client load = Redirect**, they leave Joomla and join directly on your plugNmeet server URL.
 - Groups with **Join passwordless** permission see no password field.
-- If **Moderator join first** is enabled and no moderator has started the room, attendees see "The meeting has not started yet" and cannot enter.
+- In conference rooms, if **Moderator join first** is enabled and no moderator has started the room, attendees see "The meeting has not started yet" and cannot enter. AI Agent rooms ignore this setting (see section 4).
 - If the user has **Recording view** permission, a recordings table appears below the join form with **Play / Download / Delete** buttons according to their permissions.
 
 ![Joomla-28.png](/img/Joomla/Joomla-28.png)
 
-## 5. Post-Session Management (Admin)
+**Joining an AI Agent room**
+
+An AI Agent room uses the same entry flow as any other room: the visitor opens the room from its menu item and joins. Their AI session starts automatically on entry — there is no separate agent login page, external agent URL, or extra start step. **Moderator join first** is disabled in agent rooms, so nobody waits for a human host to open the room.
+
+What a visitor needs depends on the room's **Room mode**:
+
+- **Controlled session for selected users** — the login and allow-list requirements are described in [section 4](#4-ai-agent-rooms-beta).
+- **Open session for each user** — every visitor, guests included, gets a private session as soon as they join, within the concurrent session limits.
+
+Each participant gets their own isolated agent session, tied to their Joomla account when they are logged in.
+
+---
+
+## 6. Post-Session Management (Admin)
 
 All assets are managed from **Components > Plug N Meet** without leaving Joomla.
 
@@ -190,7 +246,9 @@ Go to **Components > Plug N Meet > Artifacts**:
 2. Click an artifact ID to open its details page: room analytics table, per-user table (join/leave times, talk time, connection quality), and meeting summary where available.
 3. Use **Download** for file artifacts, **Download Excel** for analytics reports, and **Delete** to remove.
 
-## 6. Advanced Configuration
+---
+
+## 7. Advanced Configuration
 
 ### Design Customization
 
@@ -216,7 +274,7 @@ Under **System > Global Configuration > plugNmeet > Copyright**, enable **Displa
 
 ---
 
-## 7. Security and Privacy
+## 8. Security and Privacy
 
 - **Data Control:** You control the server (self-hosted or private cloud), so you control your data.
 - **On-Premises Hosting:** The open-source plugNmeet server can run on your own hardware for GDPR/HIPAA-sensitive workloads.

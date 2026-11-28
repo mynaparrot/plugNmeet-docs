@@ -12,10 +12,6 @@ Welcome to the definitive guide for integrating **plugNmeet**, a powerful, open-
 
 ---
 
-:::info AI Agent Availability
-The plugNmeet AI Agent (a 1-on-1 voice and whiteboard tutor) is available today through the plugNmeet API. Upcoming Moodle plugin updates will add direct UI controls to configure it from your activity settings. See the [AI Agent overview](/docs/ai-agent/overview) and the [Education guide](/docs/ai-agent/educator-guide).
-:::
-
 ## 1. Introduction: Why plugNmeet is the Best Choice for Moodle
 
 plugNmeet is not just another video meeting tool; it's a complete **virtual classroom** solution built for deep integration with Moodle.
@@ -75,6 +71,7 @@ This form gives you granular control over every aspect of the session.
 
 -   **General Settings**:
     -   **Room Title**: The name of your session (e.g., "Weekly Biology Seminar"). This is what students will see.
+    -   **Activity mode**: Appears right below the room title once the AI agent is enabled site-wide. Keep **Live Web Conference (Standard)** for a normal room that can also run the agent as a co-tutor, or choose **AI Autonomous Tutor (1-on-1 Study Room)** to run the activity as a private AI study room. See [section 5](#5-ai-agent--ai-tutor-activities-beta).
     -   **Welcome Message**: A custom message that appears in the chat when users join. Great for posting an agenda or instructions.
     -   **Max Participants**: Limit the number of users who can join the session.
 
@@ -113,10 +110,96 @@ plugNmeet is packed with tools to foster interaction and collaboration.
 -   **AI-Powered Features**: If enabled on the server, you can access:
     -   **Live Transcription & Translation**: Get a real-time transcript of the conversation, which can be translated by users into their preferred language.
     -   **AI Meeting Summarization**: Automatically generate and download a summary of the meeting's key points.
+    -   **AI Agent / Tutor**: A voice agent can join a conference room as a co-tutor, or run the whole activity as a private 1-on-1 study room. See [section 5](#5-ai-agent--ai-tutor-activities-beta).
 
 ---
 
-## 5. Advanced Analytics, Attendance, and Completion Tracking
+## 5. AI Agent & AI Tutor Activities (beta)
+
+:::info AI Agent Availability (beta)
+The plugNmeet AI Agent is still in **beta** and has not been released for general availability. Everything in this section describes the beta Moodle plugin implementation and may change before general release. See the [AI Agent overview](/docs/ai-agent/overview) and the [Education guide](/docs/ai-agent/educator-guide).
+:::
+
+The AI agent is a realtime voice tutor that runs on your plugNmeet server. Moodle adds two things on top of it: an **AI Autonomous Tutor** activity mode that turns the whole activity into a private 1-on-1 study room, and an optional in-room agent for standard conference activities.
+
+### Prerequisites and Site-Wide Settings
+
+The agent cannot start without server support. Your plugNmeet server must have the AI Agent (Insights) service enabled, either through the plugNmeet hosted AI service or your own AI provider credentials.
+
+Use a Moodle plugin release that includes the AI settings page. Administrators find the defaults and limits at `Site administration > Plugins > plugNmeet > AI Agent & Tutor`.
+
+-   **Enable AI Agent**: On by default. Turning it off hides the AI tutor/agent controls in activity settings and strips the agent from room metadata, so no AI session can start.
+-   **Maximum concurrent AI sessions**: The upper bound a teacher may allow for one activity (default 16).
+-   **Default / maximum AI session duration**: The pre-filled duration for new activities (default 30 minutes) and the highest value a teacher may set (default 60, hard cap 120).
+-   **Allow web fetch globally**: Master switch for web access. When off, no activity can enable it.
+-   **Optional provider credentials (BYOK)**: Custom AI provider (Google Gemini or OpenAI), realtime/delegation/summarize models, endpoint and authorization header, plus a talking avatar provider (Beyond Presence, Anam, Simli) with its own avatar ID and key. These secrets stay in the site settings and are never written to room metadata.
+-   **External MCP servers**: Up to two HTTPS MCP servers with optional headers, an allowed-tools filter, and a scope (AI Agent, Text Chat, or Shared).
+
+### Activity Modes
+
+When the AI agent is enabled site-wide, the activity settings gain an **Activity mode** selector under the room title:
+
+-   **Live Web Conference (Standard)**: A normal room with all room, recording, chat, and lock features. The agent joins as an in-room co-tutor only when you tick **Enable AI** under **Insights & AI Features** *and* **Enable AI Agent / Co-Tutor** under **AI Tutor & Agent Settings**.
+-   **AI Autonomous Tutor (1-on-1 Study Room)**: The activity runs as a private AI study room. Standard conference settings are hidden, including max participants, room duration, "moderator must join first", and auto-generated user IDs. A lesson topic and instructions are required.
+
+The agent is forced into normal-room mode for conference activities; session mode and participant assignment only apply to AI tutor activities. AI tutor rooms are created with analytics and the workspace tools the tutor needs (whiteboard, shared notepad, polls, chat) enabled, and with end-to-end encryption disabled.
+
+### AI Tutor Session Modes
+
+For AI tutor activities, choose how many private sessions the room serves:
+
+-   **Open session for each user** (default): every participant who enters gets their own session, started automatically. Cap this with **Maximum concurrent AI sessions** (1 up to the site limit, pre-filled with the smaller of 5 and the site limit). Enabling guest access forces this mode.
+-   **Controlled session for selected students**: only the students you assign get a session. Pick up to **32** enrolled users (the picker only lists users with `mod/plugnmeet:view`); use **Select all**, **Clear all**, or **Add course group** to fill the list quickly. At least one student is required, and guests cannot be assigned. The list is sent to the plugNmeet server with the room, which starts sessions only for those students.
+
+AI tutor rooms do not wait for a moderator: any user allowed into the activity can open the room, including guests with a valid guest link. This is intentional, since the agent is the session host.
+
+### Configuring the Agent
+
+The **AI Tutor & Agent Settings** section configures the agent per activity:
+
+-   **Agent display name** (default `AI Tutor`): what students see on the activity page and in the room.
+-   **Lesson topic** (required, 200 characters max) and **Instructions (system prompt)** (required): what the session is about and how the tutor should teach.
+-   **Tutor preset**: STEM whiteboard tutor, language coach, or exam preparation coach. Choosing a preset fills the instructions field after a confirmation prompt; **Custom** lets you write your own.
+-   **Tool permissions** (all on by default): whiteboard writing, whiteboard vision capture, creating polls/quizzes, notepad writing, and chat messages.
+-   **Web access**: **Allow fetching web content** is off by default and only offered when web fetch is enabled site-wide, with an optional list of allowed knowledge URLs.
+-   **Topic guardrails**: strictly enforce the lesson topic (on by default), allowed subtopics, forbidden topics, and topic re-anchoring every 3–12 turns (default 6).
+-   **Language and voice**: spoken, target, and instruction language codes, a voice name, and speaking rate (0.5–2.0).
+-   **Maximum session duration (minutes)**: one cap drives the AI session, the AI audio, and the talking avatar — 1 minute up to the site limit (hard cap 120).
+-   **Remember student progress across sessions** (on by default): the previous session's context is sent with the next join, so the tutor continues where the student stopped.
+-   **Use AI tutor score for the gradebook** (default on in AI tutor activities): the best AI session score becomes the grade instead of attendance progress.
+-   **Talking avatar**: available only when the administrator allows it. Avatar video minutes are billed separately from AI audio and token usage.
+-   **Mandatory agent actions & milestones** (advanced): how often the tutor must draw on the whiteboard, run quizzes, write notes, and give exercises (each 0–20), plus required milestones (up to 16 entries of 240 characters). Leave them at 0 or empty to skip. A quota is only sent for a tool you allowed.
+
+### What Students Experience
+
+1.  The activity page shows an AI banner with the agent name and lesson topic instead of a live-session dashboard.
+2.  Students in an AI tutor activity get **Start AI tutoring session** the first time, and **Continue AI tutoring session** once a session summary exists for them.
+3.  Clicking it fetches a join token and opens the room in a new tab. The tutor session starts automatically: there is no moderator to wait for and no separate agent login.
+4.  Students never see the in-activity live dashboard in AI tutor activities; only users with `mod/plugnmeet:manage` do. Whiteboard upload and "Add Poll from Quiz" belong to conference activities and are hidden here.
+5.  Guests join with a valid guest link when guest access is enabled for the activity, and always get an open session of their own.
+
+### Reports, Completion, and Grades
+
+AI sessions are reported from the session summary artifact that the server generates when a session ends:
+
+-   The Moodle webhook folds each summary into the student's activity stats: sessions completed, best score, session duration, plus poll, whiteboard, and microphone signals. Each artifact is counted only once.
+-   **Activity completion** gains two rules: **AI tutoring session completed** and **minimum AI score** (0–100). They only appear when the activity actually runs an agent.
+-   The teacher attendance report adds **AI sessions completed** and **AI best score** columns, and the per-student attendance view shows the last mastery report (score, best score, mastery level, concepts mastered/practiced/struggled with, quiz accuracy, next focus, recommended warm-up) with a continuity notice.
+-   The **Artifacts** tab lists the AI tutor session summary with a mastery report (narrative summary, rubric notes, quiz evaluation, workspace activity, token and avatar usage with estimated cost, progress log, and the plan for the next session), plus AI agent transcript, AI agent usage, and AI agent avatar usage artifacts.
+-   The AI summary can be downloaded as an XLSX report by users with `mod/plugnmeet:downloadanalyticsreport` or `mod/plugnmeet:downloadartifacts`. Raw JSON downloads remain analytics-only.
+-   AI tutor activities hide the raise-hand and webcam progress items, because the agent does not use them.
+
+### Access Controls and Limits
+
+-   **Capabilities**: `mod/plugnmeet:view` gates the activity, `mod/plugnmeet:manage` gates the teacher dashboard, and `mod/plugnmeet:viewartifacts`, `downloadartifacts`, and `downloadanalyticsreport` gate the AI reports.
+-   **Guest access**: still governed by the site-wide guest switch and the per-activity checkbox. In AI tutor activities guest access forces open session mode, since guests can never be controlled users.
+-   **Hard limits** enforced by the plugin: 32 assigned students per controlled session; concurrent sessions capped by the site setting; 1–120 minutes per session; 200-character lesson topic; 3–12 turn re-anchoring; 0–20 per mandatory action; 16 milestones of 240 characters; two MCP servers, HTTPS only, with up to 16 headers.
+-   **Encryption**: AI tutor rooms are created with end-to-end encryption disabled, because the server has to process the audio.
+-   Because this is a beta integration, test AI sessions, completion rules, and grades on a test course before using them for real assessment.
+
+---
+
+## 6. Advanced Analytics, Attendance, and Completion Tracking
 
 plugNmeet's integration with Moodle provides unparalleled insights into student engagement.
 
@@ -141,13 +224,15 @@ This is one of the most powerful features for **Moodle virtual classrooms**. You
     -   Require students to **send at least one chat message**.
     -   Require students to **enable their webcam** at least once.
 
+For activities that run the AI agent, two extra criteria appear: **AI tutoring session completed** and **minimum AI score** (0–100). See [section 5](#5-ai-agent--ai-tutor-activities-beta).
+
 This system moves beyond passive viewing and encourages active, measurable engagement.
 
 ![Screenshot of the activity completion settings, with custom plugNmeet rules like "completionminutes" and "completionchatmessages" checked.](/img/moodle/moodle_5.png)
 
 ---
 
-## 6. Real-Time Session Monitoring and Interaction
+## 7. Real-Time Session Monitoring and Interaction
 
 ### In-Activity Live Dashboard
 
@@ -206,7 +291,7 @@ For administrators, plugNmeet offers a real-time "live data pull" of all active 
 
 ---
 
-## 7. Managing Post-Session Recordings and Artifacts
+## 8. Managing Post-Session Recordings and Artifacts
 
 All files generated during your sessions are neatly organized and accessible directly from the Moodle activity page.
 
@@ -243,13 +328,13 @@ This tab contains all other session-generated files, governed by Moodle permissi
 
 ---
 
-## 8. Security and Privacy
+## 9. Security and Privacy
 
 plugNmeet is designed with security in mind for educational institutions.
 
 -   **Role-Based Permissions**: The plugin respects Moodle's roles. For example, only users with the `mod/plugnmeet:viewrecordings` capability can see the recordings tab. The Active Rooms Report is also protected by a specific capability (`mod/plugnmeet:viewactiveroomsreport`).
 -   **Secure by Default**: Use the **Default Lock Settings** in your activity to create a controlled environment where students must request permission to share their screen or whiteboard.
--   **End-to-End Encryption (E2EE)**: For maximum security, you can enable E2EE for your sessions.
+-   **End-to-End Encryption (E2EE)**: For maximum security, you can enable E2EE for your sessions. AI tutor rooms are the exception: they are created with E2EE disabled, because the AI server has to process the audio.
 -   **Guest Access Control**: Guest access can be disabled globally from the admin settings, and each session's guest link has a configurable expiration time.
 
 This concludes the detailed guide to the **plugNmeet Moodle plugin**. You are now ready to build a secure, engaging, and fully-branded **Moodle video conferencing** experience for your users.

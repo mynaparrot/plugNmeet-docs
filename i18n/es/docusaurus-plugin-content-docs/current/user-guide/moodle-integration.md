@@ -10,10 +10,6 @@ sidebar_label: Integración con Moodle
 
 Bienvenido a la guía definitiva para integrar **plugNmeet**, una potente plataforma de **videoconferencia Moodle** de código abierto, en sus cursos Moodle. Este documento proporciona un recorrido exhaustivo, desde la configuración inicial hasta el aprovechamiento de funciones avanzadas, asegurando que pueda construir una experiencia de **aula virtual** fluida y atractiva. Con este **software de videoconferencia gratuito**, puede organizar **clases en línea en vivo**, seminarios web y reuniones sin salir de su sitio Moodle.
 
-:::info Disponibilidad del Agente de IA
-El Agente de IA de plugNmeet (un asistente de voz y pizarra 1 a 1) ya está disponible a través de la API de plugNmeet. Las próximas actualizaciones del plugin de Moodle añadirán controles directos para configurarlo desde los ajustes de su actividad. Consulte la [descripción general del Agente de IA](/docs/ai-agent/overview) y la [guía para educadores](/docs/ai-agent/educator-guide).
-:::
-
 ---
 
 ## 1. Introducción: Por qué plugNmeet es la mejor opción para Moodle
@@ -75,6 +71,7 @@ Este formulario le otorga un control granular sobre cada aspecto de la sesión.
 
 -   **Configuración General**:
     -   **Título de la Sala**: El nombre de su sesión (por ejemplo, "Seminario Semanal de Biología"). Esto es lo que verán los estudiantes.
+    -   **Modo de actividad**: Aparece justo debajo del título de la sala en cuanto el agente de IA está habilitado en todo el sitio. Mantenga **Conferencia web en vivo (estándar)** para una sala normal que además puede incluir al agente como cotutor, o elija **Tutor autónomo de IA (sala de estudio 1 a 1)** para que la actividad funcione como una sala de estudio privada con IA. Consulte la [sección 5](#5-actividades-con-agente-de-ia-y-tutor-de-ia-beta).
     -   **Mensaje de Bienvenida**: Un mensaje personalizado que aparece en el chat cuando los usuarios se unen. Ideal para publicar una agenda o instrucciones.
     -   **Máximo de Participantes**: Limita el número de usuarios que pueden unirse a la sesión.
 
@@ -113,10 +110,96 @@ plugNmeet está repleto de herramientas para fomentar la interacción y la colab
 -   **Funciones Impulsadas por IA**: Si están habilitadas en el servidor, puede acceder a:
     -   **Transcripción y Traducción en Vivo**: Obtenga una transcripción en tiempo real de la conversación, que los usuarios pueden traducir a su idioma preferido.
     -   **Resumen de Reuniones con IA**: Genere y descargue automáticamente un resumen de los puntos clave de la reunión.
+    -   **Agente de IA / tutor**: Un agente de voz puede unirse a una sala de conferencias como cotutor o convertir toda la actividad en una sala de estudio privada 1 a 1. Consulte la [sección 5](#5-actividades-con-agente-de-ia-y-tutor-de-ia-beta).
 
 ---
 
-## 5. Análisis avanzados, asistencia y seguimiento de finalización
+## 5. Actividades con agente de IA y tutor de IA (beta)
+
+:::info Disponibilidad del agente de IA (beta)
+El agente de IA de plugNmeet sigue en **beta** y aún no se ha publicado para disponibilidad general. Todo lo que se describe en esta sección corresponde a la implementación beta del plugin de Moodle y puede cambiar antes del lanzamiento general. Consulte la [descripción general del agente de IA](/docs/ai-agent/overview) y la [guía para educadores](/docs/ai-agent/educator-guide).
+:::
+
+El agente de IA es un tutor de voz en tiempo real que se ejecuta en su servidor plugNmeet. Moodle permite usarlo de dos maneras: como tutor de apoyo dentro de una conferencia estándar o mediante el modo de actividad **tutor autónomo de IA**, que convierte la actividad en una sala de estudio privada 1 a 1.
+
+### Requisitos previos y ajustes del sitio
+
+El agente no puede iniciarse sin el soporte del servidor. Su servidor plugNmeet debe tener habilitado el servicio de Agente de IA (Insights), ya sea a través del servicio de IA alojado de plugNmeet o con las credenciales de su propio proveedor de IA.
+
+Utilice una versión del plugin de Moodle que incluya la página de ajustes de IA. Los administradores del sitio pueden establecer los valores predeterminados y los límites en `Site administration > Plugins > plugNmeet > AI Agent & Tutor`.
+
+-   **Habilitar agente de IA** (Enable AI Agent): Activado de forma predeterminada. Si se desactiva, se ocultan los controles del agente y del tutor de IA en los ajustes de la actividad y se elimina el agente de los metadatos de la sala, de modo que no puede iniciarse ninguna sesión de IA.
+-   **Máximo de sesiones de IA simultáneas** (Maximum concurrent AI sessions): El límite superior que el profesorado puede permitir en una actividad (16 de forma predeterminada).
+-   **Duración predeterminada y máxima de la sesión de IA** (Default / maximum AI session duration): La duración precargada en las actividades nuevas (30 minutos de forma predeterminada) y el valor máximo que puede establecer el profesorado (60 de forma predeterminada, con un tope máximo de 120).
+-   **Permitir el acceso web globalmente** (Allow web fetch globally): Interruptor maestro del acceso web. Si está desactivado, ninguna actividad puede habilitarlo.
+-   **Credenciales opcionales del proveedor (BYOK)**: Proveedor de IA personalizado (Google Gemini u OpenAI), modelos de tiempo real, de delegación y de resumen, endpoint y cabecera de autorización, además de un proveedor de avatar parlante (Beyond Presence, Anam, Simli) con su propio ID de avatar y su clave. Estos secretos permanecen en los ajustes del sitio y nunca se escriben en los metadatos de la sala.
+-   **Servidores MCP externos** (External MCP servers): Hasta dos servidores MCP por HTTPS con cabeceras opcionales, un filtro de herramientas permitidas y un ámbito de aplicación (agente de IA, chat de texto o compartido).
+
+### Modos de actividad
+
+Cuando el agente de IA está habilitado en todo el sitio, los ajustes de la actividad incorporan un selector **Modo de actividad** bajo el título de la sala. En la interfaz en inglés, sus opciones se denominan *Live Web Conference (Standard)* y *AI Autonomous Tutor (1-on-1 Study Room)*.
+
+-   **Conferencia web en vivo (estándar)**: Una sala normal con todas las funciones de sala, grabación, chat y bloqueo. El agente se une como cotutor dentro de la sala solo cuando marca **Habilitar IA** en **Insights y funciones de IA** *y* **Habilitar agente de IA / cotutor** en **Ajustes del tutor y agente de IA**.
+-   **Tutor autónomo de IA (sala de estudio 1 a 1)**: La actividad funciona como una sala de estudio privada con IA. Se ocultan los ajustes propios de la conferencia, incluidos el máximo de participantes, la duración de la sala, la obligación de que el moderador se una primero y los ID de usuario generados automáticamente. Se requiere un tema de la lección y unas instrucciones.
+
+En las actividades de conferencia, el agente funciona siempre en el modo de conferencia estándar (modo de sesión 0): la configuración de sesiones autónomas y la asignación de participantes solo se aplican a las actividades de tutor de IA. Las salas de tutor de IA se crean con los análisis y las herramientas de trabajo que el tutor necesita (pizarra, bloc de notas compartido, encuestas y chat) habilitados, y con el cifrado de extremo a extremo desactivado.
+
+### Modos de sesión del tutor de IA
+
+En las actividades de tutor de IA, elija cómo se asignan las sesiones privadas de la sala:
+
+-   **Sesión abierta para cada usuario** (predeterminado): cada participante que entra recibe su propia sesión, que se inicia de forma automática. El número de sesiones simultáneas se limita con **Máximo de sesiones de IA simultáneas** (de 1 al límite del sitio, precargado con el menor valor entre 5 y dicho límite). Habilitar el acceso de invitados fuerza este modo.
+-   **Sesión controlada para estudiantes seleccionados**: solo reciben sesión los estudiantes que asigne. Seleccione hasta **32** usuarios matriculados (el selector solo muestra usuarios con `mod/plugnmeet:view`); utilice **Seleccionar todo**, **Borrar todo** o **Añadir grupo del curso** para completar la lista con rapidez. Se requiere al menos un estudiante y no se pueden asignar invitados. La lista se envía al servidor plugNmeet junto con la sala, que inicia sesiones solo para esos estudiantes.
+
+En las salas de tutor de IA, los estudiantes y demás participantes no necesitan esperar a que se una un moderador humano: cualquier usuario al que se le permita entrar en la actividad puede abrir la sala, incluidos los invitados con un enlace de invitado válido. Es intencional, porque el agente es el anfitrión de la sesión.
+
+### Configuración del agente
+
+La sección **Ajustes del tutor y agente de IA** configura el agente en cada actividad:
+
+-   **Nombre visible del agente** (`AI Tutor` de forma predeterminada): el nombre que ven los estudiantes en la página de la actividad y en la sala.
+-   **Tema de la lección** (obligatorio, 200 caracteres como máximo) e **Instrucciones (prompt del sistema)** (obligatorias): de qué trata la sesión y cómo debe enseñar el tutor.
+-   **Plantilla de tutor**: tutor de pizarra para materias STEM, tutor de idiomas o preparador de exámenes. Al elegir una plantilla se rellena el campo de instrucciones tras un mensaje de confirmación; **Personalizada** le permite escribir las suyas.
+-   **Permisos de herramientas** (todos activados de forma predeterminada): escritura en la pizarra, captura visual de la pizarra, creación de encuestas y cuestionarios, escritura en el bloc de notas y mensajes de chat.
+-   **Acceso web**: **Permitir la obtención de contenido web** está desactivado de forma predeterminada y solo se ofrece cuando el acceso web está habilitado en todo el sitio, con una lista opcional de URL de fuentes de conocimiento permitidas.
+-   **Límites del tema**: exigir estrictamente el tema de la lección (activado de forma predeterminada), subtemas permitidos, temas prohibidos y frecuencia con la que la conversación se reconduce al tema (cada 3 a 12 turnos; 6 de forma predeterminada).
+-   **Idioma y voz**: códigos de idioma hablado, de destino y de instrucciones, un nombre de voz y la velocidad del habla (0,5–2,0).
+-   **Duración máxima de la sesión (minutos)**: un único límite controla la sesión de IA, el audio de IA y el avatar parlante, desde 1 minuto hasta el límite del sitio (tope máximo de 120).
+-   **Recordar el progreso del estudiante entre sesiones** (activado de forma predeterminada): el contexto de la sesión anterior se envía junto con la próxima sesión del estudiante, de modo que el tutor continúa donde el estudiante se quedó.
+-   **Usar la puntuación del tutor de IA para el libro de calificaciones** (activado de forma predeterminada en las actividades de tutor de IA): la mejor puntuación de la sesión de IA pasa a ser la calificación en lugar del progreso de asistencia.
+-   **Avatar parlante**: disponible solo cuando la administración lo permite. Los minutos de vídeo del avatar se facturan por separado del audio de IA y del uso de tokens.
+-   **Acciones e hitos obligatorios del agente** (avanzado): con qué frecuencia debe el tutor dibujar en la pizarra, lanzar cuestionarios, escribir notas y proponer ejercicios (cada valor de 0 a 20), además de los hitos requeridos (hasta 16 entradas de 240 caracteres). Déjelos en 0 o vacíos para omitirlos. Solo se envía una cuota para una herramienta que usted haya permitido.
+
+### La experiencia del estudiante
+
+1.  La página de la actividad muestra un aviso de IA con el nombre del agente y el tema de la lección en lugar del panel de sesión en vivo.
+2.  Los estudiantes de una actividad de tutor de IA ven **Iniciar sesión de tutoría con IA** la primera vez y **Continuar la sesión de tutoría con IA** en cuanto existe un resumen de sesión para ellos.
+3.  Al pulsar el botón se solicita un token de acceso y la sala se abre en una pestaña nueva. La sesión del tutor se inicia de forma automática: no hay que esperar a ningún moderador ni el agente necesita un inicio de sesión aparte.
+4.  Los estudiantes nunca ven el panel en vivo de la actividad en las actividades de tutor de IA; solo lo ven los usuarios con `mod/plugnmeet:manage`. La carga a la pizarra y "Añadir encuesta desde el cuestionario" pertenecen a las actividades de conferencia y aquí están ocultas.
+5.  Los invitados entran con un enlace de invitado válido cuando el acceso de invitados está habilitado en la actividad y siempre obtienen una sesión abierta propia.
+
+### Informes, finalización y calificaciones
+
+Los informes de las sesiones de IA se basan en el resumen de la sesión que el servidor genera al terminar cada sesión:
+
+-   El webhook de Moodle incorpora cada resumen a las estadísticas de la actividad del estudiante: sesiones completadas, mejor puntuación y duración de la sesión, además de las señales de encuestas, pizarra y micrófono. Cada artefacto se cuenta una sola vez.
+-   La **finalización de actividad** incorpora dos reglas: **Sesión de tutoría con IA completada** y **Puntuación mínima de IA** (0–100). Solo aparecen en las actividades que realmente utilizan un agente.
+-   El informe de asistencia del profesorado añade las columnas **Sesiones de IA completadas** y **Mejor puntuación de IA**, y la vista de asistencia de cada estudiante muestra el último informe de dominio (puntuación, mejor puntuación, nivel de dominio, conceptos dominados, practicados y con dificultades, precisión en los cuestionarios, próximo enfoque y actividad de preparación recomendada) junto con un aviso de continuidad.
+-   La pestaña **Artefactos** incluye el resumen de la sesión del tutor de IA con un informe de dominio (resumen narrativo, notas de la rúbrica, evaluación del cuestionario, actividad en el espacio de trabajo, uso de tokens y de avatar con el costo estimado, registro de progreso y el plan para la siguiente sesión), además de los artefactos de transcripción del agente de IA, uso del agente de IA y uso del avatar del agente de IA.
+-   Los usuarios con la capacidad `mod/plugnmeet:downloadanalyticsreport` o `mod/plugnmeet:downloadartifacts` pueden descargar el resumen de IA como informe XLSX. La descarga del JSON sin procesar está restringida a los usuarios autorizados para consultar los análisis.
+-   Las actividades de tutor de IA ocultan los elementos de progreso de levantar la mano y de activar la cámara web, porque el agente no los utiliza.
+
+### Controles de acceso y límites
+
+-   **Capacidades**: `mod/plugnmeet:view` controla el acceso a la actividad, `mod/plugnmeet:manage` el panel del profesorado, y `mod/plugnmeet:viewartifacts`, `downloadartifacts` y `downloadanalyticsreport` los informes de IA.
+-   **Acceso de invitados**: sigue sujeto al interruptor global del sitio y a la casilla de cada actividad. En las actividades de tutor de IA, el acceso de invitados fuerza el modo de sesión abierta, ya que los invitados nunca pueden ser usuarios controlados.
+-   **Límites estrictos** que aplica el plugin: 32 estudiantes asignados por sesión controlada; sesiones simultáneas limitadas por el ajuste del sitio; de 1 a 120 minutos por sesión; tema de la lección de 200 caracteres; reconducción al tema cada 3 a 12 turnos; de 0 a 20 por acción obligatoria; 16 hitos de 240 caracteres; dos servidores MCP, solo por HTTPS y con hasta 16 cabeceras.
+-   **Cifrado**: las salas de tutor de IA se crean con el cifrado de extremo a extremo desactivado, porque el servidor tiene que procesar el audio.
+-   Puesto que esta integración está en beta, pruebe las sesiones de IA, las reglas de finalización y las calificaciones en un curso de prueba antes de utilizarlas para una evaluación real.
+
+---
+
+## 6. Análisis avanzados, asistencia y seguimiento de finalización
 
 La integración de plugNmeet con Moodle proporciona información inigualable sobre la participación de los estudiantes.
 
@@ -141,13 +224,15 @@ Esta es una de las características más potentes para las **aulas virtuales de 
     -   Requerir que los estudiantes **envíen al menos un mensaje de chat**.
     -   Requerir que los estudiantes **activen su cámara web** al menos una vez.
 
+En las actividades que utilizan el agente de IA aparecen dos criterios adicionales: **Sesión de tutoría con IA completada** y **Puntuación mínima de IA** (0–100). Consulte la [sección 5](#5-actividades-con-agente-de-ia-y-tutor-de-ia-beta).
+
 Este sistema va más allá de la visualización pasiva y fomenta un compromiso activo y medible.
 
 ![Captura de pantalla de la configuración de finalización de actividad, con reglas personalizadas de plugNmeet como "completionminutes" y "completionchatmessages" marcadas.](/img/moodle/moodle_5.png)
 
 ---
 
-## 6. Monitoreo e interacción de sesiones en tiempo real
+## 7. Monitoreo e interacción de sesiones en tiempo real
 
 ### Panel de control en vivo en la actividad
 
@@ -206,7 +291,7 @@ Para los administradores, plugNmeet ofrece una "extracción de datos en vivo" en
 
 ---
 
-## 7. Gestión de grabaciones y artefactos Post-Sesión
+## 8. Gestión de grabaciones y artefactos Post-Sesión
 
 Todos los archivos generados durante sus sesiones están perfectamente organizados y accesibles directamente desde la página de actividad de Moodle.
 
@@ -243,13 +328,13 @@ Esta pestaña contiene todos los demás archivos generados por la sesión, regid
 
 ---
 
-## 8. Seguridad y privacidad
+## 9. Seguridad y privacidad
 
 plugNmeet está diseñado pensando en la seguridad para instituciones educativas.
 
 -   **Permisos Basados en Roles**: El plugin respeta los roles de Moodle. Por ejemplo, solo los usuarios con la capacidad `mod/plugnmeet:viewrecordings` pueden ver la pestaña de grabaciones. El Informe de Salas Activas también está protegido por una capacidad específica (`mod/plugnmeet:viewactiveroomsreport`).
 -   **Seguro de forma predeterminada**: Utilice la **Configuración de Bloqueo Predeterminada** en su actividad para crear un entorno controlado donde los estudiantes deben solicitar permiso para compartir su pantalla o pizarra.
--   **Cifrado de Extremo a Extremo (E2EE)**: Para máxima seguridad, puede habilitar E2EE para sus sesiones.
+-   **Cifrado de Extremo a Extremo (E2EE)**: Para máxima seguridad, puede habilitar E2EE para sus sesiones. Las salas de tutor de IA son la excepción: se crean con el E2EE desactivado, porque el servidor de IA tiene que procesar el audio.
 -   **Control de Acceso de Invitados**: El acceso de invitados se puede deshabilitar globalmente desde la configuración de administración, y el enlace de invitado de cada sesión tiene un tiempo de caducidad configurable.
 
 Esto concluye la guía detallada del **plugin plugNmeet Moodle**. Ahora está listo para construir una experiencia de **videoconferencia de Moodle** segura, atractiva y completamente personalizada para sus usuarios.

@@ -1,7 +1,7 @@
 ---
 title: plugNmeet WordPress Plugin | Add Video Conferencing to Your Site
 description: How to install and configure the plugNmeet WordPress plugin to add secure, self-hosted video conferencing directly to your WordPress website.
-keywords: [wordpress, plugin, wordpress integration, video conference wordpress, webrtc wordpress, zoom alternative wordpress]
+keywords: [wordpress, plugin, wordpress integration, video conference wordpress, webrtc wordpress, zoom alternative wordpress, ai agent wordpress, ai tutor wordpress]
 sidebar_position: 4
 sidebar_label: WordPress Integration
 ---
@@ -12,10 +12,6 @@ Welcome to the definitive guide for integrating **plugNmeet**, the powerful, ope
 
 ---
 
-:::info AI Agent Availability
-The plugNmeet AI Agent (a 1-on-1 voice and whiteboard assistant) is available today through the plugNmeet API. Upcoming WordPress plugin updates will add direct UI controls for it. See the [AI Agent overview](/docs/ai-agent/overview) and the [Developer & API Guide](/docs/ai-agent/developer-guide).
-:::
-
 ## 1. Key Features of the WordPress Integration
 
 The plugNmeet plugin is more than just a way to embed a video call; it's a deep integration that brings powerful management tools directly into your WordPress dashboard.
@@ -25,6 +21,7 @@ The plugNmeet plugin is more than just a way to embed a video call; it's a deep 
 *   **Advanced Post-Session Analytics:** Go beyond simple attendance. Get detailed reports on participant engagement, talk time, and connection quality, all exportable to Excel.
 *   **Full Asset Control:** Easily access, download, and manage all room assets, including recordings, speech transcripts, and AI-generated meeting summaries.
 *   **Role-Based Permissions:** Use standard WordPress user roles to control who can join meetings as a moderator and who can manage recordings.
+*   **AI Agent Rooms (beta):** Run an autonomous 1-on-1 voice and whiteboard agent, or let an agent join a normal conference, from the same room configuration screen.
 *   **Developer Friendly:** Extend the plugin's functionality by hooking into webhook events to process real-time meeting data.
 
 ---
@@ -89,6 +86,12 @@ This form gives you granular control over every aspect of the session.
 
 ![The detailed room configuration interface for the PlugNmeet WordPress plugin, showing multiple tabs for customization.](/img/wordpress/3.png)
 
+#### Room Mode
+When the AI Agent is enabled site-wide, the page header shows a **Room mode** switch above the tabs:
+
+-   **Live Web Conference:** A normal multi-user room. An AI agent can take part in it once you enable **Run AI agent in this room** under **Insights**.
+-   **Autonomous AI Agent (1-on-1):** The room hosts only AI agent sessions. Each participant gets their own session, and several can run at the same time up to the room's concurrent session limit. See [Section 4](#4-ai-agent-rooms-beta).
+
 #### Basic
 This tab covers the essential information for your room.
 - **Title & Description:** Give your meeting room a clear title and an optional description.
@@ -114,7 +117,7 @@ This tab provides a wide range of settings to control specific functionalities w
 - **End-to-End Encryption:** Enable E2EE for maximum security.
 
 #### Insights AI
-In this tab, you can enable or disable AI-powered features for the meeting, such as automatic transcription and meeting summaries.
+This tab holds two cards. **Insights & AI meeting tools** enables transcription, chat translation and meeting summaries. **AI Agent & 1-on-1 autonomous session** (beta, visible when the AI Agent is enabled site-wide) holds the agent instructions, guardrails, workspace tools and limits — see [Section 4](#4-ai-agent-rooms-beta).
 
 #### Default Lock Settings
 Configure the initial "locked" state for various features when a participant joins. For example, you can start the meeting with microphones, webcams, or the whiteboard locked to maintain order. Moderators can unlock these features during the meeting.
@@ -173,7 +176,76 @@ Now, all your direct room links will open in a clean, professional layout using 
 
 ---
 
-## 4. Post-Session Management
+## 4. AI Agent Rooms (beta)
+
+:::info AI Agent Availability (beta)
+The plugNmeet AI Agent is still in beta and has not been released for general availability. The WordPress integration described in this section documents the beta implementation and may change before general release. See the [AI Agent overview](/docs/ai-agent/overview) and the [Developer & API Guide](/docs/ai-agent/developer-guide).
+:::
+
+The agent runs on your plugNmeet server, so the server must have the AI Agent service enabled — either the plugNmeet hosted AI service or your own provider (BYOK). WordPress cannot start a session without it.
+
+### Site settings
+
+Configure the site-wide behaviour under **Plug-N-Meet > Settings**:
+
+-   **Enable AI Agent** (default **Yes**). Turning it off removes the **Room mode** switch and the agent card, and rooms saved in AI agent mode fall back to a normal conference.
+-   **Maximum concurrent AI sessions** (default 10) caps what a room may request.
+-   **Default AI session duration** (default 30 minutes) and **Maximum AI session duration** (default 60, up to 120) bound each session.
+-   **Allow web fetch globally** (default **No**) must be on before a room can let the agent read knowledge URLs.
+-   **Allow AI avatar** (default **No**) must be on before a room can enable the talking avatar.
+-   **MCP servers** — three slots are available, and each slot has an enabled toggle, a name, URL, headers, allowed tools and a scope (AI agent only, AI text chat only, or shared).
+-   **AI Avatar (BYOK)** and **Enable custom AI provider** let you use your own avatar provider (Beyond Presence, Anam, Simli) or AI provider (Google Gemini, OpenAI-compatible) credentials and models instead of the plugNmeet defaults.
+
+### Room modes
+
+Set the **Room mode** switch at the top of the room edit form:
+
+-   **Live Web Conference** — a normal multi-user room. Enable **Run AI agent in this room** in the agent card to let the agent take part as an additional participant. No per-user autonomous session is created.
+-   **Autonomous AI Agent (1-on-1) → Open session for each user** (default) — every visitor, guests included, gets a private session that starts on entry, up to the room's **Maximum concurrent sessions**.
+-   **Autonomous AI Agent (1-on-1) → Controlled session for selected users** — only the WordPress users you pick may start a session. Use **Select users** to search by name, email or role; between 1 and 32 users are allowed.
+
+The rooms list has a **Mode** column so you can tell conference and agent rooms apart.
+
+### Agent configuration
+
+The **AI Agent & 1-on-1 autonomous session** card accepts:
+
+-   **Session topic** (200 characters or fewer) and **Agent instructions** — both required. **Preset instructions** fills the instructions with a ready-made prompt (customer support, product demo, 1-on-1 tutor, language coach, interview screener); keep **Custom instructions** to write your own.
+-   **Agent display name** (default "AI Assistant") and **Maximum session duration**. Under **Language & voice**: spoken language, reply language, instructions language, voice and speaking rate (0.5–2.0).
+-   **Workspace tools** — whiteboard writing, whiteboard vision, polls, notepad writing and chat messages, plus **Allow web fetch** with **Knowledge URLs** when web fetch is allowed site-wide, and **Enable MCP servers** when at least one server is configured.
+-   **Topic boundaries & guardrails** — allowed subtopics, forbidden topics, strict topic enforcement and the topic reminder interval (3–12 turns).
+-   **Mandatory agent actions & milestones** — minimum whiteboard drawings, quizzes, notepad entries and participant exercises (0–20 each) and up to 16 required milestones of 240 characters each.
+
+### What AI agent mode changes
+
+An autonomous AI agent room always enables the whiteboard, shared notepad, polls, chat, analytics and breakout rooms, and forces end-to-end encryption off. It ignores the room's participant limit and default lock settings, and **Moderator join first** does not apply — the session starts with the first allowed participant. The **Run AI agent in this room** toggle is hidden because the agent always runs.
+
+### Joining an AI agent room
+
+Agent rooms use the same shortcode or direct link as any other room. The page shows the agent name and session topic with a **1-on-1 Autonomous AI Session** badge, and the join button reads **Start AI Session**. The session starts on entry — there is no separate agent login, external agent URL or extra start step.
+
+What a visitor needs depends on the session mode:
+
+-   **Open session for each user** — every visitor joins immediately, within the concurrent session limit.
+-   **Controlled session for selected users** — the visitor must be logged in and on the **Allowed participants** list. Guests see a notice asking them to log in, and logged-in users outside the list are rejected. Users whose WordPress role joins them as a moderator bypass the list.
+
+Logged-in users are tied to their WordPress account, so the session report is attached to a real user. Room passwords still apply per role, and the recordings table is not shown on agent room pages because a 1-on-1 session has no recording to display.
+
+### Limits and guardrails
+
+-   **Session length:** the room may request up to the site maximum (default 60, up to 120 minutes). The same duration caps the AI audio budget and the avatar.
+-   **Concurrency:** the effective limit is the lower of the room setting and the site-wide maximum.
+-   **Web fetch:** needs the site-wide toggle, the room opt-in and HTTPS URLs only (up to 32).
+-   **Avatar:** needs the site-wide toggle plus **Enable a talking avatar** in the room, and runs at most for the session duration.
+-   **MCP tools:** only servers enabled in the settings with the AI agent or shared scope, and only while **Enable MCP servers** stays on.
+
+### AI session reports
+
+Open **Plug-N-Meet > Artifacts**, choose the room and open the artifact the agent session produced. Its details page shows the **AI Session Report**: agent, topic, start and end time, end reason, off-topic redirects, duration, turns, total tokens and estimated cost, the overall score and mastery level, narrative summary, rubric notes, concepts mastered, practiced or struggled with, key terms, quiz evaluation, progress log, workspace activity (whiteboard, notepad and tools used), the next session plan, token usage per role and avatar usage. **Download Excel** exports the report.
+
+---
+
+## 5. Post-Session Management
 
 After a meeting concludes, all generated assets are neatly organized and accessible from the **Plug-N-Meet > Rooms** page in your WordPress admin area. From the rooms list, you can access the **Recordings** and **Artifacts** for each session.
 
@@ -193,12 +265,13 @@ The **Artifacts** page contains all other files and data generated during the se
 - **Analytics Reports:** Download comprehensive post-meeting analytics in Excel format, detailing participant engagement, talk time, connection quality, and more.
 - **AI-Generated Summaries:** Access and download meeting summaries created by the AI.
 - **Transcription Files:** Download speech-to-text transcripts of the meeting audio.
+- **AI Session Reports (beta):** Open a 1-on-1 agent session artifact to see its report — scores, narrative summary, quiz evaluation, progress log, workspace activity, token usage and avatar usage — and export it with **Download Excel**. See [Section 4](#4-ai-agent-rooms-beta).
 
 ![Artifact details](/img/wordpress/8.png)
 
 ---
 
-## 5. Advanced Configuration
+## 6. Advanced Configuration
 
 ### Overriding Plugin Templates for Theme Developers
 
@@ -243,9 +316,10 @@ function my_plugnmeet_webhook_handler( $data ) {
 
 ---
 
-## 6. Security and Privacy
+## 7. Security and Privacy
 
 Security is a core strength of the plugNmeet platform.
 *   **Data Control:** Because you control the server (either self-hosted or through our private cloud), you control your data.
 *   **On-Premises Hosting:** For maximum privacy, the open-source plugNmeet server can be installed on your own on-premises hardware, ensuring sensitive data never leaves your network. This is ideal for organizations with strict data compliance needs (e.g., GDPR, HIPAA).
-*   **Encryption:** All communication is encrypted by default using WebRTC standards. For maximum security, you can enable **End-to-End Encryption (E2EE)** for your meetings.
+*   **Encryption:** All communication is encrypted by default using WebRTC standards. For maximum security, you can enable **End-to-End Encryption (E2EE)** for your meetings. Autonomous AI agent rooms force E2EE off.
+*   **AI credentials:** Bring-your-own-key values saved in **Plug-N-Meet > Settings** (custom AI provider key, avatar API key, MCP headers) are stored in the WordPress options table in plain text. Restrict administrator access accordingly.
