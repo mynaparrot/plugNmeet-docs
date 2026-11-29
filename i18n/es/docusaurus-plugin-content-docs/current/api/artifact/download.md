@@ -38,6 +38,7 @@ Este punto final es solo para tipos de artefactos que representan un archivo fí
 | msg         | string  | Mensaje de respuesta.            |
 | status_code | string  | [Código de estado](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10) de la respuesta. |
 | token       | string  | El token de descarga de un solo uso. |
+| msg_key | string | Clave opcional legible por máquina para el mensaje de respuesta; útil para traducir `msg`. |
 
 Después de recibir el token, puede proporcionar la siguiente URL de descarga a su usuario:
 `https://Su-Servidor-plugNmeet.com/download/artifact/EL_TOKEN_AQUÍ`

@@ -36,6 +36,7 @@ Esto es útil para crear paneles de administración o herramientas de moderació
 | msg     | string                | raíz     | Mensaje de respuesta.         |
 | status_code | string | raíz     | [Código de estado](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10) de la respuesta. |
 | room    | object\<[Sala](#sala)>| raíz     | Contiene los detalles de la sala.    |
+| msg_key | string                | raíz     | Clave opcional legible por máquina para el mensaje de respuesta; útil para traducir `msg`. |
 
 ### Sala
 
@@ -43,6 +44,7 @@ Esto es útil para crear paneles de administración o herramientas de moderació
 | -------------------- | -------------------------------------------- | --------------------------------- |
 | room_info            | object\<[Información de la Sala](#información-de-la-sala)>             | Detalles sobre la sala.           |
 | participants_info    | array\<[Información del Participante](#información-del-participante)>| Lista de los participantes actuales.     |
+| breakout_rooms       | array\<[Sala](#sala)>                        | Salas de grupo anidadas de esta sala. Una sala de grupo tiene la misma estructura, incluido su propio `breakout_rooms`, por lo que el árbol puede estar anidado. |
 
 ### Información de la sala
 
@@ -52,9 +54,11 @@ Esto es útil para crear paneles de administración o herramientas de moderació
 | room_id             | string  | ID único de la sala.                             |
 | sid                 | string  | ID de sesión único de la sala (SID).                                   |
 | joined_participants | number  | Número total de usuarios que se han unido.      |
-| is_running          | boolean | Indica si la sala se encuentra actualmente activa.  |
-| is_recording        | boolean | Indica si la grabación está en curso.      |
-| is_active_rtmp      | boolean | Indica si la transmisión RTMP está activa.      |
+| is_running          | number  | `1` si la sala está activa en este momento, `0` en caso contrario. |
+| is_recording        | number  | `1` si la grabación está en curso, `0` en caso contrario.      |
+| is_active_rtmp      | number  | `1` si la transmisión RTMP está activa, `0` en caso contrario.      |
+| is_breakout_room    | number  | `1` si esta sala es una sala de grupo, `0` en caso contrario. |
+| parent_room_id      | string  | ID de la sala principal cuando se trata de una sala de grupo; vacío en caso contrario. |
 | creation_time       | number  | Fecha y hora de creación de la sala (marca de tiempo Unix).        |
 | metadata            | string  | Metadatos de la sala.                              |
 | webhook_url         | string  | URL del webhook asociada a la sala.       |
@@ -69,4 +73,4 @@ Esto es útil para crear paneles de administración o herramientas de moderació
 | state      | string  | Estado del participante.                          |
 | metadata   | string  | Metadatos del participante.                       |
 | joined_at  | number  | Fecha y hora en que se unió el participante (marca de tiempo Unix).|
-| version    | number  | Información de la versión.
+| version    | number  | Información de la versión.                        |

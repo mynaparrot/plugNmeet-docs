@@ -42,6 +42,7 @@ This is particularly useful for building features that require a history of past
 | msg               | string                      | root     | Response message.                 |
 | status_code | string | root     | Response [status code](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10). |
 | [result](#result) | object                      | root     | Contains the results data.        |
+| msg_key | string | root | Optional machine-readable key for the response message, useful for localizing `msg`. |
 
 ### Result
 
@@ -64,4 +65,4 @@ This is particularly useful for building features that require a history of past
 | webhook_url         | string | Webhook URL associated with the room.                                                         |
 | created             | string | Room creation time.                                                                           |
 | ended               | string | Room end time.                                                                                |
-| analytics_file_id   | string | Analytics file identifier, if available.                                                      |
+| analytics_file_id   | string | Analytics file identifier. The field is omitted when no analytics file exists.                |

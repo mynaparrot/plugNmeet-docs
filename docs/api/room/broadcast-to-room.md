@@ -19,7 +19,7 @@ This endpoint is ideal for building integrations that require server-to-client c
 
 ## Request Parameters
 
-The request must contain either a `chat_msg` or a `notification_msg` object.
+The request must contain exactly one of `chat_msg` or `notification_msg`; sending both is rejected.
 
 | Field            | Type    | Required | Description                                                                                             |
 | ---------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------- |
@@ -52,7 +52,7 @@ This object represents a system-level notification that will pop up on the user'
 | Field      | Type                                                                                                                           | Required | Description                                                                 |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------ | -------- | --------------------------------------------------------------------------- |
 | text       | string                                                                                                                         | Yes      | The text content of the notification.                                       |
-| type       | [NatsSystemNotificationTypes](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_nats_msg.proto#L142) | No       | The style of the notification. `0 = info`; `1 = warning`; `3 = error`       |
+| type       | [NatsSystemNotificationTypes](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_nats_msg.proto#L161) | No       | The style of the notification. `0 = info` (default); `1 = warning`; `2 = error` |
 | with_sound | boolean                                                                                                                        | No       | If `true`, the notification will play a sound for the recipient.            |
 
 ## Example
@@ -103,3 +103,4 @@ This object represents a system-level notification that will pop up on the user'
 | status      | boolean | Indicates if the request was successful. |
 | msg         | string  | Response message.                        |
 | status_code | string  | Response [status code](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10). |
+| msg_key | string | Optional machine-readable key for the response message, useful for localizing `msg`. |

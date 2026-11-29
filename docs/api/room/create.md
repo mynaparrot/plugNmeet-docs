@@ -506,3 +506,4 @@ This feature is available only if the server configuration `client > copyright_c
 | msg                                             | string                         | Response message.         |
 | status_code | number      | Response [status code](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10). |
 | [room_info](/docs/api/room/room-info#room-info) | object | Details about the room.   |
+| msg_key | string | Optional machine-readable key for the response message, useful for localizing `msg`. |

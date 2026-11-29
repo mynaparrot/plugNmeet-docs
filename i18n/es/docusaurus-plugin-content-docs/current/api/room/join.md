@@ -85,6 +85,7 @@ Este endpoint genera un token temporal que otorga a un usuario acceso a una sala
 | msg    | string  | raíz     | Mensaje de respuesta.         |
 | status_code | string | raíz     | [Código de estado](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10) de la respuesta. |
 | token  | string  | raíz     | El token de acceso.           |
+| msg_key | string | raíz | Clave opcional legible por máquina para el mensaje de respuesta; útil para traducir `msg`. |
 
 ### Uso del token de acceso
 

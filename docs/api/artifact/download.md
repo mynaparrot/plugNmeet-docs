@@ -38,6 +38,7 @@ This endpoint is only for artifact types that represent a physical file, such as
 | msg    | string | Response message.                |
 | status_code | string  | Response [status code](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10). |
 | token  | string | The one-time-use download token.   |
+| msg_key | string | Optional machine-readable key for the response message, useful for localizing `msg`. |
 
 After receiving the token, you can provide the following download URL to your user:
 `https://Your-Plug-N-Meet-Server.com/download/artifact/THE_TOKEN_HERE`

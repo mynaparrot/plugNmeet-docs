@@ -35,3 +35,4 @@ Esto es útil para mostrar información detallada sobre una grabación en la int
 | status_code | string | raíz     | [Código de estado](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10) de la respuesta. |
 | [recording_info](/docs/api/recording/fetch#información-de-la-grabación)     | object\<[Recording Info](/docs/api/recording/fetch#información-de-la-grabación)> | raíz     | Información detallada de la grabación |
 | [room_info](/docs/api/room/fetch-past#información-de-sala-anterior)          | object\<[past-room-info](/docs/api/room/fetch-past#información-de-sala-anterior)> | raíz     | Información de la sala anterior |
+| msg_key | string | raíz | Clave opcional legible por máquina para el mensaje de respuesta; útil para traducir `msg`. |

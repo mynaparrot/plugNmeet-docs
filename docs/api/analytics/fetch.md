@@ -45,6 +45,7 @@ Endpoint: `/analytics/fetch`
 | status            | boolean                     | root     | Indicates if the request was successful. |
 | msg               | string                      | root     | Response message.                 |
 | [result](#result) | object                      | root     | Contains the analytics data.      |
+| msg_key | string | root | Optional machine-readable key for the response message, useful for localizing `msg`. |
 
 ### Result
 

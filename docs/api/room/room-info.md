@@ -36,6 +36,7 @@ This is useful for building administrative dashboards or moderation tools where 
 | msg     | string                | root     | Response message.         |
 | status_code | string | root     | Response [status code](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10). |
 | room    | object\<[Room](#room)>| root     | Contains room details.    |
+| msg_key | string                | root     | Optional machine-readable key for the response message, useful for localizing `msg`. |
 
 ### Room
 
@@ -43,6 +44,7 @@ This is useful for building administrative dashboards or moderation tools where 
 | -------------------- | -------------------------------------------- | --------------------------------- |
 | room_info            | object\<[Room Info](#room-info)>             | Details about the room.           |
 | participants_info    | array\<[Participant Info](#participant-info)>| List of current participants.     |
+| breakout_rooms       | array\<[Room](#room)>                        | Nested breakout rooms of this room. A breakout room has the same structure, including its own `breakout_rooms`, so the tree can be nested. |
 
 ### Room Info
 
@@ -52,9 +54,11 @@ This is useful for building administrative dashboards or moderation tools where 
 | room_id             | string  | Unique room ID.                             |
 | sid                 | string  | Room unique session ID.                                   |
 | joined_participants | number  | Total number of users who have joined.      |
-| is_running          | boolean | Indicates if the room is currently active.  |
-| is_recording        | boolean | Indicates if recording is in progress.      |
-| is_active_rtmp      | boolean | Indicates if RTMP streaming is active.      |
+| is_running          | number  | `1` if the room is currently active, `0` otherwise. |
+| is_recording        | number  | `1` if recording is in progress, `0` otherwise. |
+| is_active_rtmp      | number  | `1` if RTMP streaming is active, `0` otherwise. |
+| is_breakout_room    | number  | `1` if this room is a breakout room, `0` otherwise. |
+| parent_room_id      | string  | ID of the parent room when this is a breakout room; empty otherwise. |
 | creation_time       | number  | Room creation time (Unix timestamp).        |
 | metadata            | string  | Room metadata.                              |
 | webhook_url         | string  | Webhook URL associated with the room.       |

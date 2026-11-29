@@ -89,3 +89,4 @@ La API proporciona una respuesta inmediata que indica que el trabajo de unión h
 | status      | boolean | Indica si la solicitud fue exitosa.                                                                                                      |
 | msg         | string  | Un mensaje confirmando que el trabajo fue puesto en cola.                                                                                |
 | status_code | number  | [Código de estado](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10) de la respuesta. |
+| msg_key | string | Clave opcional legible por máquina para el mensaje de respuesta; útil para traducir `msg`. |

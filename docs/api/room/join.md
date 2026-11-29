@@ -85,6 +85,7 @@ This endpoint generates a temporary token that grants a user access to a specifi
 | msg    | string  | root     | Response message.         |
 | status_code | string | root     | Response [status code](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10). |
 | token  | string  | root     | The join token.           |
+| msg_key | string | root | Optional machine-readable key for the response message, useful for localizing `msg`. |
 
 ### Using the Join Token
 

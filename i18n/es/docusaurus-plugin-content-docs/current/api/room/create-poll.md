@@ -124,6 +124,7 @@ Cada entrada en el array `options` representa una opción seleccionable.
 | msg         | string  | Mensaje de respuesta.                        |
 | poll_id     | string  | El ID único de la encuesta recién creada. |
 | status_code | string  | [Código de estado](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10) de la respuesta. |
+| msg_key | string | Clave opcional legible por máquina para el mensaje de respuesta; útil para traducir `msg`. |
 
 ## Respuestas de error
 

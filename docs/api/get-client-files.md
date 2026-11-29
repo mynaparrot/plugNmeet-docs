@@ -19,8 +19,8 @@ It also gives you complete branding freedom. Since this method isn't tied to a s
 ### How to Use
 
 1.  Call the `/getClientFiles` endpoint from your server-side application.
-2.  The API will respond with two arrays: `css` and `js`, containing the URLs to the required asset files.
-3.  Construct the full URL for each filename. The API returns plain filenames (e.g., `app.js`). You must prepend your Plug-N-Meet server's asset path and the correct subdirectory (`/js/` for JavaScript files, `/css/` for CSS files). For example: `https://plugnmeet.example.com/assets/js/app.js`.
+2.  The API responds with two arrays, `css_files` and `js_files`, listing the filenames of the required asset files. The legacy `css` and `js` arrays are deprecated aliases kept for backward compatibility; use `css_files` and `js_files` instead.
+3.  Construct the full URL for each filename. The API returns plain filenames (e.g., `app.js`). Prepend the assets path and the correct subdirectory (`/js/` for JavaScript files, `/css/` for CSS files). For example: `https://plugnmeet.example.com/assets/js/app.js`. The response may also include `static_assets_path` and `server_url`. Both fields are optional, so use each value the API returns in preference to any fallback and derive your own only for a field that is omitted — for example, take the server URL from your own configuration, then build the assets path from it by appending `/assets`.
 4.  In the HTML page where you want to display the conference, dynamically generate `<link>` and `<script>` tags using the full URLs you just created.
 5.  Ensure you have a `div` with the id `plugNmeet-app` in your `<body>`, as this is where the React application will mount itself.
 
@@ -44,6 +44,11 @@ For implementation examples, refer to the [conference.php](https://github.com/my
 | status_code | string  | root     | Response [status code](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10). |
 | css_files         | array   | root     | An array of required CSS filenames.                                                                                            |
 | js_files          | array   | root     | An array of required JavaScript filenames.                                                                                     |
+| css               | array   | root     | Deprecated alias of `css_files`, kept for backward compatibility.                                                              |
+| js                | array   | root     | Deprecated alias of `js_files`, kept for backward compatibility.                                                               |
+| static_assets_path | string | root     | Optional public path to the assets directory. May be omitted.                                                                  |
+| server_url        | string  | root     | Optional URL of the plugNmeet server. May be omitted.                                                                          |
+| msg_key           | string  | root     | Optional machine-readable key for the response message, useful for localizing `msg`.                                           |
 
 ### Example HTML Structure
 
@@ -51,8 +56,8 @@ Here is a simplified example using PHP to illustrate the logic. This approach ca
 
 ```php
 <?php
-// 1. Define your server URL.
-$plugnmeet_server_url = 'https://plugnmeet.example.com';
+// 1. Fallback server URL, used only if the response omits these fields.
+$fallback_server_url = 'https://plugnmeet.example.com';
 
 // 2. Call the /getClientFiles API and get the response.
 // This is a sample response for demonstration.
@@ -60,10 +65,13 @@ $api_response = [
     'status' => true,
     'css_files' => ['styles.8f34.css', 'vendor.9c3a.css'],
     'js_files' => ['runtime.3e4a.js', 'vendor.b12c.js', 'app.5d6e.js', 'main-module.a4f1.js'],
+    'static_assets_path' => 'https://plugnmeet.example.com/assets',
+    'server_url' => 'https://plugnmeet.example.com',
 ];
 
-// 3. Construct the base path for your assets.
-$assets_path = $plugnmeet_server_url . '/assets';
+// 3. Always prefer the values returned by the API; fall back only when one is missing.
+$plugnmeet_server_url = $api_response['server_url'] ?? $fallback_server_url;
+$assets_path = $api_response['static_assets_path'] ?? $plugnmeet_server_url . '/assets';
 
 ?>
 <!doctype html>

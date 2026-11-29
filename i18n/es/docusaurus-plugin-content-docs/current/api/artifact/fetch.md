@@ -41,6 +41,7 @@ Este endpoint le permite recuperar una lista paginada de todos los artefactos de
 | msg         | string            | Mensaje de respuesta.                      |
 | status_code | string            | [Código de estado](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10) de la respuesta. |
 | result      | [Resultado](#resultado) | El objeto que contiene la lista de artefactos. |
+| msg_key | string | Clave opcional legible por máquina para el mensaje de respuesta; útil para traducir `msg`. |
 
 ### Resultado
 

@@ -39,6 +39,7 @@ The token will expire after a short period, ensuring that the download link cann
 | msg    | string  | root     | Response message.                |
 | status_code | string | root     | Response [status code](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10). |
 | token  | string  | root     | Download token.                  |
+| msg_key | string | root | Optional machine-readable key for the response message, useful for localizing `msg`. |
 
 Once you receive the token, you can construct the download URL using the following format:
 ```

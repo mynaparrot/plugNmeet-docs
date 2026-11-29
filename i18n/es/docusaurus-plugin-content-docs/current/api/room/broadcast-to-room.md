@@ -19,7 +19,7 @@ Este endpoint es ideal para construir integraciones que requieren comunicación 
 
 ## Parámetros de la solicitud
 
-La solicitud debe contener un objeto `chat_msg` o `notification_msg`.
+La solicitud debe contener exactamente uno de los objetos `chat_msg` o `notification_msg`; enviar ambos se rechaza.
 
 | Campo            | Tipo    | Requerido | Descripción                                                                                             |
 | ---------------- | ------- | --------- | ------------------------------------------------------------------------------------------------------- |
@@ -52,7 +52,7 @@ Este objeto representa una notificación a nivel de sistema que aparecerá en la
 | Campo      | Tipo                                                                                                                           | Requerido | Descripción                                                                 |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------ | --------- | --------------------------------------------------------------------------- |
 | text       | string                                                                                                                         | Sí        | El contenido de texto de la notificación.                                   |
-| type       | [NatsSystemNotificationTypes](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_nats_msg.proto#L142) | No        | El estilo de la notificación. `0 = info`; `1 = warning`; `3 = error`       |
+| type       | [NatsSystemNotificationTypes](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_nats_msg.proto#L161) | No        | El estilo de la notificación. `0 = info` (predeterminado); `1 = warning`; `2 = error` |
 | with_sound | boolean                                                                                                                        | No        | Si es `true`, la notificación reproducirá un sonido para el destinatario.   |
 
 ## Ejemplo
@@ -103,3 +103,4 @@ Este objeto representa una notificación a nivel de sistema que aparecerá en la
 | status      | boolean | Indica si la solicitud fue exitosa.      |
 | msg         | string  | Mensaje de respuesta.                    |
 | status_code | string  | [Código de estado](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10) de la respuesta. |
+| msg_key | string | Clave opcional legible por máquina para el mensaje de respuesta; útil para traducir `msg`. |

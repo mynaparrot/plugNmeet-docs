@@ -28,3 +28,6 @@ Esta es una herramienta poderosa para el monitoreo y la administración de todo 
 | msg    | string  | raíz     | Mensaje de respuesta.                                                                          |
 | status_code | string | raíz     | [Código de estado](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10) de la respuesta. |
 | rooms  | array\<[sala](./room-info#sala)>   | raíz     | Un array de objetos de Sala. |
+| msg_key | string | raíz | Clave opcional legible por máquina para el mensaje de respuesta; útil para traducir `msg`. |
+
+Cada objeto de sala usa la misma estructura documentada en [Obtener información de una sala activa](./room-info#sala), incluidos `room_info`, `participants_info` y las `breakout_rooms` anidadas.

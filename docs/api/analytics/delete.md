@@ -34,3 +34,4 @@ Endpoint: `/analytics/delete`
 | :----- | ------- | -------- | :------------------------ |
 | status | boolean | root     | The status of the request |
 | msg    | string  | root     | Response message          |
+| msg_key | string | root | Optional machine-readable key for the response message, useful for localizing `msg`. |

@@ -35,6 +35,7 @@ Endpoint: `/analytics/getDownloadToken`
 | status | boolean | root     | Indicates if the request was successful. |
 | msg    | string  | root     | Response message.          |
 | token  | string  | root     | Download token.            |
+| msg_key | string | root | Optional machine-readable key for the response message, useful for localizing `msg`. |
 
 Once you receive the token, you can construct the download URL using the following format:
 ```

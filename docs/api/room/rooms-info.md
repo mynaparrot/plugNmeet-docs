@@ -28,3 +28,6 @@ This is a powerful tool for server-wide monitoring and administration. It's idea
 | msg    | string  | root     | Response message                                                                          |
 | status_code | string | root     | Response [status code](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10). |
 | rooms  | array\<[room](/docs/api/room/room-info#room)>   | root     | Array of Room |
+| msg_key | string | root     | Optional machine-readable key for the response message, useful for localizing `msg`. |
+
+Each room object uses the same structure documented in [Get Active Room Information](/docs/api/room/room-info#room), including `room_info`, `participants_info` and nested `breakout_rooms`.

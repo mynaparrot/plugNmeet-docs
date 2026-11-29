@@ -41,6 +41,7 @@ This endpoint allows you to retrieve a paginated list of all generated meeting a
 | msg    | string            | Response message.                          |
 | status_code | string  | Response [status code](https://github.com/mynaparrot/plugnmeet-protocol/blob/main/proto_files/plugnmeet_common_api.proto#L10). |
 | result | [Result](#result) | The object containing the list of artifacts. |
+| msg_key | string | Optional machine-readable key for the response message, useful for localizing `msg`. |
 
 ### Result
 
