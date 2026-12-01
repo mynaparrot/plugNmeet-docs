@@ -10,121 +10,118 @@ import AiAgentShowcase from '@site/src/components/AiAgentShowcase';
 
 # Agente de IA autónomo para salas de video en vivo
 
-El Agente de IA de plugNmeet es un **asistente interactivo centrado en la voz** que se une a una sala de video en vivo como un participante más. Conversa con las personas en tiempo real, solo con voz o **con un avatar de video con sincronización labial**. Lee y dibuja en la pizarra compartida, escribe en el bloc de notas compartido, plantea cuestionarios y encuestas y, al final, genera un resumen estructurado. Está pensado para la enseñanza, las demostraciones guiadas de producto y la incorporación de nuevos clientes o alumnos, situaciones en las que la conversación se beneficia del apoyo visual.
+El Agente de IA de plugNmeet es un **agente de IA centrado en la voz** que se une a su sala de video en vivo como un participante más. Conversa en tiempo real, solo con voz o **en cámara como un avatar de video con sincronización labial**. Lee y dibuja en la pizarra compartida, escribe en el bloc de notas compartido, plantea cuestionarios y encuestas y, al final, deja un resumen estructurado.
+
+Está pensado para la **enseñanza virtual, las demostraciones interactivas de producto, el apoyo a las ventas y la incorporación de clientes**, es decir, para cualquier conversación que necesite apoyo visual. Funciona de forma totalmente autoalojada dentro de plugNmeet.
 
 <AiAgentShowcase locale="es" />
 
 :::info En desarrollo activo
-**La transcripción en vivo (STT), la traducción, la síntesis de voz (TTS), el chat de texto con IA y el resumen de reuniones son funciones estables de producción.** Solo el Agente de IA por voz (`ai_agent`) y la invocación de herramientas MCP por parte del agente siguen en desarrollo activo; sus campos, valores predeterminados y comportamiento pueden cambiar antes del lanzamiento general. La integración con un solo clic en los plugins de **Moodle, WordPress y Joomla** está prevista para cuando el agente esté terminado y publicado. Mientras tanto, puede configurarlo mediante la API de plugNmeet.
+La transcripción en vivo, la traducción, el chat de texto con IA y el resumen de reuniones son funciones estables. Solo el agente de IA por voz sigue en desarrollo activo. La integración con un solo clic en **Moodle, WordPress y Joomla** llegará tras el lanzamiento. Mientras tanto, la configuración se realiza mediante la API de plugNmeet.
 :::
 
-## La plataforma Insights y las capacidades del agente de IA
+## Qué hace el agente de IA
 
-El Agente de IA es uno de los seis servicios de la plataforma **Insights**, que se ejecuta en el servidor. Los seis se configuran en `config.yaml` dentro de `insights`, se habilitan por sala en `insights_features` y se facturan a través del mismo flujo de artefactos. El agente es el único que habla; los demás escuchan, traducen, escriben y toman notas de lo que ocurre.
+- **Habla por voz.** Mantenga una conversación natural. Puede interrumpirlo en cualquier momento.
+- **Explica en la pizarra.** Presenta dibujos, diagramas, diapositivas y ejemplos.
+- **Toma notas.** Guarda listas de verificación y puntos clave en el bloc de notas compartido.
+- **Comprueba la comprensión.** Crea cuestionarios y encuestas breves y explica cada respuesta.
+- **Aparece en cámara (opcional).** Puede mostrarse como un avatar de video de IA en tiempo real con sincronización labial.
+- **Se mantiene en el tema.** Sigue el tema de la clase o la demostración que usted defina y reconduce la conversación con amabilidad cuando es necesario.
 
-| Servicio | Caso de uso principal | Dónde se ejecuta | Guía |
-| --- | --- | --- | --- |
-| `transcription` | Transcripción de voz a texto en tiempo real de los oradores autorizados, entregada como fragmentos de subtítulos en vivo | `RoomAgent` oculto suscrito a las pistas de micrófono | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
-| `translation` | Traducción de subtítulos en vivo a varios idiomas y traducción del chat público a petición | Llamadas sin estado por fragmento y por mensaje | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
-| `speech-synthesis` | Traducción hablada: los subtítulos traducidos se sintetizan como pistas de audio en la sala | Un proceso TTS por cada idioma de destino autorizado | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
-| `meeting_summarizing` | Resumen escrito posterior a la reunión a partir de una captura de audio mezclado, con un prompt personalizado | Trabajo por lotes al terminar la sala | [Resumen de reuniones con IA](/docs/ai-agent/meeting-summarization) |
-| `ai_text_chat` | Copiloto para moderadores con herramientas de sala, preguntas y respuestas para participantes y asistentes integrados en el bloc de notas, la pizarra y las encuestas | Texto en streaming con memoria en Redis | [Chat de IA en la reunión](/docs/ai-agent/ai-text-chat) |
-| `ai_agent` | Tutor individual centrado en la voz, presentador de demostraciones y guía de incorporación sobre una pizarra compartida | Sesión de voz en tiempo real en una sala para grupos pequeños | [Guía para desarrolladores y API](/docs/ai-agent/developer-guide) |
+Solo ve **la pizarra y el bloc de notas compartido**. Nunca observa cámaras ni pantallas compartidas.
 
-Dos propiedades se mantienen en todo el marco:
+## Tres formas de usarlo
 
-- **Asignación de proveedor por servicio.** Cada servicio apunta a su propia cuenta de proveedor y a sus modelos, de modo que Azure puede gestionar la voz mientras Gemini se encarga del resumen. Google Gemini y OpenAI (incluidos los servidores compatibles con OpenAI y los autoalojados) implementan los seis servicios; Azure nativo implementa los tres servicios de voz y Azure OpenAI cubre el resto. Consulte la [matriz de capacidades por proveedor](/docs/ai-agent/configuration#matriz-de-capacidades-por-proveedor) y las guías de [Google Gemini](/docs/ai-agent/providers/google), [OpenAI y autoalojados](/docs/ai-agent/providers/openai), [Microsoft Azure](/docs/ai-agent/providers/azure) y [Proveedores de avatar](/docs/ai-agent/providers/avatar).
-- **Un único modelo de artefactos.** Los archivos y los registros de uso se entregan mediante el mismo webhook [`artifact_created`](/docs/others/webhooks#artifact-created), con el uso atribuido a la sala principal.
+Cada sesión es privada, **individual**, en una sala para grupos pequeños. La sala principal funciona como sala de espera.
 
-## Avatar de video en tiempo real (opcional)
+### 1. Dirigido por el docente (`NORMAL_ROOM`)
 
-Un avatar le pone rostro al agente de voz. Siete proveedores convierten el habla del agente en video con sincronización labial: `beyond_presence`, `anam`, `simli`, `tavus`, `heygen` y su propio servidor de avatar mediante `livekit_datastream` o `websocket`. Esto ayuda a mantener la atención de los alumnos más pequeños, hace que una demostración de producto parezca una presentación en vivo y permite mostrar a un anfitrión en pantalla durante la incorporación.
+Todos se unen primero a la videoconferencia normal. Después, el docente o anfitrión envía a las personas seleccionadas a salas privadas separadas para conversar a solas con la IA, en lugar del debate en grupo. Ideal para la práctica guiada en clase, las llamadas comerciales en vivo y la incorporación asistida.
 
-1. **La voz y el video son independientes.** Su proveedor de LLM (Google Gemini u OpenAI) genera el habla y las llamadas a herramientas del agente. El proveedor de avatar solo convierte ese flujo de audio en video en vivo con sincronización labial.
-2. **El avatar se une como participante de la sala.** Al iniciar la sesión, el servidor invita al proveedor de avatar a la sala de plugNmeet con un token acotado. Con un avatar activo, el proveedor transmite el video y el audio sincronizados y admite la interrupción inmediata cuando el usuario toma la palabra.
-3. **Valor predeterminado del servidor o BYOK por sala.** Defina un avatar predeterminado en el servidor, o permita que los anfitriones aporten su proveedor, `avatar_id`, `max_avatar_minutes` y `api_key` BYOK por sala. Los secretos de la sala se eliminan de los metadatos que se publican en NATS y se conservan solo en Redis.
-4. **Facturación por duración aparte y regla de E2EE.** Los minutos de avatar se facturan en un artefacto exclusivo `AI_AGENT_AVATAR_USAGE` y nunca se mezclan con los costos de tokens. Como el proveedor se une como participante de medios externo, el **E2EE debe estar completamente desactivado** y su servidor de plugNmeet debe ser accesible para el proveedor.
+### 2. Grupo fijo (`CONTROLLED_USERS`)
 
-La configuración, los endpoints de cada proveedor y los campos BYOK están en la guía de [Proveedores de avatar](/docs/ai-agent/providers/avatar).
+Usted define por adelantado quién tiene acceso (hasta 32 personas). Cuando una persona autorizada se une, pasa automáticamente a su propia sesión privada con la IA. El resto permanece en la sala de espera sin acceso a la IA. Ideal para una lista de alumnos, nuevas incorporaciones o clientes designados.
 
-## Para quién está pensado
+### 3. Enlace de autoservicio (`OPEN_PER_USER`)
 
-| Perfil | Qué le aporta el Agente de IA |
-| --- | --- |
-| **Docentes, coaches y formadores** | Un tutor individual y paciente para cada alumno, con una pizarra interactiva para resolver ejemplos y cuestionarios para comprobar la comprensión. |
-| **Administradores escolares** | Salas de estudio programadas y de autoservicio, además de informes de dominio al finalizar cada sesión, sin sumar horas de personal. |
-| **Fundadores de SaaS y responsables de producto** | Una demostración interactiva disponible las 24 horas que guía a los interesados por diapositivas, diagramas y respuestas en vivo sobre el producto. |
-| **Equipos de ventas y soporte** | Preguntas de descubrimiento, notas de calificación y un resumen de traspaso estructurado para el CRM. |
-| **Desarrolladores e integradores** | Una API REST y protobuf documentada, ajustes de proveedor por sala, conexiones de herramientas MCP y artefactos entregados por webhooks. |
+Cualquier persona que abra el enlace obtiene su propia sesión privada con la IA al instante, 24/7, sin necesidad de anfitrión. Ideal para salas de repaso de exámenes, demostraciones en su sitio web y páginas de ayuda.
 
-## Dónde encajan los casos de uso
+:::tip Las mismas tres formas, en todas partes
+La enseñanza, las demostraciones y la incorporación usan las mismas tres formas. Empiece con el modo dirigido cuando quiera estar presente. Use el grupo fijo para una lista conocida de personas. Use el enlace de autoservicio cuando necesiten ayuda en cualquier momento.
+:::
+
+Su equipo técnico elige la forma al crear la sala. Consulte la [Guía para desarrolladores y API](/docs/ai-agent/developer-guide).
+
+## Para qué puede usarlo
 
 ### 1. Educación y profesor virtual
 
-Cada alumno dispone de una sala para grupos pequeños privada y 1 a 1 con el agente. El agente explica un concepto, dibuja un ejemplo resuelto en la pizarra, pide al alumno que responda y lanza un cuestionario rápido. El docente puede impartir toda la clase así, asignar una lista de alumnos o abrir una sala de estudio de autoservicio que los alumnos utilicen en cualquier momento.
+Cada alumno recibe un tutor de IA paciente e individual. Explica con palabras sencillas, muestra los pasos en la pizarra con IA, hace preguntas y prepara un informe de progreso para el docente.
 
-Consulte la [guía de educación y profesor virtual](/docs/ai-agent/educator-guide).
+Consulte la guía de [Educación y profesor virtual](/docs/ai-agent/educator-guide).
 
-### 2. Demostraciones interactivas de producto y facilitación de ventas
+### 2. Demostraciones interactivas de producto y ventas
 
-Un interesado abre un enlace embebido y el agente presenta un PDF o una presentación de Office ya cargados, página a página. Usa un puntero láser para señalar zonas, dibuja un diagrama de arquitectura con Mermaid, responde con documentación de producto aprobada y lanza encuestas de descubrimiento para calificar la oportunidad. El resumen de la sesión llega al equipo de ventas mediante un webhook.
+Un visitante abre su enlace de demostración en cualquier momento. El agente presenta sus diapositivas, dibuja cómo encaja su producto, responde a partir de su documentación aprobada, hace preguntas breves para conocer su interés y envía un resumen a su equipo de ventas.
 
-Consulte [Demostraciones de producto, ventas y negocios](/docs/ai-agent/business-and-use-cases).
+Consulte [Demos de producto, ventas y negocios](/docs/ai-agent/business-and-use-cases).
 
-### 3. Documentación técnica e incorporación de clientes
+### 3. Incorporación técnica y soporte
 
-Para ingenieros y equipos de soporte que se incorporan, el agente escribe listas de verificación de configuración en el bloc de notas compartido, dibuja flujos de datos en la pizarra y puede leer páginas de documentación aprobadas en vivo por HTTPS. El cliente se lleva la lista de verificación y el diagrama construidos durante la llamada.
+Un nuevo cliente o ingeniero se reúne con el agente para seguir una lista de verificación en el bloc de notas y un diagrama sencillo en la pizarra. Termina con unos próximos pasos claros.
 
-Consulte [Demostraciones de producto, ventas y negocios](/docs/ai-agent/business-and-use-cases).
+Consulte [Demos de producto, ventas y negocios](/docs/ai-agent/business-and-use-cases).
 
 ## En qué se diferencia de otras herramientas
 
 | Tipo de herramienta | Qué hace | Qué añade el Agente de IA de plugNmeet |
 | --- | --- | --- |
-| **Bot de transcripción de reuniones** | Escucha de forma pasiva y genera una transcripción al terminar la reunión. | El agente habla, responde y actúa durante la sesión. Es un participante, no un observador. |
-| **Chatbot de texto** | Responde preguntas escritas en una ventana de chat. | El agente trabaja con voz y en espacios visuales compartidos, con interrupciones (puede interrumpirlo a mitad de una frase). |
-| **IA sobre grabación de pantalla o cámara** | Analiza rostros, cámaras o pantallas. | El agente observa **solo** la pizarra y el bloc de notas compartido. No mira las cámaras ni las pantallas compartidas. |
-| **Asistente de voz genérico** | Funciona con un prompt de propósito general. | Un límite de tema definido por el servidor, un encabezado de instrucción de plataforma bloqueado y bloqueos de alcance mantienen al agente en la lección o la demostración. |
+| **Bot de transcripción de reuniones** | Escucha en silencio y escribe notas al terminar. | Habla, responde y trabaja con usted durante la sesión. Participa como uno más, no como observador. |
+| **Chatbot de texto** | Responde preguntas escritas en un chat. | Habla por voz y trabaja en la pizarra y el bloc compartidos. Puede interrumpirlo a mitad de frase. |
+| **IA de cámara o pantalla** | Observa rostros, cámaras o pantallas. | Solo mira **la pizarra y el bloc de notas compartido**. Nunca observa cámaras ni pantallas compartidas. |
+| **Asistente de voz genérico** | Responde desde una instrucción general. | Se mantiene en el tema de su clase o demostración y reconduce con amabilidad las preguntas fuera de tema. |
 
-## Qué puede y qué no puede hacer el agente de IA
+## Qué puede y qué no puede hacer
 
 | Área | Puede | No puede |
 | --- | --- | --- |
-| **Conversación** | Mantener una conversación hablada en vivo, responder a interrupciones, hablar en el idioma y a la velocidad de voz configurados y mantenerse dentro del tema definido por el anfitrión. | Tratar temas fuera del límite configurado ni continuar cuando su sesión termina o se agota el presupuesto. |
-| **Visión** | Ver la **pizarra** y el **bloc de notas compartido** como instantáneas de imagen y una descripción estructurada de la escena. | Ver cámaras, pantallas compartidas ni cualquier otro video. El agente nunca captura contenido de cámara o pantalla. |
-| **Avatar y presencia en video** | Mostrar un avatar de video en tiempo real, con sincronización labial y generado por su propia voz, mediante Beyond Presence, Anam, Simli, Tavus, HeyGen o un servidor de avatar autoalojado. | Funcionar en una sala con cifrado de extremo a extremo ni con un proveedor que usted no haya configurado. Un avatar exige que el E2EE esté completamente desactivado. |
-| **Pizarra** | Dibujar formas, añadir texto, dibujar trazos SVG a mano alzada, renderizar diagramas de Mermaid, usar el puntero láser, cambiar de página o de archivo Office/PDF, ampliar y limpiar la pizarra. Deshacer sus últimas 20 acciones. | Borrar o modificar el trabajo de los participantes, más allá de sus propias acciones deshacibles. |
-| **Bloc de notas compartido** | Leer el bloc de notas y escribir actualizaciones por bloques. Abre el bloc de notas automáticamente cuando escribe. | Editar el bloc de notas cuando el anfitrión ha desactivado la escritura en él. |
-| **Evaluación** | Crear cuestionarios y encuestas, cerrar encuestas, leer resultados y reaccionar de inmediato a cada respuesta. | Calificar trabajo que nunca pasó por la pizarra, el bloc de notas o la conversación. |
-| **Conocimiento** | Obtener páginas HTTPS aprobadas (si está habilitado) y llamar a herramientas de solo lectura en hasta dos servidores MCP externos. | Navegar por la web abierta, llamar a herramientas externas con permiso de escritura ni acceder a direcciones privadas o de la red interna. |
-| **Memoria entre sesiones** | Trasladar a una nueva sesión un resumen estructurado y un prompt de próxima sesión cuando el anfitrión los envía. | Recordar automáticamente a un alumno o a un interesado. La continuidad solo ocurre mediante los resúmenes que su sistema devuelve. |
-| **Datos y costo** | Generar un resumen de sesión y artefactos de uso por rol atribuidos a la sala principal. | Facturarle el uso cuando utiliza su propia clave de proveedor (BYOK). |
+| **Conversación** | Mantener una conversación hablada en vivo, aceptar interrupciones y hablar en su idioma y ritmo. | Tratar temas fuera del que usted definió ni seguir cuando se agota el tiempo. |
+| **Visión** | Ver la **pizarra** y el **bloc de notas compartido**. | Ver cámaras, pantallas compartidas ni ningún otro video. |
+| **Avatar de video** | Aparecer en cámara como avatar de video de IA en tiempo real, con sincronización labial. | Funcionar con el cifrado de extremo a extremo activado. El avatar necesita el cifrado desactivado para unirse como participante de video. |
+| **Pizarra** | Dibujar formas y texto, mostrar diapositivas página a página, dibujar diagramas, señalar con puntero láser y ampliar detalles. | Borrar o cambiar el trabajo que usted o sus alumnos crearon. |
+| **Bloc de notas** | Leer las notas y añadir listas y puntos clave por bloques. | Escribir cuando usted ha desactivado la escritura para la sala. |
+| **Cuestionarios y encuestas** | Crear cuestionarios y encuestas, cerrarlos, leer resultados y explicar cada respuesta al momento. | Calificar trabajo que nunca se compartió en la pizarra, el bloc o la conversación. |
+| **Conocimiento** | Responder desde su documentación aprobada cuando usted lo permite. | Navegar por la web abierta ni acceder a páginas internas privadas por su cuenta. |
+| **Memoria** | Continuar desde el último resumen cuando su sistema lo envía de nuevo. | Recordar a las personas automáticamente entre visitas. |
+| **Resumen y costo** | Dejar un resumen escrito de la sesión y registrar el uso de la sala. | Facturarle cuando usa su propia clave de proveedor (BYOK). |
 
-## Cómo funciona una sesión
+Más detalles en [Capacidades y límites del agente](/docs/ai-agent/tools-and-capabilities).
 
-1. **Habilitar.** El anfitrión crea una sala con `insights_features.ai_agent_features`, o un moderador habilita el agente para una sala para grupos pequeños. El anfitrión define el tema, el prompt de sistema y el modo de sesión.
-2. **Dirigir.** En los modos automáticos por usuario, cada alumno o visitante se dirige a una sala para grupos pequeños 1 a 1 aislada llamada `<Name> (AI Session)`. La sala principal actúa como sala de espera.
-3. **Conversar y trabajar.** El agente habla con el participante y utiliza la pizarra, el bloc de notas, los cuestionarios y las encuestas. La visión se actualiza cuando cambian la pizarra o el bloc de notas.
-4. **Proteger.** Las salvaguardas mantienen al agente dentro del tema. Las peticiones repetidas fuera de tema bloquean las herramientas con efectos secundarios durante la sesión.
-5. **Cerrar.** Al terminar la sesión, el servidor escribe un artefacto `AI_AGENT_SESSION_SUMMARY` y un artefacto `AI_AGENT_USAGE` asociados a la sala principal, más un artefacto `AI_AGENT_AVATAR_USAGE` cuando hubo un avatar en tiempo real. Su backend recibe un webhook `artifact_created`.
-6. **Continuar.** Su sistema obtiene el resumen y lo envía a la siguiente sesión como `user_metadata.previous_session_context`.
+## Qué ocurre tras cada sesión
+
+1. **Recibe un resumen.** Qué se trató, qué se dominó, resultados de cuestionarios y próximos pasos. Los docentes lo usan para planificar la siguiente clase. Los equipos de ventas lo envían al CRM.
+2. **El uso queda registrado.** El tiempo y el costo se informan a la sala principal.
+3. **Puede continuar más tarde.** Envíe el último resumen de nuevo y el agente retoma donde lo dejó.
+
+## Otros asistentes de IA en la misma sala
+
+El agente de voz no está solo. La misma sala también puede ofrecer subtítulos en vivo y traducción, notas automáticas de reunión y un copiloto de texto para el anfitrión:
+
+- [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation)
+- [Resumen de reuniones con IA](/docs/ai-agent/meeting-summarization)
+- [Chat de IA en la reunión](/docs/ai-agent/ai-text-chat)
+
+La configuración del servidor, los proveedores y los precios están en [Configuración del servidor y proveedores](/docs/ai-agent/configuration).
 
 ## Por dónde seguir
 
 | Si quiere… | Empiece por |
 | --- | --- |
-| Entender los seis servicios y cómo encajan | [Descripción general y conceptos](/docs/ai-agent/overview) (esta página) |
-| Ofrecer tutorías con IA 1 a 1 en una clase | [Educación y profesor virtual](/docs/ai-agent/educator-guide) |
-| Crear una demostración interactiva o un flujo de incorporación | [Demos de producto, ventas y negocios](/docs/ai-agent/business-and-use-cases) |
-| Saber qué puede ver, invocar y rechazar el agente | [Capacidades y límites del agente](/docs/ai-agent/tools-and-capabilities) |
-| Integrar la API, los webhooks y los endpoints dentro de la sala | [Guía para Desarrolladores y API](/docs/ai-agent/developer-guide) |
-| Dar a los moderadores un copiloto y a los participantes un asistente con IA | [Chat de IA y Copiloto de Sala](/docs/ai-agent/ai-text-chat) |
-| Generar actas y notas de reunión con IA a partir del audio | [Resumen de Reuniones con IA](/docs/ai-agent/meeting-summarization) |
-| Añadir subtítulos en vivo, traducción o traducción hablada | [Subtítulos en Vivo, STT y Traducción](/docs/ai-agent/speech-to-text-and-translation) |
-| Configurar proveedores, modelos y precios | [Configuración del servidor y proveedores](/docs/ai-agent/configuration) |
-| Mostrar al agente mediante un avatar de video con sincronización labial | [Proveedores de avatar](/docs/ai-agent/providers/avatar) |
-| Desplegar en una nube concreta o en una pila local | [Google Gemini](/docs/ai-agent/providers/google), [OpenAI y autoalojados](/docs/ai-agent/providers/openai), [Microsoft Azure](/docs/ai-agent/providers/azure) |
-| Leer el JSON del resumen, los campos de uso y las reglas de costo | [Resúmenes y Artefactos de Uso](/docs/ai-agent/artifacts-and-billing) |
+| Ofrecer tutorías con IA 1 a 1 | [Educación y profesor virtual](/docs/ai-agent/educator-guide) |
+| Crear demostraciones o incorporaciones | [Demos de producto, ventas y negocios](/docs/ai-agent/business-and-use-cases) |
+| Ver límites y reglas de seguridad | [Capacidades y límites del agente](/docs/ai-agent/tools-and-capabilities) |
+| Conectar la API | [Guía para Desarrolladores y API](/docs/ai-agent/developer-guide) |
 
 ## Lecturas relacionadas
 
