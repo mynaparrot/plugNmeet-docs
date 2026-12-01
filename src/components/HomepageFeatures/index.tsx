@@ -22,7 +22,7 @@ const FeatureList: FeatureItem[] = [
   {
     icon: '🤝',
     title: 'Real-time collaboration',
-    text: 'Shared whiteboard with file annotation, collaborative notepad, synced video playback and embedded web apps.',
+    text: 'HD screen sharing, virtual backgrounds, shared whiteboard with file annotation, collaborative notepad, synced video playback and embedded web apps.',
     link: '/docs/user-guide/moderator',
     linkLabel: 'Collaborate',
     Svg: require('@site/static/img/features/whiteboard-svgrepo-com.svg').default,
@@ -123,9 +123,9 @@ const FeatureList: FeatureItem[] = [
   {
     icon: '🛠️',
     title: 'Video API, SDKs & webhooks',
-    text: 'Create rooms, mint join tokens and automate meetings with PHP/JS SDKs, webhooks and BBB-compatible API on your own domain.',
+    text: 'Create rooms, mint join tokens and automate meetings with PHP/JS SDKs, webhooks and BBB-compatible API on your own domain. Build your own iOS, Android, Flutter and Electron apps with the hybrid WebView + LiveKit SDK pattern.',
     link: '/docs/api/intro',
-    linkLabel: 'API docs',
+    linkLabel: 'API docs + mobile pattern',
   },
 ];
 
@@ -167,7 +167,7 @@ const ShowcaseSlides = [
   { src: PollShot, title: 'Live polls with quiz mode', tag: 'Engage' },
 ];
 
-const UseCases = [
+const UseCases: Array<{ icon: string; title: string; text: string; link: string; linkLabel: string; ai?: boolean }> = [
   {
     icon: '🎓',
     title: 'Virtual classroom for Moodle & LMS',
@@ -195,6 +195,22 @@ const UseCases = [
     text: 'Render the full meeting client natively in your page with getClientFiles — no iframe. Or go headless with the API + SDKs, SSO and webhooks.',
     link: '/blog/developer-guide-custom-video-chat-ui-headless-api',
     linkLabel: 'Native embed guide →',
+  },
+  {
+    icon: '🤖',
+    title: 'AI virtual teacher',
+    text: 'Patient 1-on-1 AI tutor on whiteboard + notepad — explains, draws, quizzes and leaves a mastery report.',
+    link: '/docs/ai-agent/educator-guide',
+    linkLabel: 'Teaching guide →',
+    ai: true,
+  },
+  {
+    icon: '🎥',
+    title: 'AI demos & onboarding',
+    text: '24/7 presenter with video avatar — walks slides, answers from your docs, sends summary to CRM.',
+    link: '/docs/ai-agent/business-and-use-cases',
+    linkLabel: 'Business guide →',
+    ai: true,
   },
 ];
 
@@ -366,11 +382,12 @@ export default function HomepageFeatures(): JSX.Element {
           <SectionHead
             eyebrow="Use cases"
             title="What will you build with plugNmeet?"
-            sub="Virtual classrooms, webinars, telehealth and embedded video chat — same self-hosted engine, just enable the right features."
+            sub="Virtual classrooms, webinars, telehealth, embedded video — plus 1-on-1 AI tutors and demos — same self-hosted engine, just enable the right features."
           />
-          <div className="pnm-use-grid">
+          <div className="pnm-use-grid pnm-use-grid--6">
             {UseCases.map((u) => (
-              <Link key={u.title} to={u.link} className="pnm-use">
+              <Link key={u.title} to={u.link} className={u.ai ? 'pnm-use pnm-use--ai' : 'pnm-use'}>
+                {u.ai && <span className="pnm-use-tag">AI</span>}
                 <span className="pnm-emoji">{u.icon}</span>
                 <h3>{u.title}</h3>
                 <p>{u.text}</p>

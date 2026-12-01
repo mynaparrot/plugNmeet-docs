@@ -304,6 +304,18 @@ main .pnm-section:nth-of-type(odd) { background: var(--pnm-bg); }
   transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
 }
 .pnm-use:hover { transform: translateY(-4px); box-shadow: var(--pnm-shadow); border-color: #bfe4fa; }
+.pnm-use-grid--6 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.pnm-use--ai {
+  position: relative;
+  border-color: #bfe4fa;
+  background: linear-gradient(180deg, rgba(36,174,247,0.12), var(--pnm-card) 60%);
+}
+.pnm-use-tag {
+  position: absolute; top: 14px; right: 14px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+  color: #fff; background: linear-gradient(90deg, #004D90, #24AEF7);
+  padding: 3px 9px; border-radius: 999px;
+}
 .pnm-use h3 { color: var(--pnm-ink); font-size: 1.05rem; margin: 12px 0 8px; }
 .pnm-use p { color: var(--pnm-muted); font-size: 14.5px; line-height: 1.6; margin: 0 0 10px; }
 

@@ -10,6 +10,10 @@ sidebar_label: Intro
 
 Plug-N-Meet provides a secure API for interacting with your server. All authenticated API requests share a common base path.
 
+:::tip Building mobile or desktop apps?
+No proprietary mobile SDK is required. See the [hybrid mobile integration](/docs/developer-guide/mobile-app-integration) — WebView UI plus LiveKit native media, with demo apps, optimized for mobile screen sharing.
+:::
+
 ## Live Demo
 
 Explore Plug-N-Meet's features and test its API with our live demo.

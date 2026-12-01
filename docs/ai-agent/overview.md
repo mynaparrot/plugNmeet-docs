@@ -14,6 +14,8 @@ The plugNmeet AI Agent is a **voice-first AI agent** that joins a live video roo
 
 It is built for **virtual teaching, interactive product demos, sales enablement, and customer onboarding** — anywhere a conversation needs visual work to go with it. It runs fully self-hosted inside plugNmeet.
 
+It works as agentic AI inside your WebRTC room — it doesn't just answer, it acts on the whiteboard, notepad, and quizzes to move the lesson or demo forward.
+
 <AiAgentShowcase />
 
 :::info Under Active Development

@@ -24,6 +24,10 @@ For the why behind these metrics — engagement questions, equitable participati
 
 Analytics is **opt-in and privacy-preserving**: disabled by default, in-memory only, and permanently discarded if `enable_analytics` is false. Only metadata and counters are stored — never chat text, audio, or video content. See [Security overview](/docs/security-overview).
 
+:::tip Numbers vs words
+Analytics gives you numbers — who joined, spoke, or voted. If you need words — what was said and decided — see [AI Meeting Summarization](/docs/ai-agent/meeting-summarization). They are different pipelines and can run together.
+:::
+
 ## How to get the analytics file
 
 1. Enable it at room creation: `"enable_analytics": true` in `room_features`.

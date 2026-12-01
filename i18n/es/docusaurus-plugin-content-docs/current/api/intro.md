@@ -10,6 +10,10 @@ sidebar_label: Introducción
 
 plugNmeet proporciona una API segura para interactuar con su servidor. Todas las solicitudes de API autenticadas comparten una ruta base común.
 
+:::tip ¿Crea aplicaciones móviles o de escritorio?
+No necesita ningún SDK móvil propietario. Consulte la [integración móvil híbrida](/docs/developer-guide/mobile-app-integration): interfaz WebView más medios nativos de LiveKit, con aplicaciones de demostración y optimizada para compartir pantalla en el móvil.
+:::
+
 ## Demostración en vivo
 
 Explore las características de plugNmeet y pruebe su API con nuestra demostración en vivo.

@@ -24,6 +24,10 @@ Para comprender el porqué de estas métricas — preguntas sobre participación
 
 Las analíticas son **opcionales y respetuosas con la privacidad**: desactivadas de forma predeterminada, solo en memoria y descartadas de forma permanente si `enable_analytics` es `false`. Solo se guardan metadatos y contadores — nunca el texto del chat ni el audio o el video. Consulte el [Resumen de seguridad](/docs/security-overview).
 
+:::tip Números frente a palabras
+Las analíticas ofrecen números — quién se unió, habló o votó. Si necesita palabras — qué se dijo y se decidió — consulte [Resumen de reuniones con IA](/docs/ai-agent/meeting-summarization). Son procesos distintos y pueden funcionar juntos.
+:::
+
 ## Cómo obtener el archivo de analíticas
 
 1. Actívelo al crear la sala: `"enable_analytics": true` en `room_features`.

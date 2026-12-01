@@ -22,7 +22,7 @@ const FeatureList: FeatureItem[] = [
   {
     icon: '🤝',
     title: 'Colaboración en tiempo real',
-    text: 'Pizarra compartida con anotación de archivos, bloc de notas colaborativo, reproducción sincronizada de video y aplicaciones web integradas.',
+    text: 'Pantalla compartida en HD, fondos virtuales, pizarra compartida con anotación de archivos, bloc colaborativo, reproducción sincronizada de video y aplicaciones web integradas.',
     link: '/docs/user-guide/moderator',
     linkLabel: 'Colaborar',
     Svg: require('@site/static/img/features/whiteboard-svgrepo-com.svg').default,
@@ -123,9 +123,9 @@ const FeatureList: FeatureItem[] = [
   {
     icon: '🛠️',
     title: 'API de video, SDK y webhooks',
-    text: 'Cree salas, genere enlaces de acceso y automatice reuniones con los SDK para PHP/JS, webhooks y la API compatible con BBB en su propio dominio.',
+    text: 'Cree salas, genere enlaces de acceso y automatice reuniones con los SDK para PHP/JS, webhooks y la API compatible con BBB en su propio dominio. Cree sus propias apps para iOS, Android, Flutter y Electron con el patrón híbrido WebView + SDK nativos de LiveKit.',
     link: '/docs/api/intro',
-    linkLabel: 'Documentación de la API',
+    linkLabel: 'API + patrón móvil',
   },
 ];
 
@@ -167,7 +167,7 @@ const ShowcaseSlides = [
   { src: PollShot, title: 'Encuestas en vivo tipo cuestionario', tag: 'Participar' },
 ];
 
-const UseCases = [
+const UseCases: Array<{ icon: string; title: string; text: string; link: string; linkLabel: string; ai?: boolean }> = [
   {
     icon: '🎓',
     title: 'Aula virtual para Moodle y LMS',
@@ -195,6 +195,22 @@ const UseCases = [
     text: 'Integre el cliente completo de forma nativa en su página con getClientFiles — sin iframe. O use una arquitectura headless con API + SDK, SSO y webhooks.',
     link: '/docs/api/get-client-files',
     linkLabel: 'Integración nativa →',
+  },
+  {
+    icon: '🤖',
+    title: 'Profesor virtual con IA',
+    text: 'Tutor de IA paciente e individual en pizarra + bloc — explica, dibuja, evalúa y deja un informe de progreso.',
+    link: '/docs/ai-agent/educator-guide',
+    linkLabel: 'Guía didáctica →',
+    ai: true,
+  },
+  {
+    icon: '🎥',
+    title: 'Demos y onboarding con IA',
+    text: 'Presentador 24/7 con avatar de video — muestra diapositivas, responde desde su documentación y envía el resumen al CRM.',
+    link: '/docs/ai-agent/business-and-use-cases',
+    linkLabel: 'Guía de negocios →',
+    ai: true,
   },
 ];
 
@@ -362,11 +378,12 @@ export default function HomepageFeatures(): JSX.Element {
           <SectionHead
             eyebrow="Casos de uso"
             title="¿Qué va a crear usted con plugNmeet?"
-            sub="Aulas virtuales, webinars, telemedicina y videochat integrado — el mismo motor autoalojado, solo active las funciones adecuadas."
+            sub="Aulas virtuales, webinars, telemedicina, video integrado — además de tutores y demostraciones individuales con IA — el mismo motor autoalojado, solo active las funciones adecuadas."
           />
-          <div className="pnm-use-grid">
+          <div className="pnm-use-grid pnm-use-grid--6">
             {UseCases.map((u) => (
-              <Link key={u.title} to={u.link} className="pnm-use">
+              <Link key={u.title} to={u.link} className={u.ai ? 'pnm-use pnm-use--ai' : 'pnm-use'}>
+                {u.ai && <span className="pnm-use-tag">IA</span>}
                 <span className="pnm-emoji">{u.icon}</span>
                 <h3>{u.title}</h3>
                 <p>{u.text}</p>

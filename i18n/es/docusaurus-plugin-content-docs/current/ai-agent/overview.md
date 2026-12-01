@@ -14,6 +14,8 @@ El Agente de IA de plugNmeet es un **agente de IA centrado en la voz** que se un
 
 Está pensado para la **enseñanza virtual, las demostraciones interactivas de producto, el apoyo a las ventas y la incorporación de clientes**, es decir, para cualquier conversación que necesite apoyo visual. Funciona de forma totalmente autoalojada dentro de plugNmeet.
 
+Funciona como IA agéntica dentro de su sala WebRTC: no solo responde, sino que actúa en la pizarra, el bloc y los cuestionarios para hacer avanzar la clase o la demostración.
+
 <AiAgentShowcase locale="es" />
 
 :::info En desarrollo activo
