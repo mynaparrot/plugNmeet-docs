@@ -12,14 +12,6 @@ Endpoint: `/room/endInsightsServices`
 
 Este endpoint detiene los servicios de Insights (IA) de una sala desde una aplicación externa, de modo que su backend puede cerrarlos sin esperar al final de la sesión.
 
-Es una solicitud `POST` en la ruta autenticada de la API:
-
-```
-POST /auth/room/endInsightsServices
-```
-
-Utiliza los encabezados de autenticación estándar: `API-KEY` y `HASH-SIGNATURE`, una firma HMAC-SHA256 del cuerpo de la solicitud sin procesar generada con su secreto de API. Consulte la [Introducción a la API](/docs/api/intro) para más detalles.
-
 ## Parámetros de la solicitud
 
 | Campo   | Tipo   | Requerido | Descripción                                                          |

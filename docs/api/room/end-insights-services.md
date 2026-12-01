@@ -12,14 +12,6 @@ Endpoint: `/room/endInsightsServices`
 
 This endpoint stops the Insights (AI) services of a room from an external application, so your backend can shut them down without waiting for the session to end.
 
-It is a `POST` request on the authenticated API path:
-
-```
-POST /auth/room/endInsightsServices
-```
-
-It uses the standard authentication headers: `API-KEY` and `HASH-SIGNATURE`, an HMAC-SHA256 signature of the raw request body generated with your API secret. See the [API introduction](/docs/api/intro) for details.
-
 ## Request Parameters
 
 | Field   | Type   | Required | Description                                                             |
