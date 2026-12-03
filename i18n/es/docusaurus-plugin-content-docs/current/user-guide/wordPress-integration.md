@@ -211,9 +211,17 @@ La tarjeta **Agente de IA y sesión autónoma 1 a 1** (AI Agent & 1-on-1 autonom
 
 -   **Tema de la sesión** (Session topic, 200 caracteres como máximo) e **Instrucciones del agente** (Agent instructions): ambos obligatorios. **Instrucciones predefinidas** (Preset instructions) rellena las instrucciones con un mensaje listo para usar (atención al cliente, demostración de producto, tutor 1 a 1, entrenador de idiomas, filtro de entrevistas); mantenga **Instrucciones personalizadas** (Custom instructions) para escribir las suyas.
 -   **Nombre visible del agente** (Agent display name, predeterminado "AI Assistant") y **Duración máxima de la sesión** (Maximum session duration). En **Idioma y voz** (Language & voice): idioma hablado, idioma de respuesta, idioma de las instrucciones, voz y velocidad del habla (0,5–2,0).
--   **Herramientas del espacio de trabajo** (Workspace tools): escritura y visión en la pizarra, encuestas, escritura en el bloc de notas y mensajes de chat; además, **Permitir acceso web** (Allow web fetch) con **URL de conocimiento** (Knowledge URLs) cuando el acceso web está permitido en todo el sitio, y **Habilitar servidores MCP** (Enable MCP servers) cuando hay al menos un servidor configurado.
+-   **Herramientas del espacio de trabajo** (Workspace tools): escritura y visión en la pizarra, encuestas, escritura en el bloc de notas y mensajes de chat; además, **Permitir acceso web** (Allow web fetch) con **archivos de conocimiento** (PDF, Word, Excel, PowerPoint, imagen, TXT o MD desde la biblioteca de medios, hasta 10 MB cada uno) y **URL de conocimiento** (Knowledge URLs: páginas HTTPS o enlaces directos a archivos) cuando el acceso web está permitido en todo el sitio, y **Habilitar servidores MCP** (Enable MCP servers) cuando hay al menos un servidor configurado. Archivos y URL comparten un límite de 20 fuentes.
 -   **Límites de tema y salvaguardas** (Topic boundaries & guardrails): subtemas permitidos, temas prohibidos, aplicación estricta del tema y el intervalo del recordatorio de tema (3–12 turnos).
 -   **Acciones y hitos obligatorios del agente** (Mandatory agent actions & milestones): mínimo de dibujos en la pizarra, cuestionarios, entradas en el bloc de notas y ejercicios para los participantes (0–20 cada uno) y hasta 16 hitos obligatorios de 240 caracteres cada uno.
+
+:::tip Haga la sesión de IA más útil: entregue el material adecuado
+El agente solo responde bien lo que usted le entrega. Sin sus páginas o archivos, responde desde datos genéricos de entrenamiento, que pueden estar desactualizados o no servir para su producto. Con el material adecuado, explica su documentación, sigue sus pasos y evalúa desde su contenido.
+
+- **No adjunte todo.** Añada solo las páginas que cubre cada sala. Los archivos adicionales cuestan más y distraen al agente.
+- **Divida una guía en varias salas.** Una sala = una parte. Ejemplo: una guía de instalación se convierte en Sala 1 (páginas 1–3: conceptos), Sala 2 (solo la página 4: el paso difícil de configuración), Sala 3 (páginas 5–6: ejemplos). Ajuste el tema de cada sala a su parte.
+- **Deje que recuerde.** El agente retoma desde el resumen de la última sesión, así la siguiente sala continúa en lugar de empezar de nuevo.
+:::
 
 ### Qué cambia el modo de agente de IA
 

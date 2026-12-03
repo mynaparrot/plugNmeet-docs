@@ -100,6 +100,8 @@ Consulte [Demos de producto, ventas y negocios](/docs/ai-agent/business-and-use-
 
 Más detalles en [Capacidades y límites del agente](/docs/ai-agent/tools-and-capabilities).
 
+El agente fundamenta sus respuestas en sus fuentes aprobadas: páginas de documentación más archivos PDF, Word, Excel, PowerPoint, de texto e imágenes que usted indique como fuentes de conocimiento. Consulte la [Guía para desarrolladores y de la API](/docs/ai-agent/developer-guide#seguridad-del-conocimiento-externo-y-de-los-servidores-mcp-externos).
+
 ## Qué ocurre tras cada sesión
 
 1. **Recibe un resumen.** Qué se trató, qué se dominó, resultados de cuestionarios y próximos pasos. Los docentes lo usan para planificar la siguiente clase. Los equipos de ventas lo envían al CRM.

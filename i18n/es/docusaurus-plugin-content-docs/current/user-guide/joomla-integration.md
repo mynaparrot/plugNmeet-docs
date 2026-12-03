@@ -166,7 +166,7 @@ El agente se ejecuta en su servidor plugNmeet, por lo que el servidor debe tener
 **Configuración global** (**Sistema > Configuración Global > plugNmeet > Agente de IA**):
 
 - **Habilitar agente de IA** (Enable AI Agent) está activado de forma predeterminada. Si lo desactiva, se desactivan tanto las sesiones autónomas del agente como el agente dentro de la sala en todo el sitio, y las salas ya guardadas en modo de agente de IA se comportan como salas de conferencia normales hasta que vuelva a activarlo.
-- **Permitir el acceso web** (Allow web fetch) debe estar activado aquí *y* en cada sala para que el agente pueda leer las URL de conocimiento (solo HTTPS).
+- **Permitir el acceso web** (Allow web fetch) debe estar activado aquí *y* en cada sala para que el agente pueda leer las fuentes de conocimiento. En cada sala, añada **archivos de conocimiento** desde el gestor de medios (PDF, Word, Excel, PowerPoint, imagen, TXT o MD, hasta 10 MB cada uno) o **URL de conocimiento** (páginas HTTPS o enlaces directos a archivos) — archivos y URL comparten un límite de 20 fuentes.
 - **Permitir avatar de IA** (Allow AI avatar) está desactivado de forma predeterminada; las salas solo pueden habilitar el avatar parlante después de activarlo.
 - **Máximo de sesiones simultáneas** (Maximum concurrent sessions, 10 de forma predeterminada), **Duración predeterminada de la sesión** (Default session duration, 30 minutos) y **Duración máxima de la sesión** (Maximum session duration, 60 minutos de forma predeterminada, con un tope máximo de 120 minutos) acotan lo que las salas pueden solicitar.
 - **Servidores MCP** (MCP servers) ofrece dos ranuras, cada una con una URL, una lista de herramientas permitidas y un ámbito de aplicación (agente de IA, chat de texto con IA o ambos).
@@ -188,6 +188,14 @@ El formulario de edición de sala comienza con un selector **Modo de sala** (Roo
 ### Qué activan las salas de agente
 
 Las salas de agente siempre activan la pizarra, el bloc de notas compartido, las encuestas, el chat, las analíticas y las salas de grupo, y fuerzan la desactivación de E2EE. Los permisos del agente por sala determinan si puede escribir en la pizarra, usar la captura visual, crear encuestas, escribir en el bloc de notas y publicar mensajes de chat.
+
+:::tip Haga la sesión de IA más útil: entregue el material adecuado
+El agente solo responde bien lo que usted le entrega. Sin sus páginas o archivos, responde desde datos genéricos de entrenamiento, que pueden estar desactualizados o no servir para su curso. Con el material adecuado, explica su capítulo, sigue sus pasos y evalúa desde su contenido.
+
+- **No adjunte todo el libro.** Añada solo las páginas que cubre cada sala. Los archivos adicionales cuestan más y distraen al agente.
+- **Divida un capítulo en varias salas.** Una sala = una parte. Ejemplo: el capítulo 5 se convierte en Sala 1 (páginas 1–3: conceptos), Sala 2 (solo la página 4: la parte difícil), Sala 3 (páginas 5–6: ejercicios). Ajuste el tema de cada sala a su parte.
+- **Deje que recuerde.** El agente retoma desde el resumen de la última sesión, así la siguiente sala continúa en lugar de empezar de nuevo.
+:::
 
 ### Límites y salvaguardas
 

@@ -161,7 +161,7 @@ The **AI Tutor & Agent Settings** section configures the agent per activity:
 -   **Lesson topic** (required, 200 characters max) and **Instructions (system prompt)** (required): what the session is about and how the tutor should teach.
 -   **Tutor preset**: STEM whiteboard tutor, language coach, or exam preparation coach. Choosing a preset fills the instructions field after a confirmation prompt; **Custom** lets you write your own.
 -   **Tool permissions** (all on by default): whiteboard writing, whiteboard vision capture, creating polls/quizzes, notepad writing, and chat messages.
--   **Web access**: **Allow fetching web content** is off by default and only offered when web fetch is enabled site-wide, with an optional list of allowed knowledge URLs.
+-   **Web access**: **Allow fetching web content** is off by default and only offered when web fetch is enabled site-wide, with an optional list of allowed knowledge sources. Add **Knowledge files** (PDF, Word, Excel, PowerPoint, PNG, JPG, JPEG, or WebP, up to 10 MB each, at most 20 sources including URLs) and/or **Knowledge URLs** (HTTPS pages or direct file links) — the plugNmeet server downloads and reads them for the agent.
 -   **Topic guardrails**: strictly enforce the lesson topic (on by default), allowed subtopics, forbidden topics, and topic re-anchoring every 3–12 turns (default 6).
 -   **Language and voice**: spoken, target, and instruction language codes, a voice name, and speaking rate (0.5–2.0).
 -   **Maximum session duration (minutes)**: one cap drives the AI session, the AI audio, and the talking avatar — 1 minute up to the site limit (hard cap 120).
@@ -169,6 +169,14 @@ The **AI Tutor & Agent Settings** section configures the agent per activity:
 -   **Use AI tutor score for the gradebook** (default on in AI tutor activities): the best AI session score becomes the grade instead of attendance progress.
 -   **Talking avatar**: available only when the administrator allows it. Avatar video minutes are billed separately from AI audio and token usage.
 -   **Mandatory agent actions & milestones** (advanced): how often the tutor must draw on the whiteboard, run quizzes, write notes, and give exercises (each 0–20), plus required milestones (up to 16 entries of 240 characters). Leave them at 0 or empty to skip. A quota is only sent for a tool you allowed.
+
+:::tip Make the AI session more helpful: give it the right pages
+The tutor can only teach well what you give it. Without your material, it answers from generic training data, which may be outdated or wrong for your course. With the right pages, it teaches your chapter, follows your steps, and quizzes from your material.
+
+- **Don't upload the whole book.** Attach only the pages each lesson covers. Extra files cost more (the server reads and prepares every file) and distract the tutor.
+- **Split a chapter across activities.** One activity = one slice. Example: Chapter 5 on fractions becomes Activity 1 (pages 1–3: what a fraction means), Activity 2 (page 4 only: adding fractions — harder, so it gets its own session), Activity 3 (pages 5–6: word problems). Set each activity's lesson topic to its slice.
+- **Carry the story forward.** Turn on **Remember student progress across sessions**, so the next activity knows what was already taught without re-reading those pages. The tutor then continues instead of starting over.
+:::
 
 ### What Students Experience
 

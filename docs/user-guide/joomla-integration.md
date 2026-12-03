@@ -166,7 +166,7 @@ The agent runs on your plugNmeet server, so the server must have the AI Agent se
 **Global configuration** (**System > Global Configuration > plugNmeet > AI Agent**):
 
 - **Enable AI Agent** is on by default. Turning it off disables both autonomous agent sessions and the in-room agent across the site, and rooms already saved in AI agent mode behave as regular conference rooms until it is turned back on.
-- **Allow web fetch** must be on here *and* per room before the agent may read knowledge URLs (HTTPS only).
+- **Allow web fetch** must be on here *and* per room before the agent may read knowledge sources. Per room, add **knowledge files** from the media manager (PDF, Word, Excel, PowerPoint, image, TXT, or MD, up to 10 MB each) and/or **knowledge URLs** (HTTPS pages or direct file links) — files and URLs share one limit of 20 sources.
 - **Allow AI avatar** is off by default; rooms can only enable the talking avatar after it is on.
 - **Maximum concurrent sessions** (default 10), **Default session duration** (default 30 minutes) and **Maximum session duration** (default 60 minutes, hard cap 120 minutes) bound what rooms may request.
 - **MCP servers** provides two slots, each with a URL, allowed-tool list and scope (AI agent, AI text chat, or both).
@@ -188,6 +188,14 @@ A room edit form starts with a **Room mode** selector:
 ### What agent rooms turn on
 
 Agent rooms always enable whiteboard, shared notepad, polls, chat, analytics and breakout rooms, and force E2EE off. Per-room agent permissions decide whether it may write on the whiteboard, use vision capture, create polls, write in the notepad and post chat messages.
+
+:::tip Make the AI session more helpful: give it the right material
+The agent can only answer well what you give it. Without your pages or files, it answers from generic training data, which may be outdated or wrong for your course. With the right material, it explains your chapter, follows your steps, and quizzes from your content.
+
+- **Don't attach the whole book.** Add only the pages each room covers. Extra files cost more and distract the agent.
+- **Split a chapter across rooms.** One room = one slice. Example: Chapter 5 becomes Room 1 (pages 1–3: concepts), Room 2 (page 4 only: the hard part), Room 3 (pages 5–6: exercises). Set each room's topic to its slice.
+- **Let it remember.** The agent picks up from the last session's summary, so the next room continues instead of starting over.
+:::
 
 ### Limits and guardrails
 

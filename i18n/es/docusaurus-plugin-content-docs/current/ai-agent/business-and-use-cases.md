@@ -55,7 +55,7 @@ flowchart LR
 
 **Aspectos clave de la configuración** (consulte la [Guía para desarrolladores y de la API](/docs/ai-agent/developer-guide) para ver los nombres completos de los campos):
 
-- `allow_web_fetch: true` con `allowed_knowledge_urls` que enumere los prefijos de su documentación.
+- `allow_web_fetch: true` con `allowed_knowledge_urls` que enumere los prefijos de su documentación o enlaces directos a archivos PDF, de Office e imágenes.
 - `mcp_servers` que apunte a un catálogo de producto o a un servidor de documentación de solo lectura, con `allowed_tools` restringido a herramientas de lectura.
 - `allow_polls: true` para las encuestas de descubrimiento.
 - `allow_whiteboard_write: true` para que el agente pueda dibujar.

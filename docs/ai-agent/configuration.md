@@ -469,7 +469,7 @@ The server fills in defaults for any field the host leaves unset, and clamps val
 | `allowed_participant_ids` (`CONTROLLED_USERS`) | Host-set | Up to `32` | Pre-authorized participants. |
 | `mcp_servers` | None | Max `2` per room | See [External MCP Servers](/docs/ai-agent/developer-guide#external-mcp-servers-mcp_servers). |
 | `allowed_tools` per MCP server | None | Max `8` | Read-only tools only. |
-| `allowed_knowledge_urls` | None | Max `20` entries | HTTPS only, each up to 1024 characters. |
+| `allowed_knowledge_urls` | None | Max `20` entries | HTTPS only, each up to 1024 characters. Web pages, text, PDF, Office documents, or transcribed images. |
 | `strict_topic_enforcement` | `true` | | Declines out-of-topic requests. |
 
 ## External URL Hook (`hooks.external_url_hook`)

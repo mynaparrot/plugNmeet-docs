@@ -65,8 +65,8 @@ La tabla enumera los 33 campos de `InsightsAIAgentFeatures` en `plugnmeet_create
 | `allow_polls` | bool | No | Permite cuestionarios y encuestas. Predeterminado `true`. |
 | `allow_chat_message` | bool | No | Permite que el agente publique en el chat de IA. Predeterminado `true`. |
 | `allow_notepad_write` | bool | No | Permite que el agente escriba en el bloc de notas compartido. Predeterminado `true`. |
-| `allow_web_fetch` | bool | No | Permite que el agente consulte páginas HTTPS aprobadas. Predeterminado `false`. |
-| `allowed_knowledge_urls` | string[] | Recomendado cuando `allow_web_fetch` es `true` | Hasta 20 prefijos de URL HTTPS que el agente puede consultar, de hasta 1024 caracteres cada uno. |
+| `allow_web_fetch` | bool | No | Permite que el agente lea páginas y archivos HTTPS aprobados. Predeterminado `false`. |
+| `allowed_knowledge_urls` | string[] | Recomendado cuando `allow_web_fetch` es `true` | Hasta 20 prefijos de URL HTTPS que el agente puede leer — páginas web, texto, PDF, documentos de Office o imágenes (transcritas) — de hasta 1024 caracteres cada uno. |
 | `knowledge_cache_ttl_seconds` | uint32 | No | Tiempo de caché de las páginas consultadas. Predeterminado `3600`, rango de `60` a `86400`. |
 | `mcp_servers` | map&lt;string, ExternalMCPServerConfig&gt; | No | Hasta 2 servidores MCP externos. Consulte [Servidores MCP externos](#servidores-mcp-externos-mcp_servers). |
 | `max_session_seconds` | uint32 | No | Límite de duración de la sesión, de `60` a `7200`. Si no se indica, el valor predeterminado es `1800`. |
@@ -378,11 +378,26 @@ El acceso externo es la parte de mayor riesgo en la configuración del agente. E
 ### Conocimiento externo (`allow_web_fetch`)
 
 - Desactivado de forma predeterminada. Establezca `allow_web_fetch: true` solo cuando lo necesite.
+- **Páginas y archivos.** Cada fuente puede ser una página web, un archivo de texto o un documento que el servidor lee para el agente: PDF, Word (`.doc`, `.docx`), Excel (`.xls`, `.xlsx`), PowerPoint (`.ppt`, `.pptx`) o una imagen (`.png`, `.jpg`, `.jpeg`, `.webp`) que se transcribe a texto. Los documentos están limitados a 10 MB y las primeras 25 páginas.
 - **Solo HTTPS.** Las URL con `http://` sin cifrar se rechazan.
-- **Lista de permitidos obligatoria.** El agente solo puede consultar las URL que empiecen por alguna entrada de `allowed_knowledge_urls` (hasta 20 prefijos, de hasta 1024 caracteres cada uno). Utilice una ruta final, como `https://docs.example.com/api/`, para limitar el alcance.
+- **Lista de permitidos obligatoria.** El agente solo puede leer las URL que empiecen por alguna entrada de `allowed_knowledge_urls` (hasta 20 prefijos, de hasta 1024 caracteres cada uno). Utilice una ruta final, como `https://docs.example.com/api/`, para limitar el alcance. Un enlace directo a un archivo también funciona, por ejemplo `https://docs.example.com/manual.pdf`.
 - **Los prefijos se validan al crear la sala.** Cada prefijo debe usar HTTPS en el puerto 443, sin credenciales, fragmento, dirección IP literal ni host interno, y cualquier cadena de consulta debe coincidir exactamente. Un prefijo mal formado hace que se rechace la sala.
-- **Con caché.** Las páginas consultadas se almacenan en caché durante `knowledge_cache_ttl_seconds`, lo que limita las solicitudes repetidas.
+- **Con caché.** Las fuentes consultadas se almacenan en caché durante `knowledge_cache_ttl_seconds`, lo que limita las solicitudes repetidas.
 - **El contenido no es de confianza.** El texto consultado se encapsula como datos. No puede modificar las reglas del agente.
+
+:::tip Entregue al agente material concreto, no toda la biblioteca
+Sin fuentes de conocimiento, el agente responde desde sus propios datos de entrenamiento, que pueden estar desactualizados, ser genéricos o no servir para su curso o producto. Con las páginas adecuadas adjuntas, la misma sesión se vuelve específica y útil: cita *su* capítulo, sigue *sus* pasos y evalúa desde *su* material.
+
+Dos reglas mantienen la calidad alta y el costo bajo:
+
+- **Envíe solo lo que esta sesión necesita.** Cada documento adicional se procesa, se almacena en caché y se muestra al modelo como guía de navegación, lo que cuesta tokens en cada sesión. Un manual de 200 páginas adjunto a una clase de 20 minutos desperdicia dinero y distrae al agente. Adjunte las 3 páginas que cubre la clase, nada más.
+- **Divida un capítulo en varias sesiones.** Ajuste el `topic` y el `system_prompt` a una parte cada vez. Por ejemplo, para un capítulo sobre fracciones:
+  - Sesión 1: `topic: "Fracciones 1/3 — páginas 1-3: qué significa una fracción"`. El agente enseña solo las páginas 1–3.
+  - La sesión 2 cubre una parte más difícil: `topic: "Fracciones 2/3 — página 4: sumar fracciones"`. Pase un breve resumen de las páginas 1–3 como `user_metadata.previous_session_context` (consulte [Flujo de continuidad entre sesiones](#flujo-de-continuidad-entre-sesiones)), para que el agente sepa lo ya enseñado sin releer esas páginas. Por ejemplo: `"El alumno aprendió numeradores y denominadores en las páginas 1-3. Ahora enseñe a sumar fracciones desde la página 4."`
+  - La sesión 3 (`topic: "Fracciones 3/3 — páginas 5-6: problemas"`) recibe el resumen de la sesión 2 de la misma forma.
+
+Los resúmenes breves trasladan el contexto; las páginas completas quedan atrás. El agente se mantiene fiel a las fuentes, las respuestas son precisas y usted solo paga las páginas que cada sesión lee realmente.
+:::
 
 ### Servidores MCP externos (`mcp_servers`)
 

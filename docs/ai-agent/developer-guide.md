@@ -65,8 +65,8 @@ The table lists all 33 fields of `InsightsAIAgentFeatures` in `plugnmeet_create_
 | `allow_polls` | bool | No | Allow quizzes and polls. Default `true`. |
 | `allow_chat_message` | bool | No | Allow the agent to post in the AI chat. Default `true`. |
 | `allow_notepad_write` | bool | No | Allow the agent to write to the shared notepad. Default `true`. |
-| `allow_web_fetch` | bool | No | Allow the agent to fetch approved HTTPS pages. Default `false`. |
-| `allowed_knowledge_urls` | string[] | Recommended when `allow_web_fetch` is `true` | Up to 20 HTTPS URL prefixes the agent may fetch, each up to 1024 characters. |
+| `allow_web_fetch` | bool | No | Allow the agent to read approved HTTPS pages and files. Default `false`. |
+| `allowed_knowledge_urls` | string[] | Recommended when `allow_web_fetch` is `true` | Up to 20 HTTPS URL prefixes the agent may read — web pages, text, PDF, Office documents, or images (transcribed) — each up to 1024 characters. |
 | `knowledge_cache_ttl_seconds` | uint32 | No | Cache time for fetched pages. Default `3600`, range `60` to `86400`. |
 | `mcp_servers` | map&lt;string, ExternalMCPServerConfig&gt; | No | Up to 2 external MCP servers. See [External MCP Servers](#external-mcp-servers-mcp_servers). |
 | `max_session_seconds` | uint32 | No | Session length cap, `60` to `7200`. Default `1800` when unset. |
@@ -378,11 +378,26 @@ External access is the highest-risk part of the agent's configuration. The rules
 ### External Knowledge (`allow_web_fetch`)
 
 - Disabled by default. Set `allow_web_fetch: true` only when you need it.
+- **Pages and files.** Each source can be a web page, a plain text file, or a document the server reads for the agent: PDF, Word (`.doc`, `.docx`), Excel (`.xls`, `.xlsx`), PowerPoint (`.ppt`, `.pptx`), or an image (`.png`, `.jpg`, `.jpeg`, `.webp`) that is transcribed to text. Documents are capped at 10 MB and the first 25 pages.
 - **HTTPS only.** Plain `http://` URLs are refused.
-- **Allow-list required.** The agent may fetch only URLs that start with an entry in `allowed_knowledge_urls` (up to 20 prefixes, each up to 1024 characters). Use a trailing path, such as `https://docs.example.com/api/`, to limit scope.
+- **Allow-list required.** The agent may read only URLs that start with an entry in `allowed_knowledge_urls` (up to 20 prefixes, each up to 1024 characters). Use a trailing path, such as `https://docs.example.com/api/`, to limit scope. A direct file link works too, for example `https://docs.example.com/handbook.pdf`.
 - **Prefixes are screened at room creation.** Each prefix must be HTTPS on port 443, with no credentials, fragment, raw IP, or internal host, and a query string must match exactly. A malformed prefix refuses the room.
-- **Cached.** Fetched pages are cached for `knowledge_cache_ttl_seconds`, which limits repeated requests.
+- **Cached.** Fetched sources are cached for `knowledge_cache_ttl_seconds`, which limits repeated requests.
 - **Content is untrusted.** Fetched text is wrapped as data. It cannot change the agent's rules.
+
+:::tip Give the agent focused material, not your whole library
+Without knowledge sources, the agent answers from its own training data — which may be outdated, generic, or wrong for your course or product. With the right pages attached, the same session becomes specific and useful: it quotes *your* chapter, follows *your* steps, and quizzes from *your* material.
+
+Two rules keep quality high and cost low:
+
+- **Send only what this session needs.** Every extra document is ingested, cached, and shown to the model as navigation hints, which costs tokens on every session. A 200-page handbook attached to a 20-minute lesson wastes money and distracts the agent. Attach the 3 pages the lesson covers — nothing more.
+- **Split a chapter across sessions.** Set the `topic` and `system_prompt` to one slice at a time. For example, for a chapter on fractions:
+  - Session 1: `topic: "Fractions 1/3 — pages 1-3: what a fraction means"`. The agent teaches only pages 1–3.
+  - Session 2 covers a harder part: `topic: "Fractions 2/3 — page 4: adding fractions"`. Pass a short summary of pages 1–3 as `user_metadata.previous_session_context` (see [Multi-Session Continuity Flow](#multi-session-continuity-flow)), so the agent knows what was already taught without re-reading those pages. For example: `"Student learned numerators and denominators on pages 1-3. Now teach adding fractions from page 4."`
+  - Session 3 (`topic: "Fractions 3/3 — pages 5-6: word problems"`) gets the session 2 summary the same way.
+
+Short summaries carry the context forward; the full pages stay behind. The agent stays grounded, answers stay accurate, and you pay only for the pages each session actually reads.
+:::
 
 ### External MCP Servers (`mcp_servers`)
 

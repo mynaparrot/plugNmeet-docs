@@ -466,7 +466,7 @@ El servidor rellena los valores predeterminados de los campos que el anfitrión 
 | `allowed_participant_ids` (`CONTROLLED_USERS`) | Lo define el anfitrión | Hasta `32` | Participantes preautorizados. |
 | `mcp_servers` | Ninguno | Máximo `2` por sala | Consulte [Servidores MCP externos](/docs/ai-agent/developer-guide#servidores-mcp-externos-mcp_servers). |
 | `allowed_tools` por servidor MCP | Ninguno | Máximo `8` | Solo herramientas de solo lectura. |
-| `allowed_knowledge_urls` | Ninguno | Máximo `20` entradas | Solo HTTPS, de hasta 1024 caracteres cada una. |
+| `allowed_knowledge_urls` | Ninguno | Máximo `20` entradas | Solo HTTPS, de hasta 1024 caracteres cada una. Páginas web, texto, PDF, documentos de Office o imágenes transcritas. |
 | `strict_topic_enforcement` | `true` | | Rechaza las peticiones fuera de tema. |
 
 ## Hook de URL externa (`hooks.external_url_hook`)

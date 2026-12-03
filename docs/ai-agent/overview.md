@@ -100,6 +100,8 @@ See [Product Demos, Sales & Business](/docs/ai-agent/business-and-use-cases).
 
 Details are in [Agent Capabilities & Guardrails](/docs/ai-agent/tools-and-capabilities).
 
+The agent grounds its answers in your approved sources: documentation pages plus PDF, Word, Excel, PowerPoint, text, and image files you list as knowledge sources. See the [Developer & API Guide](/docs/ai-agent/developer-guide#external-knowledge--external-mcp-security).
+
 ## What Happens After Each Session
 
 1. **You get a summary.** What was covered, what was mastered, quiz results, and what to do next. Teachers use it to plan the next lesson. Sales teams send it to the CRM.

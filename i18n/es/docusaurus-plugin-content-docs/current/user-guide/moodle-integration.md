@@ -161,7 +161,7 @@ La sección **Ajustes del tutor y agente de IA** configura el agente en cada act
 -   **Tema de la lección** (obligatorio, 200 caracteres como máximo) e **Instrucciones (prompt del sistema)** (obligatorias): de qué trata la sesión y cómo debe enseñar el tutor.
 -   **Plantilla de tutor**: tutor de pizarra para materias STEM, tutor de idiomas o preparador de exámenes. Al elegir una plantilla se rellena el campo de instrucciones tras un mensaje de confirmación; **Personalizada** le permite escribir las suyas.
 -   **Permisos de herramientas** (todos activados de forma predeterminada): escritura en la pizarra, captura visual de la pizarra, creación de encuestas y cuestionarios, escritura en el bloc de notas y mensajes de chat.
--   **Acceso web**: **Permitir la obtención de contenido web** está desactivado de forma predeterminada y solo se ofrece cuando el acceso web está habilitado en todo el sitio, con una lista opcional de URL de fuentes de conocimiento permitidas.
+-   **Acceso web**: **Permitir la obtención de contenido web** está desactivado de forma predeterminada y solo se ofrece cuando el acceso web está habilitado en todo el sitio, con una lista opcional de fuentes de conocimiento permitidas. Añada **archivos de conocimiento** (PDF, Word, Excel, PowerPoint, PNG, JPG, JPEG o WebP, hasta 10 MB cada uno, como máximo 20 fuentes incluyendo URL) o **URL de conocimiento** (páginas HTTPS o enlaces directos a archivos) — el servidor de plugNmeet los descarga y los lee para el agente.
 -   **Límites del tema**: exigir estrictamente el tema de la lección (activado de forma predeterminada), subtemas permitidos, temas prohibidos y frecuencia con la que la conversación se reconduce al tema (cada 3 a 12 turnos; 6 de forma predeterminada).
 -   **Idioma y voz**: códigos de idioma hablado, de destino y de instrucciones, un nombre de voz y la velocidad del habla (0,5–2,0).
 -   **Duración máxima de la sesión (minutos)**: un único límite controla la sesión de IA, el audio de IA y el avatar parlante, desde 1 minuto hasta el límite del sitio (tope máximo de 120).
@@ -169,6 +169,14 @@ La sección **Ajustes del tutor y agente de IA** configura el agente en cada act
 -   **Usar la puntuación del tutor de IA para el libro de calificaciones** (activado de forma predeterminada en las actividades de tutor de IA): la mejor puntuación de la sesión de IA pasa a ser la calificación en lugar del progreso de asistencia.
 -   **Avatar parlante**: disponible solo cuando la administración lo permite. Los minutos de vídeo del avatar se facturan por separado del audio de IA y del uso de tokens.
 -   **Acciones e hitos obligatorios del agente** (avanzado): con qué frecuencia debe el tutor dibujar en la pizarra, lanzar cuestionarios, escribir notas y proponer ejercicios (cada valor de 0 a 20), además de los hitos requeridos (hasta 16 entradas de 240 caracteres). Déjelos en 0 o vacíos para omitirlos. Solo se envía una cuota para una herramienta que usted haya permitido.
+
+:::tip Haga la sesión de IA más útil: entregue las páginas adecuadas
+El tutor solo enseña bien lo que usted le entrega. Sin su material, responde desde datos genéricos de entrenamiento, que pueden estar desactualizados o no servir para su curso. Con las páginas adecuadas, enseña su capítulo, sigue sus pasos y evalúa desde su material.
+
+- **No suba todo el libro.** Adjunte solo las páginas que cubre cada clase. Los archivos adicionales cuestan más (el servidor lee y prepara cada archivo) y distraen al tutor.
+- **Divida un capítulo en varias actividades.** Una actividad = una parte. Ejemplo: el capítulo 5 sobre fracciones se convierte en Actividad 1 (páginas 1–3: qué es una fracción), Actividad 2 (solo la página 4: sumar fracciones — más difícil, así que tiene su propia sesión), Actividad 3 (páginas 5–6: problemas). Ajuste el tema de cada actividad a su parte.
+- **Mantenga la historia.** Active **Recordar el progreso del estudiante entre sesiones**, para que la siguiente actividad sepa lo ya enseñado sin releer esas páginas. Así el tutor continúa en lugar de empezar de nuevo.
+:::
 
 ### La experiencia del estudiante
 

@@ -55,7 +55,7 @@ flowchart LR
 
 **Configuration highlights** (see the [Developer & API Guide](/docs/ai-agent/developer-guide) for full field names):
 
-- `allow_web_fetch: true` with `allowed_knowledge_urls` listing your documentation prefixes.
+- `allow_web_fetch: true` with `allowed_knowledge_urls` listing your documentation prefixes or direct PDF, Office, and image file links.
 - `mcp_servers` pointing to a read-only product catalogue or docs server, with `allowed_tools` restricted to read tools.
 - `allow_polls: true` for discovery polls.
 - `allow_whiteboard_write: true` so the agent can draw.
