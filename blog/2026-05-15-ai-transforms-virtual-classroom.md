@@ -43,6 +43,14 @@ The answer isn't to work harder; it's to teach smarter. Imagine having a silent 
 
 **The AI Solution:** By offloading the tasks of transcription and post-meeting summarization to the AI, you are free to do what you do best: teach. You can focus entirely on student-interaction, gauge understanding, and deliver a more dynamic and engaging lesson.
 
+### Bonus: Give Every Student a Personal AI Tutor
+
+**The Challenge:** The five helpers above make your live class better — but after class ends, every student still learns at a different pace, and you cannot sit with each of them one by one.
+
+**The AI Solution:** plugNmeet's newer [AI agent](/docs/ai-agent/overview) joins a private 1-on-1 session as a voice tutor: it explains in simple words, draws worked examples on the shared whiteboard, asks questions, runs quizzes, and writes a mastery report for you. It teaches from *your* material — attach the chapter pages, slides, or handouts as knowledge sources (PDF, Word, PowerPoint, or images), and it quotes your content instead of guessing from generic training data. One tip that makes all the difference: attach only the pages each lesson covers. Read [why the right pages beat the whole book](/blog/ai-agent-study-material-focused-sources).
+
+You can run it three ways: lead sessions yourself during class, assign a fixed student roster, or open a 24/7 self-service study room. See the [Education guide](/docs/ai-agent/educator-guide) for classroom setups, and try it with our free [Moodle](/docs/user-guide/moodle-integration), [WordPress](/docs/user-guide/wordPress-integration), or [Joomla](/docs/user-guide/joomla-integration) plugins.
+
 ---
 
 ## Your New Superpower
