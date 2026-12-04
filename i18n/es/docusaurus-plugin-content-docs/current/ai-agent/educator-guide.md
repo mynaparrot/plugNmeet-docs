@@ -192,6 +192,7 @@ Al terminar cada sesión, la plataforma crea un artefacto `AI_AGENT_SESSION_SUMM
 - **Conceptos dominados, practicados y con dificultades.**
 - **Términos clave** que utilizó el alumno, útiles para verificar el vocabulario.
 - **Resultados de los cuestionarios**: número total de preguntas, precisión y preguntas que el alumno respondió mal.
+- **Evaluación del habla** (sesiones de idiomas): puntuación media de pronunciación, mezcla de veredictos, problemas recurrentes con consejos y comentarios por intento cuando se ejecutó `evaluate_speech`.
 - **Registro de progreso**, con cada concepto y su estado a lo largo de la sesión.
 - **Próximos pasos**: un enfoque sugerido para la siguiente sesión y una lista de subtemas pendientes.
 

@@ -77,8 +77,9 @@ El archivo de resumen es JSON y se genera con los nombres de campo del proto (sn
 | `workspace_activity` | object | Qué herramientas y espacios de trabajo se han utilizado. |
 | `continuation` | object | Contexto y enfoque para la siguiente sesión. |
 | `narrative_summary` | string | Un párrafo breve y legible para docentes, comerciales o notas del CRM. |
-| `usage` | map | Uso de tokens por rol: `session`, `delegation` y `summary`. Consulte [Uso por rol](#uso-por-rol). |
+| `usage` | map | Uso de tokens por rol: `session`, `delegation`, `summary`, `speech_eval` y `vision`. Consulte [Uso por rol](#uso-por-rol). |
 | `avatar_usage` | object | Duración y costo del video de avatar. Solo aparece cuando la sesión usó un avatar en tiempo real. |
+| `speech_evaluation` | object | Ficha de pronunciación y habla. Solo aparece cuando se ejecutó `evaluate_speech`. Consulte [`speech_evaluation`](#speech_evaluation). |
 
 :::note Versión del esquema
 El resumen no incluye un campo `schema_version`. Detecte los cambios por los nombres de campo de la tabla anterior y por el `metadata` del registro del artefacto.
@@ -173,6 +174,25 @@ Cada entrada describe un concepto:
 | `unfinished_subtopics` | string[] | Subtemas que aún no se han tratado. |
 | `previous_session_context_prompt` | string | Prompt de contexto ya preparado. Páselo a la siguiente sesión como `user_metadata.previous_session_context` en [`/auth/room/join`](/docs/api/room/join#metadatos-del-usuario). |
 
+### `speech_evaluation`
+
+Se omite cuando `evaluate_speech` no se ejecutó. Cuando está presente, resume todos los veredictos del examinador de la sesión:
+
+| Campo | Tipo JSON | Descripción |
+| --- | --- | --- |
+| `total_evaluations` | number | Cuántas intervenciones evaluó el examinador. |
+| `average_pronunciation_score` | number | Puntuación media, de `0` a `100`. |
+| `overall_verdict` | string | Etiqueta global, como `excellent`, `good` o `needs_practice`. |
+| `languages` | string[] | Idiomas evaluados, por ejemplo `["en-US", "es-ES"]`. |
+| `verdict_counts` | map&lt;string, number&gt; | Recuento por etiqueta de veredicto. |
+| `recurring_issues` | array | Problemas de pronunciación más repetidos, hasta 10, ordenados por `occurrences`. |
+| `participants` | array | Resumen por alumno en sesiones de grupo. |
+| `attempts` | array | Una entrada por intervención evaluada, en orden de sesión. |
+
+Cada entrada de `recurring_issues` contiene `segment`, `heard`, `expected`, `tip` y `occurrences`. Cada entrada de `participants` contiene `user_id`, `name` opcional, `evaluations_count`, `average_pronunciation_score` y `overall_verdict`. Cada entrada de `attempts` contiene `user_id`, `name` opcional, `language`, `expected_text`, `phonetic_heard`, `intended_text`, `pronunciation_score`, `verdict`, `pronunciation_issues[]` y `grammar_issues[]`.
+
+Estas puntuaciones también alimentan `evaluation`: una sesión solo de pronunciación sin cuestionario ni progreso usa la media del examinador como `overall_score`, los segmentos repetidos (2 o más veces) se añaden a `struggled_with` como `Pronunciation: <segment>` y `rubric_notes` añade `N speech evaluations averaged S/100 (verdict)`.
+
 ### Uso por rol
 
 El mapa `usage` tiene una entrada por rol:
@@ -181,7 +201,9 @@ El mapa `usage` tiene una entrada por rol:
 | --- | --- |
 | `session` | El modelo de voz en tiempo real: la conversación en directo, incluido el audio. |
 | `delegation` | El modelo de texto que gestiona las llamadas a herramientas y los turnos delegados. Presente en los proveedores que usan un modelo de delegación independiente. |
-| `summary` | El modelo de texto que redactó el resumen al finalizar la sesión. |
+| `summary` | El modelo de texto que redactó el resumen al finalizar la sesión, incluidos los resúmenes de conocimiento previos a la sesión. |
+| `speech_eval` | El examinador de pronunciación de `evaluate_speech`. Con tarifa por tokens en Google/OpenAI y por duración en Azure (`speech_eval_audio_millis`). |
+| `vision` | Lectura de imágenes de páginas escaneadas e imágenes de conocimiento. Si no hay precio de `vision_model`, se aplica la tarifa de `summarize_model`. |
 
 Cada entrada es un objeto de uso de tokens, descrito en la sección siguiente.
 
@@ -310,7 +332,28 @@ El ejemplo siguiente es un resumen realista de una sesión de estudio de 20 minu
         "summary_prompt_tokens": "4100",
         "summary_completion_tokens": "520"
       }
+    },
+    "speech_eval": {
+      "prompt_tokens": 1200,
+      "completion_tokens": 400,
+      "total_tokens": 1600,
+      "breakdown": {
+        "speech_eval_prompt_tokens": "1200",
+        "speech_eval_completion_tokens": "400"
+      }
     }
+  },
+  "speech_evaluation": {
+    "total_evaluations": 3,
+    "average_pronunciation_score": 78,
+    "overall_verdict": "good",
+    "languages": ["es-ES"],
+    "verdict_counts": { "good": 2, "excellent": 1 },
+    "recurring_issues": [
+      { "segment": "quisiera", "heard": "kisiera", "expected": "kisjera", "tip": "Suavice la 's' ante la 'i'.", "occurrences": 2 }
+    ],
+    "participants": [],
+    "attempts": []
   }
 }
 ```
@@ -341,7 +384,7 @@ El artefacto de uso se almacena como `RoomArtifactMetadata` con una carga `token
 
 ### Claves del desglose
 
-El mapa `breakdown` utiliza un prefijo por rol: `session_`, `delegation_` o `summary_`. Por ejemplo, `session_prompt_tokens` y `delegation_prompt_tokens`.
+El mapa `breakdown` utiliza un prefijo por rol: `session_`, `delegation_`, `summary_`, `speech_eval_` o `vision_`. Por ejemplo, `session_prompt_tokens` y `delegation_prompt_tokens`.
 
 Cada rol puede informar de estas claves cuando el valor es mayor que cero:
 
@@ -367,6 +410,9 @@ Claves de toda la sesión:
 | `audio_millis` | Duración del habla en milisegundos, utilizada en las sesiones con precio por audio y por minuto. |
 | `summary_prompt_tokens` | Tokens de entrada empleados en redactar el resumen. |
 | `summary_completion_tokens` | Tokens de salida empleados en redactar el resumen. |
+| `speech_eval_audio_millis` | Duración de audio evaluada por un examinador con precio por duración (Azure Pronunciation Assessment). |
+| `vision_prompt_tokens` | Tokens de entrada de lectura de imágenes, con tarifa de `vision_model` (o de `summarize_model`). |
+| `vision_completion_tokens` | Tokens de salida de lectura de imágenes, con la misma tarifa. |
 | `custom_provider_<provider>` | Se establece en `1` en las sesiones BYOK. Por ejemplo, `custom_provider_openai`. |
 
 ### Cálculo de costos por modalidad
@@ -379,6 +425,8 @@ Los costos se estiman a partir de la tabla `pricing` del archivo `config.yaml` d
 - **La entrada en caché** usa la tarifa de caché cuando está definida. Si no hay tarifa de caché, los tokens en caché se facturan como entrada no cacheada.
 - **Las escrituras en caché** usan la tarifa de escritura en caché cuando está definida.
 - **El habla en directo con precio por minuto** (OpenAI Live) se estima a partir de `audio_millis` y de la tarifa `price_per_minute`.
+- **El examinador de pronunciación** (`speech_eval`) usa tarifa por tokens en Google/OpenAI (`speech_eval_model`) y por duración en Azure (`price_per_minute` / `price_per_hour` desde `speech_eval_audio_millis`).
+- **La lectura de imágenes** (`vision`) usa la tarifa de `vision_model` y, si no hay precio de visión, la de `summarize_model`.
 
 La estimación es una ayuda contable. No sustituye a la factura de su proveedor. Mantenga los valores de `pricing` alineados con su contrato con el proveedor.
 
@@ -440,9 +488,11 @@ La duración del avatar se acumula entre reinicios dentro de la misma sala, así
 | Objetivo | Campos que debe utilizar |
 | --- | --- |
 | Mostrar un informe del alumno a un docente | `evaluation`, `quiz_evaluation`, `continuation`, `narrative_summary` |
+| Mostrar la pronunciación | `speech_evaluation` con puntuación, `recurring_issues` y consejos por `attempts` |
 | Alimentar un CRM | `user_info.ex_user_id`, `session.duration_seconds`, `quiz_evaluation.accuracy_percent`, `narrative_summary` |
 | Continuar la siguiente sesión | `continuation.previous_session_context_prompt` |
 | Hacer seguimiento del costo de la plataforma | `AI_AGENT_USAGE`, `total_tokens_estimated_cost` y la ausencia de `custom_provider_*` |
+| Hacer seguimiento del examinador y la visión | Rol `speech_eval` (`speech_eval_audio_millis` en Azure) y rol `vision` |
 | Hacer seguimiento del costo del avatar | `AI_AGENT_AVATAR_USAGE`, `duration_sec_estimated_cost` y la ausencia de `custom_avatar_provider_*` |
 | Saber qué herramientas se utilizaron | `workspace_activity.tools_used` |
 

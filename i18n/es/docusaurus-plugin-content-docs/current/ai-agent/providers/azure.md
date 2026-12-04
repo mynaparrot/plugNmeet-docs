@@ -235,6 +235,25 @@ ai_agent:
 
 Si su recurso expone un modelo Live, defina `live_model` **y** `delegation_model` (ambos nombres de implementación). `delegation_model` es obligatorio al arrancar, y el modo 2 factura la voz con `pricing.live_model.price_per_minute` en lugar de por token. Consulte la [guía de OpenAI y autoalojados](/docs/ai-agent/providers/openai).
 
+#### Examinador de pronunciación en Azure (`evaluate_speech`)
+
+Mantenga la sesión de voz en Azure OpenAI y ejecute solo el examinador en Pronunciation Assessment nativo de Azure:
+
+```yaml
+ai_agent:
+  provider: "openai"
+  id: "azure-openai"
+  options:
+    realtime_model: "gpt-realtime-prod"
+    speech_eval_provider: "azure"
+    speech_eval_account_id: "eastus_standard"
+  pricing:
+    speech_eval_model:
+      price_per_minute: 0.06
+```
+
+El examinador envía clips WAV cortos al endpoint REST de audio breve del recurso de Speech con el encabezado `Pronunciation-Assessment`, así el audio nunca sale de su tenant de Azure. La duración se factura desde `speech_eval_audio_millis` en `AI_AGENT_USAGE`; una sola tarifa cubre la evaluación base y la prosodia. Con `speech_eval_model: "none"` se desactiva la herramienta.
+
 ## Configuración de producción completa en Azure
 
 Los seis servicios en Microsoft Azure: Speech y Translator para la pila de voz, Azure OpenAI para la pila de LLM.

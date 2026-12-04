@@ -192,6 +192,7 @@ After each session, the platform creates an `AI_AGENT_SESSION_SUMMARY` artifact 
 - **Concepts mastered, practiced, and struggled with.**
 - **Key terms** the student used, useful for vocabulary checks.
 - **Quiz results**: total questions, accuracy, and the questions the student got wrong.
+- **Speech evaluation** (language sessions): average pronunciation score, verdict mix, recurring issues with tips, and per-attempt feedback when `evaluate_speech` ran.
 - **Progress log**, with each concept and its status over the session.
 - **Next steps**: a suggested focus for the next session and an unfinished subtopics list.
 

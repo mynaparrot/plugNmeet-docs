@@ -1,7 +1,7 @@
 ---
 title: "AI Agent Session Summary & Usage Artifacts: JSON Schema, Billing & BYOK"
 description: "Full reference for the plugNmeet AI_AGENT_SESSION_SUMMARY and AI_AGENT_USAGE artifacts, including the summary JSON schema, per-role and per-modality token and audio cost accounting, parent-room attribution, and billing suppression for bring-your-own-key sessions."
-keywords: [ai agent summary json, ai session report, ai usage billing, token usage artifact, ai cost tracking, plugnmeet artifacts, session summary schema, ai agent billing, byok billing, learning analytics ai, lms ai report, ai avatar billing, ai avatar usage tracking]
+keywords: [ai agent summary json, ai session report, ai usage billing, token usage artifact, ai cost tracking, plugnmeet artifacts, session summary schema, ai agent billing, byok billing, learning analytics ai, lms ai report, ai avatar billing, ai avatar usage tracking, pronunciation assessment, speech evaluation scorecard, speech_eval usage, vision token usage]
 sidebar_label: Summaries & Usage Artifacts
 sidebar_position: 11
 ---
@@ -77,8 +77,9 @@ The summary file is JSON, generated with the proto field names (snake_case). Emp
 | `workspace_activity` | object | Which tools and workspaces were used. |
 | `continuation` | object | Context and focus for the next session. |
 | `narrative_summary` | string | A short, human-readable paragraph for teachers, sales reps, or CRM notes. |
-| `usage` | map | Token usage per role: `session`, `delegation`, and `summary`. See [`usage`](#usage-by-role). |
+| `usage` | map | Token usage per role: `session`, `delegation`, `summary`, `speech_eval`, and `vision`. See [`usage`](#usage-by-role). |
 | `avatar_usage` | object | Avatar video duration and cost. Present only when the session ran a realtime avatar. |
+| `speech_evaluation` | object | Pronunciation and speech scorecard. Present only when `evaluate_speech` ran. See [`speech_evaluation`](#speech_evaluation). |
 
 :::note Schema Version
 The summary does not include a `schema_version` field. Detect changes by the field names in the table above, and by the artifact's `metadata` in the artifact record.
@@ -173,6 +174,29 @@ Each entry describes one concept:
 | `unfinished_subtopics` | string[] | Subtopics not yet covered. |
 | `previous_session_context_prompt` | string | A ready-made context prompt. Pass it to the next session as `user_metadata.previous_session_context` at [`/auth/room/join`](/docs/api/room/join#user-metadata). |
 
+### `speech_evaluation`
+
+Omitted when `evaluate_speech` never ran. When present, it rolls up every examiner verdict of the session:
+
+| Field | JSON type | Description |
+| --- | --- | --- |
+| `total_evaluations` | number | How many utterances the examiner judged. |
+| `average_pronunciation_score` | number | Mean score, `0`–`100`. |
+| `overall_verdict` | string | Overall label, such as `excellent`, `good`, or `needs_practice`. |
+| `languages` | string[] | Languages judged, for example `["en-US", "es-ES"]`. |
+| `verdict_counts` | map&lt;string, number&gt; | Count per verdict label. |
+| `recurring_issues` | array | Top repeated pronunciation problems, up to 10, ordered by `occurrences`. See below. |
+| `participants` | array | Per-learner rollup in group sessions. See below. |
+| `attempts` | array | One entry per judged utterance, in session order. See below. |
+
+Each `recurring_issues` entry has `segment`, `heard`, `expected`, `tip`, and `occurrences`.
+
+Each `participants` entry has `user_id`, optional `name`, `evaluations_count`, `average_pronunciation_score`, and `overall_verdict`.
+
+Each `attempts` entry has `user_id`, optional `name`, `language`, `expected_text`, `phonetic_heard`, `intended_text`, `pronunciation_score` (0–100), `verdict`, `pronunciation_issues[]` (same shape as above without `occurrences`), and `grammar_issues[]`.
+
+Speech scores also feed `evaluation`: a pronunciation-only session with no quiz or progress uses the examiner average as `overall_score`, repeated segments (2+ occurrences) join `struggled_with` as `Pronunciation: <segment>`, and `rubric_notes` appends `N speech evaluations averaged S/100 (verdict)`. When a text model refines the summary, it must treat this scorecard as the factual record of how participants spoke.
+
 ### Usage by Role
 
 The `usage` map has one entry per role:
@@ -181,7 +205,9 @@ The `usage` map has one entry per role:
 | --- | --- |
 | `session` | The realtime voice model: the live conversation, including audio. |
 | `delegation` | The text model that handles tool calls and delegated turns. Present for providers that use a separate delegation model. |
-| `summary` | The text model that wrote the end-of-session summary. |
+| `summary` | The text model that wrote the end-of-session summary, including knowledge digests done before the session. |
+| `speech_eval` | The pronunciation examiner behind `evaluate_speech`. Token-priced on Google/OpenAI; duration-priced on Azure (see `speech_eval_audio_millis` below). |
+| `vision` | Image reading of scanned pages and knowledge images. Falls back to `summarize_model` pricing when no `vision_model` price is set. |
 
 Each entry is a token usage object, described in the next section.
 
@@ -310,7 +336,28 @@ The example below is a realistic summary for a 20-minute study session. Values a
         "summary_prompt_tokens": "4100",
         "summary_completion_tokens": "520"
       }
+    },
+    "speech_eval": {
+      "prompt_tokens": 1200,
+      "completion_tokens": 400,
+      "total_tokens": 1600,
+      "breakdown": {
+        "speech_eval_prompt_tokens": "1200",
+        "speech_eval_completion_tokens": "400"
+      }
     }
+  },
+  "speech_evaluation": {
+    "total_evaluations": 3,
+    "average_pronunciation_score": 78,
+    "overall_verdict": "good",
+    "languages": ["es-ES"],
+    "verdict_counts": { "good": 2, "excellent": 1 },
+    "recurring_issues": [
+      { "segment": "quisiera", "heard": "kisiera", "expected": "kisjera", "tip": "Soften the 's' before 'i'.", "occurrences": 2 }
+    ],
+    "participants": [],
+    "attempts": []
   }
 }
 ```
@@ -367,6 +414,9 @@ Session-wide keys:
 | `audio_millis` | Speech duration in milliseconds, used for audio-priced and minute-priced sessions. |
 | `summary_prompt_tokens` | Input tokens used to write the summary. |
 | `summary_completion_tokens` | Output tokens used to write the summary. |
+| `speech_eval_audio_millis` | Audio duration judged by a duration-priced examiner (Azure Pronunciation Assessment). |
+| `vision_prompt_tokens` | Image-reading input tokens, priced at `vision_model` (or `summarize_model` fallback). |
+| `vision_completion_tokens` | Image-reading output tokens, priced the same way. |
 | `custom_provider_<provider>` | Set to `1` for BYOK sessions. For example, `custom_provider_openai`. |
 
 ### Per-Modality Cost Accounting
@@ -379,6 +429,8 @@ Costs are estimated from the `pricing` table in your server's `config.yaml`. Eac
 - **Cached input** uses the cached rate when set. Without a cached rate, cached tokens are priced as uncached input.
 - **Cache writes** use the cache-write rate when set.
 - **Minute-priced live speech** (OpenAI Live) is estimated from `audio_millis` and the `price_per_minute` rate.
+- **Pronunciation examiner** (`speech_eval`) is token-priced on Google/OpenAI at `speech_eval_model` rates, and duration-priced on Azure at `price_per_minute` / `price_per_hour` from `speech_eval_audio_millis`.
+- **Image reading** (`vision`) is priced at `vision_model` rates, falling back to `summarize_model` when no vision price is set.
 
 The estimate is an accounting aid. It does not replace your provider's invoice. Keep your `pricing` values in line with your provider contract.
 
@@ -443,6 +495,9 @@ Avatar duration accumulates across restarts within the same room, so `max_avatar
 | Feed a CRM | `user_info.ex_user_id`, `session.duration_seconds`, `quiz_evaluation.accuracy_percent`, `narrative_summary` |
 | Continue the next session | `continuation.previous_session_context_prompt` |
 | Track platform cost | `AI_AGENT_USAGE`, `total_tokens_estimated_cost`, and the absence of `custom_provider_*` |
+| Track speech-examiner cost | `AI_AGENT_USAGE` `speech_eval` role, `speech_eval_audio_millis` for Azure |
+| Track image-reading cost | `AI_AGENT_USAGE` `vision` role, `vision_prompt_tokens` / `vision_completion_tokens` |
+| Show pronunciation feedback | `speech_evaluation` score, `recurring_issues`, and per-`attempts` tips |
 | Track avatar cost | `AI_AGENT_AVATAR_USAGE`, `duration_sec_estimated_cost`, and the absence of `custom_avatar_provider_*` |
 | Find which tools were used | `workspace_activity.tools_used` |
 

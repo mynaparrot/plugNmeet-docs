@@ -124,6 +124,16 @@ A host can require a minimum amount of work per session with `activity_rules`. E
 
 A quota that asks for a disabled capability is rejected at room creation, so a host cannot set an unreachable target. Quotas count successful tool calls, not their content, so the agent still has to do the work in a way that makes sense for the lesson.
 
+### Pronunciation Evaluation (`evaluate_speech`)
+
+For language practice, the agent can judge the participant's last spoken utterance with a strict native examiner instead of guessing from the transcript:
+
+| Tool | What it does |
+| --- | --- |
+| `evaluate_speech` | Listens to the latest turn's audio (`language` + optional `expected_text`) and returns a score, verdict, and pronunciation and grammar feedback. |
+
+Before the agent praises or corrects pronunciation, it must call this tool, then explain the returned feedback in the teaching language. Words in another language are spoken with native phonetics, then the agent returns to the explanation language. Set `speech_eval_model: "none"` to disable the tool. Every verdict is kept in the session `speech_evaluation` scorecard; see [Summaries & Usage Artifacts](/docs/ai-agent/artifacts-and-billing#speech_evaluation).
+
 ## 5. Safety and Topic Boundary Guardrails
 
 The agent uses three layers of protection. Each layer covers a different risk.

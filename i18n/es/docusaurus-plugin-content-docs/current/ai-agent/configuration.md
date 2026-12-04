@@ -326,6 +326,10 @@ Aquí suele bastar con un `summarize_model` más económico, porque solo comprim
 | `options.live_model` | string | Solo OpenAI. Modelo de voz para el SDK Live. Úselo en lugar de `realtime_model` cuando quiera el SDK Live. Requiere `delegation_model`. |
 | `options.delegation_model` | string | Solo OpenAI Live. Modelo de texto que recibe las llamadas a herramientas del modelo de voz. Obligatorio cuando se define `live_model`. |
 | `options.summarize_model` | string | Modelo de texto usado una vez al final de la sesión para refinar el artefacto `AI_AGENT_SESSION_SUMMARY`. Si no se define, el servidor usa el `summarize_model` de `ai_text_chat` o de `meeting_summarizing` del mismo proveedor y, si tampoco existe, un resumen local determinista. |
+| `options.speech_eval_model` | string | Modelo de audio del examinador de pronunciación `evaluate_speech`. Con `none` se desactiva la evaluación: la herramienta no se registra y la instrucción de sesión omite su regla. Predeterminados: `gemini-3.8-flash` (Google), `gpt-audio-1.5` (OpenAI). |
+| `options.speech_eval_provider` | string | Ejecuta el examinador en otra cuenta: `azure` selecciona la cuenta de Pronunciation Assessment de la plataforma. Sin definir, se mantiene el proveedor realtime. |
+| `options.speech_eval_account_id` | string | `id` de la cuenta en `providers.azure` que se usará con `speech_eval_provider: azure` cuando haya varias cuentas de Azure. |
+| `options.vision_model` | string | Modelo multimodal que lee páginas escaneadas e imágenes de conocimiento. Sin definir, reutiliza `summarize_model`; con `none` solo se usa el texto incrustado. |
 | `options.default_voice` | string | Identificador de voz usado cuando la sala no define `voice`. Debe ser una voz compatible con su proveedor. |
 | `options.turn_detection` | string | Solo OpenAI Realtime. `semantic_vad` (predeterminado), `server_vad` o `none`. Los servidores autoalojados suelen necesitar `server_vad` o `none`. |
 | `options.input_transcription_model` | string | Solo OpenAI Realtime. Modelo de transcripción de la voz del alumno. Use `none` para desactivar la transcripción de entrada. |
@@ -342,6 +346,8 @@ Aquí suele bastar con un `summarize_model` más económico, porque solo comprim
 | Sesión de voz | `realtime_model` | `realtime_model` (SDK Realtime) o `live_model` (SDK Live) |
 | Modelo para delegar herramientas | Gestionado por el proveedor con `realtime_model` | Se requiere `delegation_model` con el SDK Live |
 | Resumen | `summarize_model` | `summarize_model` |
+| Examinador de pronunciación | `speech_eval_model` (o `speech_eval_provider: azure`) | `speech_eval_model` (o `speech_eval_provider: azure`) |
+| Lectura de imágenes | `vision_model`; si no, `summarize_model` | `vision_model`; si no, `summarize_model` |
 | Opciones de detección de turnos | Valor predeterminado del proveedor | `semantic_vad`, `server_vad`, `none` |
 | Forma de facturación | Por token y por modalidad | Realtime: por token. Live: por minuto en voz y por token en delegación. |
 
@@ -364,6 +370,9 @@ pricing:
   summarize_model:
     input_price_per_million_tokens: 0.25
     output_price_per_million_tokens: 1.50
+  speech_eval_model:
+    input_price_per_million_tokens: 0.75
+    output_price_per_million_tokens: 3.75
 ```
 
 Ejemplo de OpenAI Live, que factura la voz por minuto y la delegación por token:
@@ -380,6 +389,26 @@ pricing:
   summarize_model:
     input_price_per_million_tokens: 0.25
     output_price_per_million_tokens: 2.00
+```
+
+Un examinador con precio por duración (Azure Pronunciation Assessment) usa una tarifa de duración: una sola tarifa cubre la evaluación base y la prosodia.
+
+```yaml
+pricing:
+  speech_eval_model:
+    price_per_minute: 0.06
+  # O bien la cuenta concreta de Azure cuando speech_eval_provider es "azure":
+  # azure:
+  #   price_per_minute: 0.06
+```
+
+La lectura de imágenes es opcional. Sin una entrada `vision_model`, esos tokens usan el precio de `summarize_model`:
+
+```yaml
+pricing:
+  vision_model:
+    input_price_per_million_tokens: 0.25
+    output_price_per_million_tokens: 1.50
 ```
 
 El avatar en tiempo real se factura por minuto de video generado:

@@ -329,6 +329,10 @@ A cheaper `summarize_model` is usually enough here, because it only compresses h
 | `options.live_model` | string | OpenAI only. Speech model for the Live SDK. Use this instead of `realtime_model` when you want the Live SDK. Requires `delegation_model`. |
 | `options.delegation_model` | string | OpenAI Live only. The text model that receives tool calls from the speech model. Required when `live_model` is set. |
 | `options.summarize_model` | string | Text model used once at the end of a session to refine the `AI_AGENT_SESSION_SUMMARY` artifact. If unset, the server uses the `summarize_model` of `ai_text_chat` or `meeting_summarizing` for the same provider, and then a deterministic local summary. |
+| `options.speech_eval_model` | string | Audio model for the `evaluate_speech` pronunciation examiner. Set to `none` to disable speech evaluation: the tool is not registered and the session instruction drops its rule. Defaults: `gemini-3.8-flash` (Google), `gpt-audio-1.5` (OpenAI). |
+| `options.speech_eval_provider` | string | Run the examiner on another account: `azure` selects the platform Azure Pronunciation Assessment account. Unset keeps the realtime provider. |
+| `options.speech_eval_account_id` | string | Account `id` under `providers.azure` to use when `speech_eval_provider: azure` and several Azure accounts exist. |
+| `options.vision_model` | string | Multimodal model that reads scanned pages and knowledge images. Unset reuses `summarize_model`; `none` ingests documents with embedded text only. |
 | `options.default_voice` | string | Voice ID used when the room does not set `voice`. Must be a voice your provider supports. |
 | `options.turn_detection` | string | OpenAI Realtime only. `semantic_vad` (default), `server_vad`, or `none`. Self-hosted servers often need `server_vad` or `none`. |
 | `options.input_transcription_model` | string | OpenAI Realtime only. Transcription model for the learner's speech. Set to `none` to disable input transcription. |
@@ -345,6 +349,8 @@ A cheaper `summarize_model` is usually enough here, because it only compresses h
 | Voice session | `realtime_model` | `realtime_model` (Realtime SDK) or `live_model` (Live SDK) |
 | Tool delegation model | Provider-managed with `realtime_model` | `delegation_model` required with the Live SDK |
 | Summary | `summarize_model` | `summarize_model` |
+| Pronunciation examiner | `speech_eval_model` (or `speech_eval_provider: azure`) | `speech_eval_model` (or `speech_eval_provider: azure`) |
+| Image reading | `vision_model`, else `summarize_model` | `vision_model`, else `summarize_model` |
 | Turn detection options | Provider default | `semantic_vad`, `server_vad`, `none` |
 | Billing style | Per token and per modality | Realtime: per token. Live: per minute for speech, per token for delegation. |
 
@@ -367,6 +373,9 @@ pricing:
   summarize_model:
     input_price_per_million_tokens: 0.25
     output_price_per_million_tokens: 1.50
+  speech_eval_model:
+    input_price_per_million_tokens: 0.75
+    output_price_per_million_tokens: 3.75
 ```
 
 Example for OpenAI Live, which bills speech per minute and delegation per token:
@@ -383,6 +392,26 @@ pricing:
   summarize_model:
     input_price_per_million_tokens: 0.25
     output_price_per_million_tokens: 2.00
+```
+
+A duration-priced examiner (Azure Pronunciation Assessment) uses a duration rate instead: one rate covers base assessment and prosody.
+
+```yaml
+pricing:
+  speech_eval_model:
+    price_per_minute: 0.06
+  # Or price the concrete Azure account when speech_eval_provider is "azure":
+  # azure:
+  #   price_per_minute: 0.06
+```
+
+An image-reading model is optional. Without a `vision_model` entry those tokens fall back to the `summarize_model` price:
+
+```yaml
+pricing:
+  vision_model:
+    input_price_per_million_tokens: 0.25
+    output_price_per_million_tokens: 1.50
 ```
 
 The realtime avatar is billed per minute of generated video:

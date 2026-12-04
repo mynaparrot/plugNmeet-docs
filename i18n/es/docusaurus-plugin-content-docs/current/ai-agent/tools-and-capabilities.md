@@ -124,6 +124,16 @@ El anfitrión puede exigir un mínimo de trabajo por sesión con `activity_rules
 
 Una cuota que exige una capacidad desactivada se rechaza al crear la sala, así que el anfitrión no puede fijar un objetivo inalcanzable. Las cuotas cuentan llamadas correctas a herramientas, no su contenido, de modo que el agente sigue teniendo que hacer el trabajo de forma coherente con la lección.
 
+### Evaluación de la pronunciación (`evaluate_speech`)
+
+Para la práctica de idiomas, el agente puede evaluar la última intervención hablada con un examinador nativo estricto, en lugar de adivinar a partir de la transcripción:
+
+| Herramienta | Qué hace |
+| --- | --- |
+| `evaluate_speech` | Escucha el audio del último turno (`language` + `expected_text` opcional) y devuelve puntuación, veredicto y comentarios de pronunciación y gramática. |
+
+Antes de elogiar o corregir la pronunciación, el agente debe llamar a esta herramienta y explicar el resultado en el idioma de enseñanza. Las palabras en otro idioma se pronuncian con su fonética nativa. Con `speech_eval_model: "none"` se desactiva la herramienta. Cada veredicto queda en la ficha `speech_evaluation`; consulte [Resúmenes y artefactos de uso](/docs/ai-agent/artifacts-and-billing#speech_evaluation).
+
 ## 5. Salvaguardas de seguridad y de límites de tema
 
 El agente utiliza tres capas de protección. Cada capa cubre un riesgo distinto.
