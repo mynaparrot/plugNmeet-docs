@@ -2,7 +2,7 @@
 title: "Cómo Construir su Propia Aplicación de Videoconferencia en Menos de una Hora"
 slug: build-video-conferencing-app-in-under-an-hour
 authors: [jibon]
-tags: [webrtc, api, sdk, desarrollador, tutorial, programación, videoconferencia, aplicación-móvil]
+tags: [webrtc, api, sdk, desarrollador, tutorial, programación, videoconferencia, aplicación-móvil, ia, agente-de-ia, tutor-de-ia]
 ---
 
 Construir una aplicación de videoconferencia suena como una tarea monumental. Hay que lidiar con las complejidades de WebRTC, configurar servidores de señalización, gestionar STUN/TURN para la traducción de NAT y manejar la tarea intensiva en recursos de enrutar los flujos de medios. La infraestructura de backend por sí sola puede tardar meses en construirse y estabilizarse.
@@ -129,6 +129,28 @@ La URL de acceso se ve algo así:
 `https://your-plug-n-meet.com/?access_token=SU_TOKEN_GENERADO`
 
 Cuando un usuario visita este enlace, la aplicación cliente de plugNmeet se carga, lo autentica con el token y lo coloca directamente en la reunión de video.
+
+---
+
+### Extra: conviértala en una sala de tutor con IA en 15 minutos
+
+¿Ya tiene la app anterior? Puede añadir un tutor de voz 1 a 1 que enseña en la pizarra, escribe en el bloc compartido, crea cuestionarios y deja un informe de dominio.
+
+Si usa Moodle, WordPress o Joomla, ya está listo en el plugin (beta, pero funciona perfectamente). Tiene 2 modos desde la misma pantalla de sala:
+
+*   **Videoconferencia en vivo:** sala normal con varios participantes, con **Ejecutar agente de IA en esta sala** para que el agente participe como cotutor.
+*   **Agente de IA autónomo (1 a 1):** cada visitante o solo los usuarios seleccionados (hasta 32) recibe una sesión privada de tutor que empieza al entrar, sin moderador.
+
+![Tutor de IA enseñando desde su material de estudio en la pizarra compartida](/img/ai-agent/whitebaord_with_shared_notepad.png)
+
+![Agente de IA en cámara como avatar de video, presentando en la pizarra](/img/ai-agent/ai-agent-product-demo.jpeg)
+
+Adjunte solo las páginas que cubre esa clase (hasta 20 archivos o URL de conocimiento), defina el tema y las instrucciones, y revise el resumen de la sesión después. Consulte:
+
+*   [Moodle: actividades con agente de IA y tutor](/docs/user-guide/moodle-integration)
+*   [WordPress: salas con agente de IA](/docs/user-guide/wordPress-integration)
+*   [Joomla: salas con agente de IA](/docs/user-guide/joomla-integration)
+*   [Descripción general del Agente de IA](/docs/ai-agent/overview) y [guía de educación](/docs/ai-agent/educator-guide)
 
 ---
 

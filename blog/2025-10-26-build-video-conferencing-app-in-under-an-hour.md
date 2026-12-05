@@ -2,7 +2,7 @@
 title: "How to Build Your Own Video Conferencing App in Under an Hour"
 slug: build-video-conferencing-app-in-under-an-hour
 authors: [jibon]
-tags: [webrtc, api, sdk, developer, tutorial, programming,video-conferencing, mobile-app]
+tags: [webrtc, api, sdk, developer, tutorial, programming, video-conferencing, mobile-app, ai, ai-agent, ai-tutor]
 ---
 
 Building a video conferencing application sounds like a monumental task. You have to wrestle with the complexities of WebRTC, set up signaling servers, manage STUN/TURN for NAT traversal, and handle the resource-intensive job of routing media streams. The backend infrastructure alone can take months to build and stabilize.
@@ -129,6 +129,28 @@ The join URL looks something like this:
 `https://your-plug-n-meet.com/?access_token=YOUR_GENERATED_TOKEN`
 
 When a user visits this link, the plugNmeet client application loads, authenticates them with the token, and places them directly into the video meeting.
+
+---
+
+### Bonus: Turn It Into an AI Tutor Room in 15 Minutes
+
+Already have the app above? You can add a 1-on-1 voice AI tutor that teaches on the whiteboard, writes in the shared notepad, runs quizzes, and leaves a mastery report.
+
+If you use Moodle, WordPress, or Joomla, it's already ready in the plugin (beta, but working perfectly). You get 2 modes from the same room screen:
+
+*   **Live Web Conference:** normal multi-user room, with **Run AI agent in this room** to let the agent join as co-tutor.
+*   **Autonomous AI Agent (1-on-1):** every visitor or only selected users (up to 32) gets a private tutor session that starts on entry — no moderator needed.
+
+![AI tutor teaching from your study material on the shared whiteboard](/img/ai-agent/whitebaord_with_shared_notepad.png)
+
+![AI agent on camera as video avatar, presenting on the whiteboard](/img/ai-agent/ai-agent-product-demo.jpeg)
+
+Attach only the pages that lesson covers (up to 20 knowledge files/URLs), set topic + instructions, and read the session summary afterwards. See:
+
+*   [Moodle: AI Agent & Tutor Activities](/docs/user-guide/moodle-integration)
+*   [WordPress: AI Agent Rooms](/docs/user-guide/wordPress-integration)
+*   [Joomla: AI Agent Rooms](/docs/user-guide/joomla-integration)
+*   [AI Agent overview](/docs/ai-agent/overview) and [Educator guide](/docs/ai-agent/educator-guide)
 
 ---
 
