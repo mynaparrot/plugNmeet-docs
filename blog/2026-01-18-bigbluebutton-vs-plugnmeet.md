@@ -2,7 +2,7 @@
 title: "BigBlueButton vs. Plug-N-Meet: A Modern Alternative for Scalable Video Conferencing"
 slug: bigbluebutton-vs-plugnmeet-alternative
 authors: [simon]
-tags: [bigbluebutton, bbb-alternative, plugnmeet-vs-bbb, open-source, video-conferencing, scalability, comparison]
+tags: [bigbluebutton, bbb-alternative, plugnmeet-vs-bbb, open-source, video-conferencing, scalability, comparison, ai, ai-agent, ai-tutor]
 ---
 
 If you're in the world of open-source education or communication, you owe a debt of gratitude to BigBlueButton. It was a pioneering platform that showed the world what was possible. However, as the web has evolved, the demands for scalability, developer experience, and cost-effective performance have grown exponentially.
@@ -28,6 +28,7 @@ This article provides a direct, head-to-head comparison to help you understand t
 | **Installation**          | Scripted, but with heavy, specific OS dependencies.                     | **Automated script using Docker containers.**                                | Plug-N-Meet's containerized setup is faster and avoids conflicts with other services on the host machine. |
 | **Upgrades & Maintenance**| **Full Rebuild Required:** OS upgrades require a new server and manual data migration. | **Simple & In-Place:** Docker abstracts the OS, allowing safe, independent updates. | You avoid the operational cost and risk of rebuilding your server for every major OS update. |
 | **Multi-Tenancy**         | **Domain-Coupled:** Difficult to serve multiple domains from one instance. | **Domain-Agnostic:** A single server can easily serve unlimited domains via a reverse proxy. | Greatly simplifies offering a white-labeled service to multiple clients from a single, cost-effective server instance. |
+| **Agentic AI / AI Tutor** | No native in-room voice agent. | **Native 1-on-1 voice AI tutor:** teaches on whiteboard, writes in notepad, runs quizzes, leaves a mastery report from your docs. | Turns meetings into tutoring, demos, and onboarding — not just conferencing. |
 
 ---
 
@@ -72,6 +73,16 @@ This is a significant consideration for any administrator.
 **BigBlueButton** is **tightly coupled to a specific OS version**. The official upgrade path for a new OS often requires provisioning a brand new server and manually migrating all data and recordings. This can be a time-consuming and complex undertaking.
 
 **Plug-N-Meet** completely avoids this problem by using **Docker**. The entire application runs in isolated containers, abstracting it from the host OS. You can upgrade your server's OS without breaking the application, and updating Plug-N-Meet is as simple as pulling a new Docker image. This makes long-term maintenance dramatically simpler and safer.
+
+### Key Difference 6: Agentic AI — From Conferencing to Tutoring
+
+**BigBlueButton** hosts meetings. It has no native in-room voice agent that teaches, demos, or onboards.
+
+**plugNMeet** adds a 1-on-1 voice AI tutor inside the room: it explains on the shared whiteboard, writes steps in the shared notepad, runs quizzes with instant feedback, and leaves an `AI_AGENT_SESSION_SUMMARY` mastery report. It answers only from the pages you attach (up to 20 sources), works as co-tutor in a normal conference or as an autonomous study room (open or controlled for up to 32 users), and runs self-hosted with your keys in Moodle, WordPress, or Joomla.
+
+![AI tutor teaching from your study material on the shared whiteboard](/img/ai-agent/whitebaord_with_shared_notepad.png)
+
+Start with [Get Your AI Tutor Room Live in Under an Hour](/blog/launch-ai-tutor-room-in-under-an-hour), then [AI Agent overview](/docs/ai-agent/overview).
 
 ### The Migration Path: Try Without the Risk
 

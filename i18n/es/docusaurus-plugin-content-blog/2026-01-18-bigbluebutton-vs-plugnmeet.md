@@ -2,7 +2,7 @@
 title: "BigBlueButton vs. plugNmeet: Una Alternativa Moderna para Video Conferencias Escalables"
 slug: bigbluebutton-vs-plugnmeet-alternative
 authors: [simon]
-tags: [bigbluebutton, bbb-alternative, plugnmeet-vs-bbb, open-source, video-conferencing, scalability, comparison]
+tags: [bigbluebutton, bbb-alternative, plugnmeet-vs-bbb, open-source, video-conferencing, scalability, comparison, ia, agente-de-ia, tutor-de-ia]
 ---
 
 Si formas parte del mundo de la educación o la comunicación de código abierto, le debes una deuda de gratitud a BigBlueButton. Fue una plataforma pionera que mostró al mundo lo que era posible. Sin embargo, a medida que la web ha evolucionado, ha crecido exponencialmente la demanda de escalabilidad, experiencia del desarrollador y rendimiento rentable.
@@ -28,6 +28,7 @@ Este artículo te ofrece una comparación cara a cara para mostrarte las princip
 | **Instalación**          | Programado mediante scripts, pero con dependencias pesadas y específicas del sistema operativo.                     | **Script automatizado que utiliza contenedores Docker.**                                | La configuración en contenedores de plugNmeet es más rápida y evita conflictos con otros servicios en la máquina host. |
 | **Actualizaciones y Mantenimiento**| **Reconstrucción Completa Necesaria:** Las actualizaciones del sistema operativo requieren un nuevo servidor y la migración manual de datos. | **Sencillo y en su Lugar:** Docker abstrae el sistema operativo, lo que permite actualizaciones seguras e independientes. | Evitas el costo operativo y el riesgo de reconstruir tu servidor en cada actualización mayor del sistema operativo. |
 | **Multitenencia**         | **Acoplado al Dominio:** Difícil atender varios dominios desde una misma instancia. | **Agnóstico al Dominio:** Un solo servidor puede atender fácilmente a dominios ilimitados mediante un proxy inverso. | Simplifica bastante el ofrecer un servicio de marca blanca a múltiples clientes desde una única instancia de servidor, además de ser rentable. |
+| **IA agéntica / Tutor con IA** | Sin agente de voz nativo en sala. | **Tutor de voz 1 a 1 nativo:** enseña en pizarra, escribe en el bloc, crea cuestionarios y deja un informe de dominio desde sus documentos. | Convierte reuniones en tutorías, demos e incorporaciones, no solo videoconferencia. |
 
 ---
 
@@ -72,6 +73,16 @@ Esto es una consideración importante para cualquier administrador.
 **BigBlueButton** está **fuertemente acoplado a una versión específica del sistema operativo**. Actualizar a un nuevo sistema operativo normalmente significa tener que configurar un servidor completamente nuevo y migrar manualmente todos los datos y grabaciones. Esto puede ser una tarea larga y compleja.
 
 **plugNmeet** evita completamente este problema mediante el uso de **Docker**. Toda la aplicación se ejecuta en contenedores aislados, abstrayéndola del sistema operativo host. Puedes actualizar el sistema operativo del servidor sin romper la aplicación, y actualizar plugNmeet es tan sencillo como obtener una nueva imagen de Docker. Esto hace que el mantenimiento a largo plazo sea drásticamente más sencillo y seguro.
+
+### Diferencia clave N.º 6: IA agéntica — de videoconferencia a tutoría
+
+**BigBlueButton** aloja reuniones. No tiene un agente de voz nativo en sala que enseñe, demuestre o acompañe procesos.
+
+**plugNMeet** añade un tutor de voz 1 a 1 dentro de la sala: explica en la pizarra compartida, escribe pasos en el bloc, crea cuestionarios con comentarios inmediatos y deja un informe de dominio `AI_AGENT_SESSION_SUMMARY`. Responde solo desde las páginas que adjunte (hasta 20 fuentes), funciona como cotutor en una conferencia normal o como sala autónoma de estudio (abierta o controlada hasta 32 usuarios), y se autoaloja con sus claves en Moodle, WordPress o Joomla.
+
+![Tutor de IA enseñando desde su material de estudio en la pizarra compartida](/img/ai-agent/whitebaord_with_shared_notepad.png)
+
+Empiece con [Ponga su sala de tutor con IA en marcha en menos de una hora](/blog/launch-ai-tutor-room-in-under-an-hour), luego [descripción general del Agente de IA](/docs/ai-agent/overview).
 
 ### Ruta de migración: Pruébalo sin riesgo
 
