@@ -34,6 +34,23 @@ const config: Config = {
   // which does not map a directory to a TypeScript entry file.
   plugins: ['./plugins/docs-index-plugin/index.ts'],
 
+  // Scrolls the docs sidebar to the active link on navigation/direct loads.
+  clientModules: ['./src/clientModules/sidebarAutoScroll.js'],
+
+  // Offline-capable search (docs + blog, EN + ES). Index is built at build time.
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        language: ['en', 'es'],
+        indexDocs: true,
+        indexBlog: true,
+        highlightSearchTermsOnTargetPage: true,
+      },
+    ],
+  ],
+
   presets: [
     [
       'classic',
