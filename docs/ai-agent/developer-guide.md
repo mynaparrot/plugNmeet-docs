@@ -42,7 +42,7 @@ The table lists all 33 fields of `InsightsAIAgentFeatures` in `plugnmeet_create_
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `is_allow` | bool | Yes | Master switch for the AI Agent in this room. |
-| `session_mode` | enum | Yes | `AI_AGENT_SESSION_MODE_NORMAL_ROOM` (0), `AI_AGENT_SESSION_MODE_CONTROLLED_USERS` (1), or `AI_AGENT_SESSION_MODE_OPEN_PER_USER` (2). |
+| `session_mode` | enum | Yes | `AI_AGENT_SESSION_MODE_NORMAL_ROOM`, `AI_AGENT_SESSION_MODE_CONTROLLED_USERS`, or `AI_AGENT_SESSION_MODE_OPEN_PER_USER`. |
 | `auto_session_config` | object | Depends on mode | Routing settings for automatic 1-on-1 sessions. See [`auto_session_config`](#auto_session_config). |
 | `avatar` | object | No | Realtime lip-synced video avatar for the agent's voice. See [`avatar`](#avatar). |
 | `agent_display_name` | string | No | Name shown for the agent. Default: `AI Assistant`. |
@@ -420,12 +420,15 @@ The hook runs on top of the built-in rules above, which still apply. It is calle
 
 ## Multi-Session Continuity Flow
 
-Continuity lets a returning learner or prospect pick up where they left off. The flow has four steps:
+Continuity lets a returning learner or prospect pick up where they left off. The next agent never restarts the lesson: it greets briefly, acknowledges the exact stopping point, and continues the unfinished activity. The flow has four steps:
 
-1. **Session ends.** The server writes an `AI_AGENT_SESSION_SUMMARY` artifact for the parent room and sends an `artifact_created` webhook. See [Webhooks](/docs/others/webhooks#artifact-created).
-2. **Your backend fetches the artifact.** Call [`/auth/artifact/fetch`](/docs/api/artifact/fetch) with `type: "AI_AGENT_SESSION_SUMMARY"` (or `11`) and the room ID.
-3. **Your backend prepares context.** Either pass the summary JSON, or use its `continuation.previous_session_context_prompt` value, which is a short prompt written for this purpose.
-4. **Next session starts.** Send the context as `user_metadata.previous_session_context` in the next [`/auth/room/join`](/docs/api/room/join#user-metadata) request. The field is defined in `protocol/proto_files/plugnmeet_gen_token.proto` and is capped at 2000 characters.
+1. **Session ends.** The server writes an `AI_AGENT_TRANSCRIPT` first, then an `AI_AGENT_SESSION_SUMMARY` for the parent room, and sends an `artifact_created` webhook per artifact. See [Webhooks](/docs/others/webhooks#artifact-created). Transcript-first means the record survives even if summary synthesis times out.
+2. **Your backend fetches the artifact.** Call [`/auth/artifact/fetch`](/docs/api/artifact/fetch) with `type: "AI_AGENT_SESSION_SUMMARY"` and the room ID.
+3. **Your backend prepares context.** Pick one:
+   - **Simplest (recommended, start here):** pass `JSON.stringify(summary.continuation)`. The continuation already folds `evaluation.concepts_mastered`, `concepts_practiced`, and `struggled_with` into `what_was_covered`, `open_questions_or_loops`, and `previous_session_context_prompt`, so nothing is lost.
+   - **Full:** pass the whole `AI_AGENT_SESSION_SUMMARY` JSON, or `{ evaluation, continuation, narrative_summary }`. Unknown fields (`usage`, `session`, `user_info`) are ignored.
+   - **Teacher override:** pass plain text, e.g. edited notes from your UI. Anything that is not JSON is used as-is.
+4. **Next session starts.** Send the context as `user_metadata.previous_session_context` in the next [`/auth/room/join`](/docs/api/room/join#user-metadata) request. The field is defined in `protocol/proto_files/plugnmeet_gen_token.proto` and has no length cap. The server strips it before broadcast, keeps it in Redis per `user_id` (room-wide `default` fallback for queued lobbies), and injects it as fenced `PREVIOUS_SESSION_SUMMARY` memory with a resume rule: already covered/completed items are not re-taught unless the participant asks for a recap.
 
 ```json
 {
@@ -434,7 +437,7 @@ Continuity lets a returning learner or prospect pick up where they left off. The
     "name": "Ana",
     "user_id": "learner-1042",
     "user_metadata": {
-      "previous_session_context": "Last session: the learner practised greetings and ordering food. Struggled with the subjunctive. Next focus: travel vocabulary."
+      "previous_session_context": "{\"what_was_covered\":[\"greetings\",\"ordering food\"],\"exact_stopping_point\":\"The participant last said: ...\",\"next_session_focus\":\"Revisit subjunctive\",\"unfinished_subtopics\":[\"travel vocabulary\"]}"
     }
   }
 }
@@ -442,7 +445,7 @@ Continuity lets a returning learner or prospect pick up where they left off. The
 
 Room-level settings such as `session_mode` and `topic` stay in `ai_agent_features` at [`/room/create`](/docs/api/room/create). Only the learner's context travels with the join request.
 
-Per-user continuity works best with `OPEN_PER_USER` and `CONTROLLED_USERS`, where your backend knows the learner's identity. Use the `user_info.ex_user_id` field from the summary to match the learner to your own records.
+Per-user continuity works best with `OPEN_PER_USER` and `CONTROLLED_USERS`, where your backend knows the learner's identity. Use the `user_info.ex_user_id` field from the summary to match the learner to your own records. For the full artifact schemas, see [Summaries & Usage Artifacts](/docs/ai-agent/artifacts-and-billing).
 
 ## Runtime Insights Endpoints (`/api/insights/*`)
 

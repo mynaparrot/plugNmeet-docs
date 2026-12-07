@@ -8,13 +8,14 @@ sidebar_position: 11
 
 # AI Agent Summaries & Usage Artifacts
 
-Every AI Agent session produces two artifacts, plus a third when a realtime avatar runs. All are stored against the **parent room**:
+Every AI Agent session produces a summary and a usage artifact, plus a transcript when anything was spoken or taught, and a fourth when a realtime avatar ran. All are stored against the **parent room**:
 
-| Artifact | Type value | Purpose |
-| --- | --- | --- |
-| `AI_AGENT_SESSION_SUMMARY` | `11` | A structured JSON report of the session: what was learned, what was practised, quiz results, workspace activity, and the continuation context for the next session. |
-| `AI_AGENT_USAGE` | `10` | Token and audio usage, broken down by role and modality, with estimated costs. |
-| `AI_AGENT_AVATAR_USAGE` | `13` | Avatar video duration and cost, for sessions that ran a realtime avatar. |
+| Artifact | Purpose |
+| --- | --- |
+| `AI_AGENT_SESSION_SUMMARY` | A structured JSON report of the session: what was learned, what was practised, quiz results, workspace activity, and the continuation context for the next session. Links to its transcript via `transcript_artifact_id`. |
+| `AI_AGENT_TRANSCRIPT` | The full session record: every spoken turn plus teaching tool calls, in sequence. Written before the summary, so it survives even if summary synthesis times out. |
+| `AI_AGENT_USAGE` | Token and audio usage, broken down by role and modality, with estimated costs. |
+| `AI_AGENT_AVATAR_USAGE` | Avatar video duration and cost, for sessions that ran a realtime avatar. |
 
 This page describes all three, with the exact field names used in `plugnmeet_room_artifacts.proto`.
 
@@ -34,28 +35,28 @@ Do not poll for artifacts. Listen for `artifact_created`, check `room_artifact.t
 
 ## All Insights Artifact Types
 
-`RoomArtifactType` covers every artifact the Insights platform produces. Types `1` through `9` come from the speech, summarization, and text-chat services; types `10` through `13` come from the AI Agent.
+`RoomArtifactType` covers every artifact the Insights platform produces. Speech, summarization, and text-chat services produce the `MEETING_*`, `SPEECH_*`, `CHAT_*`, and `AI_TEXT_CHAT_*` artifacts; the AI Agent produces the `AI_AGENT_*` artifacts.
 
-| Type | Name | Form | Pricing model | Feature guide |
-| --- | --- | --- | --- | --- |
-| `1` | `MEETING_ANALYTICS` | Downloadable file | None. Platform analytics, not a provider-billed service. | [Analytics](/docs/others/analytics) |
-| `2` | `MEETING_SUMMARY` | Downloadable file (`text/plain`) | None. The billable record is type `3`. | [AI Meeting Summarization](/docs/ai-agent/meeting-summarization) |
-| `3` | `MEETING_SUMMARY_USAGE` | Usage metadata | Token usage with `estimated_cost`. | [AI Meeting Summarization](/docs/ai-agent/meeting-summarization) |
-| `4` | `SPEECH_TRANSCRIPTION` | Downloadable file (`text/vtt`) | None. The billable record is type `5`. | [Live Captions, STT & Translation](/docs/ai-agent/speech-to-text-and-translation) |
-| `5` | `SPEECH_TRANSCRIPTION_USAGE` | Usage metadata | Duration (`duration_sec`, priced with `price_per_hour`). | [Live Captions, STT & Translation](/docs/ai-agent/speech-to-text-and-translation) |
-| `6` | `SYNTHESIZED_SPEECH_USAGE` | Usage metadata | Character count, priced with `price_per_million_characters`. | [Live Captions, STT & Translation](/docs/ai-agent/speech-to-text-and-translation) |
-| `7` | `CHAT_TRANSLATION_USAGE` | Usage metadata | Character count, priced with `price_per_million_characters`. | [Live Captions, STT & Translation](/docs/ai-agent/speech-to-text-and-translation) |
-| `8` | `AI_TEXT_CHAT_INTERACTION_USAGE` | Usage metadata | Token usage for `chat_model`. | [In-Meeting AI Text Chat](/docs/ai-agent/ai-text-chat) |
-| `9` | `AI_TEXT_CHAT_SUMMARIZATION_USAGE` | Usage metadata | Token usage for `summarize_model`. | [In-Meeting AI Text Chat](/docs/ai-agent/ai-text-chat) |
-| `10` | `AI_AGENT_USAGE` | Usage metadata | Token and audio usage, per role and modality. | This page |
-| `11` | `AI_AGENT_SESSION_SUMMARY` | Downloadable file (JSON) | None. The billable record is type `10`. | This page |
-| `12` | `AI_AGENT_TRANSCRIPT` | Downloadable file | None. The billable record is type `10`. | [Developer & API Guide](/docs/ai-agent/developer-guide) |
-| `13` | `AI_AGENT_AVATAR_USAGE` | Usage metadata | Duration (`duration_sec`, priced with `avatar_model.price_per_minute`). | This page |
+| Name | Form | Pricing model | Feature guide |
+| --- | --- | --- | --- |
+| `MEETING_ANALYTICS` | Downloadable file | None. Platform analytics, not a provider-billed service. | [Analytics](/docs/others/analytics) |
+| `MEETING_SUMMARY` | Downloadable file (`text/plain`) | None. The billable record is `MEETING_SUMMARY_USAGE`. | [AI Meeting Summarization](/docs/ai-agent/meeting-summarization) |
+| `MEETING_SUMMARY_USAGE` | Usage metadata | Token usage with `estimated_cost`. | [AI Meeting Summarization](/docs/ai-agent/meeting-summarization) |
+| `SPEECH_TRANSCRIPTION` | Downloadable file (`text/vtt`) | None. The billable record is `SPEECH_TRANSCRIPTION_USAGE`. | [Live Captions, STT & Translation](/docs/ai-agent/speech-to-text-and-translation) |
+| `SPEECH_TRANSCRIPTION_USAGE` | Usage metadata | Duration (`duration_sec`, priced with `price_per_hour`). | [Live Captions, STT & Translation](/docs/ai-agent/speech-to-text-and-translation) |
+| `SYNTHESIZED_SPEECH_USAGE` | Usage metadata | Character count, priced with `price_per_million_characters`. | [Live Captions, STT & Translation](/docs/ai-agent/speech-to-text-and-translation) |
+| `CHAT_TRANSLATION_USAGE` | Usage metadata | Character count, priced with `price_per_million_characters`. | [Live Captions, STT & Translation](/docs/ai-agent/speech-to-text-and-translation) |
+| `AI_TEXT_CHAT_INTERACTION_USAGE` | Usage metadata | Token usage for `chat_model`. | [In-Meeting AI Text Chat](/docs/ai-agent/ai-text-chat) |
+| `AI_TEXT_CHAT_SUMMARIZATION_USAGE` | Usage metadata | Token usage for `summarize_model`. | [In-Meeting AI Text Chat](/docs/ai-agent/ai-text-chat) |
+| `AI_AGENT_USAGE` | Usage metadata | Token and audio usage, per role and modality. | This page |
+| `AI_AGENT_SESSION_SUMMARY` | Downloadable file (JSON) | None. The billable record is `AI_AGENT_USAGE`. | This page |
+| `AI_AGENT_TRANSCRIPT` | Downloadable file | None. The billable record is `AI_AGENT_USAGE`. | [Developer & API Guide](/docs/ai-agent/developer-guide) |
+| `AI_AGENT_AVATAR_USAGE` | Usage metadata | Duration (`duration_sec`, priced with `avatar_model.price_per_minute`). | This page |
 
 Two rules apply across the table:
 
-- **File artifacts** (`1`, `2`, `4`, `11`, `12`) need a download token from [`/auth/artifact/getDownloadToken`](/docs/api/artifact/download) before your backend can read them.
-- **Usage artifacts** (`3`, `5`–`10`, `13`) carry their numbers in `room_artifact.metadata` and have no file to download. Their `reference_artifact_id` points at the file they bill for, when one exists.
+- **File artifacts** (`MEETING_ANALYTICS`, `MEETING_SUMMARY`, `SPEECH_TRANSCRIPTION`, `AI_AGENT_SESSION_SUMMARY`, `AI_AGENT_TRANSCRIPT`) need a download token from [`/auth/artifact/getDownloadToken`](/docs/api/artifact/download) before your backend can read them.
+- **Usage artifacts** (`*_USAGE`, `AI_AGENT_USAGE`, `AI_AGENT_AVATAR_USAGE`) carry their numbers in `room_artifact.metadata` and have no file to download. Their `reference_artifact_id` points at the file they bill for, when one exists.
 
 Usage that occurs in a breakout room is attributed to the parent room for every type. The list of types also appears in the [webhook reference](/docs/others/webhooks#artifact-created).
 
@@ -77,6 +78,7 @@ The summary file is JSON, generated with the proto field names (snake_case). Emp
 | `workspace_activity` | object | Which tools and workspaces were used. |
 | `continuation` | object | Context and focus for the next session. |
 | `narrative_summary` | string | A short, human-readable paragraph for teachers, sales reps, or CRM notes. |
+| `transcript_artifact_id` | string | The artifact ID of the matching `AI_AGENT_TRANSCRIPT`. Present when a transcript was written. |
 | `usage` | map | Token usage per role: `session`, `delegation`, `summary`, `speech_eval`, and `vision`. See [`usage`](#usage-by-role). |
 | `avatar_usage` | object | Avatar video duration and cost. Present only when the session ran a realtime avatar. |
 | `speech_evaluation` | object | Pronunciation and speech scorecard. Present only when `evaluate_speech` ran. See [`speech_evaluation`](#speech_evaluation). |
@@ -167,12 +169,42 @@ Each entry describes one concept:
 
 ### `continuation`
 
+The operational memory of the session: what was covered, what really ran, where it stopped, and what the next session must do first. The deterministic builder derives every field from telemetry (tools used, quizzes, progress, examiner verdicts, last spoken turn); the LLM synthesis may then refine the wording but keeps the facts. Empty lists and strings are omitted.
+
 | Field | JSON type | Description |
 | --- | --- | --- |
-| `next_session_focus` | string | Recommended focus for the next session. |
-| `recommended_warm_up` | string | A short opening activity for the next session. |
-| `unfinished_subtopics` | string[] | Subtopics not yet covered. |
-| `previous_session_context_prompt` | string | A ready-made context prompt. Pass it to the next session as `user_metadata.previous_session_context` at [`/auth/room/join`](/docs/api/room/join#user-metadata). |
+| `what_was_covered` | string[] | Concepts and questions the session worked on (mastered + practiced + struggled + progress + quiz questions). |
+| `completed_activities` | array | Activities the session really ran. See below. Nothing is invented: an activity exists only because a signal for it does. |
+| `last_completed_activity` | string | One-line label of the last completed activity, e.g. `Quiz question (quiz) — 1 of 1 answers correct`. |
+| `active_activity_at_stop` | string | What the agent was working on when the session ended, e.g. `Working through "fractions".` |
+| `exact_stopping_point` | string | The last spoken turn, e.g. `The participant last said: "..."`. The most exact resume point. |
+| `open_questions_or_loops` | string[] | What was left unfinished: still-shaky concepts, failed quizzes, pronunciation segments seen 2+ times. |
+| `unfinished_subtopics` | string[] | Allowed subtopics not yet mastered. |
+| `next_session_focus` | string | First thing the next session must work on. |
+| `recommended_warm_up` | string | Short opener that puts the participant back into the stopped exercise. |
+| `next_concrete_action` | string | The exact first action on resume (re-teach with worked example, correct a misconception, recall last activity). Never a generic "new material". |
+| `next_step_success_criteria` | string[] | How the resume counts as successful (participant explains in own words, first plan activity completed, solves one new task unaided). |
+| `next_session_plan` | array | Ordered first steps of the resumed session. See below. Omitted when the session has no resume signal. |
+| `previous_session_context_prompt` | string | Self-contained briefing for the next agent. Pass it — or the whole `continuation` object — as `user_metadata.previous_session_context` at [`/auth/room/join`](/docs/api/room/join#user-metadata). See [Multi-Session Continuity](/docs/ai-agent/developer-guide#multi-session-continuity-flow). |
+
+Each `completed_activities[]` entry has:
+
+| Field | JSON type | Description |
+| --- | --- | --- |
+| `title` | string | Activity label, e.g. `Whiteboard explanation`, `Quiz question`, `Progress check: fractions`, `Pronunciation practice`. |
+| `surface` | string | `whiteboard`, `notepad`, `quiz`, `voice`, or `chat`. |
+| `what_agent_did` | string | What the agent did, with counts, e.g. `explained the material on the shared whiteboard (4 calls)`. |
+| `what_participant_did` | string | What the participant did, e.g. `2 answers submitted`. |
+| `outcome` | string | Result, e.g. `1 of 2 answers correct`, `average score 78/100 (good)`. |
+
+Each `next_session_plan[]` entry has:
+
+| Field | JSON type | Description |
+| --- | --- | --- |
+| `order` | number | 1-based step order. |
+| `objective` | string | What the step fixes or teaches. |
+| `activity` | string | How to run it (worked example + guided practice). |
+| `success_criteria` | string | When the step counts as done. |
 
 ### `speech_evaluation`
 
@@ -300,10 +332,24 @@ The example below is a realistic summary for a 20-minute study session. Values a
     "notepad_used": true
   },
   "continuation": {
-    "next_session_focus": "Subjunctive after expressions of desire",
-    "recommended_warm_up": "Order a meal using a role-play with three menu items",
+    "what_was_covered": ["greetings", "ordering with 'quisiera'", "travel vocabulary", "Which phrase politely asks for the bill?"],
+    "completed_activities": [
+      { "title": "Whiteboard explanation", "surface": "whiteboard", "what_agent_did": "explained the material on the shared whiteboard (5 calls)", "outcome": "the worked example stayed available on the board" },
+      { "title": "Which phrase politely asks for the bill?", "surface": "quiz", "what_agent_did": "ran a quiz question on the material", "what_participant_did": "1 answers submitted", "outcome": "1 of 1 answers correct" }
+    ],
+    "last_completed_activity": "Which phrase politely asks for the bill? (quiz) — 1 of 1 answers correct",
+    "exact_stopping_point": "The participant last said: \"Quiero que tú vengas conmigo, ¿correcto?\"",
+    "active_activity_at_stop": "Working through \"travel vocabulary\".",
+    "open_questions_or_loops": ["Still shaky: subjunctive after 'quiero que'", "Quiz not passed: Choose the correct form: Quiero que tú ___ conmigo."],
     "unfinished_subtopics": ["travel vocabulary"],
-    "previous_session_context_prompt": "Previous session (Everyday Spanish): mastered greetings and ordering; struggled with the subjunctive after 'quiero que'. Start with a short warm-up, then practise the subjunctive."
+    "next_session_focus": "Revisit \"subjunctive after 'quiero que'\" before moving on.",
+    "recommended_warm_up": "Two-minute recap of \"subjunctive after 'quiero que'\", then one quick quiz question.",
+    "next_concrete_action": "Correct the misconception about \"subjunctive after 'quiero que'\" with one counter-example, then have the participant explain it back.",
+    "next_step_success_criteria": ["The participant explains \"subjunctive after 'quiero que'\" in their own words."],
+    "next_session_plan": [
+      { "order": 1, "objective": "Resume from the exact stopping point", "activity": "Recap the last activity and ask one recall question.", "success_criteria": "The participant recalls the last activity without prompting." }
+    ],
+    "previous_session_context_prompt": "In the previous session the topic was \"Everyday Spanish conversation\".\nCovered: greetings, ordering with 'quisiera'.\nExact stopping point: The participant last said: \"Quiero que tú vengas conmigo, ¿correcto?\"\nNext session focus: Revisit \"subjunctive after 'quiero que'\" before moving on."
   },
   "narrative_summary": "Ana practised greetings and ordering food with confidence. She answered most quiz questions correctly, but the subjunctive after 'quiero que' needs more practice. Start the next session with a meal role-play, then focus on the subjunctive.",
   "usage": {
@@ -367,6 +413,31 @@ Breakdown values are strings in the JSON because protobuf encodes `int64` as str
 :::caution Field Names in the Example
 The example uses the field names listed in this page. Some fields, such as the `breakdown` keys inside `usage`, can differ between providers. Read the values you need, and ignore keys you do not recognise.
 :::
+
+## `AI_AGENT_TRANSCRIPT`
+
+The transcript file is JSON with proto field names. It is written **before** the LLM summary synthesis, so a timed-out or failed model call never loses the record. The summary links to it via `transcript_artifact_id`, and the summary artifact's `reference_artifact_id` points back at it.
+
+| Field | JSON type | Description |
+| --- | --- | --- |
+| `generated_at` | string | ISO-8601 timestamp of when the transcript was written. |
+| `summary_artifact_id` | string | The artifact ID of the matching `AI_AGENT_SESSION_SUMMARY`. Optional. Set when the summary artifact already exists. |
+| `user_info` | object | The learner of the 1-on-1 session. Always present. Same shape as summary `user_info`. |
+| `session` | object | Same session facts as the summary `session`. |
+| `is_truncated` | boolean | `true` when the ledger hit its 2000-entry safety cap; the transcript then holds the newest part, not all of it. |
+| `entries` | array | One entry per line, in sequence. Empty transcripts are not written. |
+
+Each `entries[]` item has:
+
+| Field | JSON type | Description |
+| --- | --- | --- |
+| `sequence` | number | 1-based line number in the ledger. |
+| `timestamp` | string (int64) | Line time, Unix milliseconds. |
+| `role` | string | `participant` (learner speech), `agent` (agent speech), or `tool` (a teaching tool call). |
+| `text` | string | Spoken text (up to 4000 characters per line). Empty for `tool` lines. |
+| `tool_name` | string | Tool name for `tool` lines only, e.g. `whiteboard_write_content`, `create_quiz`, `evaluate_speech`, `ext_<your_tool>`. |
+
+Only teaching tools are recorded (`whiteboard_*`, `notepad_*`, `create_quiz`, `create_poll`, `record_learning_progress`, `evaluate_speech`, `fetch_external_knowledge`, `send_ai_chat_message`, plus `ext_*` MCP tools). Noisy tools (`manage_user_wait_clock`, `whiteboard_laser_point`, snapshots, room info, poll results) and tool arguments/output are never stored — the entry carries the tool name only. Context notes (poll answers, timers) are not part of the transcript.
 
 ## `AI_AGENT_USAGE`
 
@@ -485,7 +556,7 @@ pricing:
 
 **BYOK avatars.** When the room brought its own avatar key, the duration is still recorded but nothing is priced: the `*_estimated_cost` field is omitted and the breakdown carries `custom_avatar_provider_<provider>: 1`, for example `custom_avatar_provider_beyond_presence`.
 
-Avatar duration accumulates across restarts within the same room, so `max_avatar_minutes` cannot be reset by stopping and starting the agent. A room with no avatar produces no type `13` artifact.
+Avatar duration accumulates across restarts within the same room, so `max_avatar_minutes` cannot be reset by stopping and starting the agent. A room with no avatar produces no `AI_AGENT_AVATAR_USAGE` artifact.
 
 ## Using Artifacts in Your Systems
 
@@ -493,7 +564,8 @@ Avatar duration accumulates across restarts within the same room, so `max_avatar
 | --- | --- |
 | Show a teacher a student report | `evaluation`, `quiz_evaluation`, `continuation`, `narrative_summary` |
 | Feed a CRM | `user_info.ex_user_id`, `session.duration_seconds`, `quiz_evaluation.accuracy_percent`, `narrative_summary` |
-| Continue the next session | `continuation.previous_session_context_prompt` |
+| Continue the next session | `continuation` (whole object), or `continuation.previous_session_context_prompt` |
+| Audit what really happened | `AI_AGENT_TRANSCRIPT` `entries` (`sequence`, `role`, `text`, `tool_name`) |
 | Track platform cost | `AI_AGENT_USAGE`, `total_tokens_estimated_cost`, and the absence of `custom_provider_*` |
 | Track speech-examiner cost | `AI_AGENT_USAGE` `speech_eval` role, `speech_eval_audio_millis` for Azure |
 | Track image-reading cost | `AI_AGENT_USAGE` `vision` role, `vision_prompt_tokens` / `vision_completion_tokens` |
@@ -506,7 +578,7 @@ For the continuity flow, see [Multi-Session Continuity](/docs/ai-agent/developer
 ## Privacy Notes
 
 - The summary contains learner and visitor information, and quiz answers. Treat it as personal data under your privacy policy.
-- The summary is an evaluation, not a transcript. Transcripts are a separate artifact type.
+- The summary is an evaluation; the word-for-word record is `AI_AGENT_TRANSCRIPT`. Fetch `AI_AGENT_TRANSCRIPT` when you need the dialogue.
 - Your server controls how long artifacts are kept.
 
 See the [Security Overview](/docs/security-overview#86-ai-service-artifacts) for how AI service artifacts are stored and retained.

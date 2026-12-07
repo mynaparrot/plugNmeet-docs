@@ -122,17 +122,17 @@ The moderator enables public chat translation with `allowed_trans_langs` and `de
 
 ### Transcript file
 
-When `allowed_transcription_storage` is enabled, final chunks are stored per speaker. At room end the server compiles them into a standard WebVTT file with `<v Speaker Name>` voice tags and stores it as a `SPEECH_TRANSCRIPTION` artifact (type `4`, mime type `text/vtt`). The file is downloadable through [`/auth/artifact/getDownloadToken`](/docs/api/artifact/download) and appears in [`/auth/artifact/fetch`](/docs/api/artifact/fetch).
+When `allowed_transcription_storage` is enabled, final chunks are stored per speaker. At room end the server compiles them into a standard WebVTT file with `<v Speaker Name>` voice tags and stores it as a `SPEECH_TRANSCRIPTION` artifact (mime type `text/vtt`). The file is downloadable through [`/auth/artifact/getDownloadToken`](/docs/api/artifact/download) and appears in [`/auth/artifact/fetch`](/docs/api/artifact/fetch).
 
 ### Usage artifacts
 
 At room end the server emits up to three usage artifacts through the [`artifact_created`](/docs/others/webhooks#artifact-created) webhook:
 
-| Artifact | Type | Payload | Pricing source |
-| --- | --- | --- | --- |
-| `SPEECH_TRANSCRIPTION_USAGE` | `5` | `duration_usage`: `duration_sec`, per-speaker/per-language breakdown, `estimated_cost`, `reference_artifact_id` pointing at the VTT artifact. | `price_per_hour` of the `transcription` service. |
-| `SYNTHESIZED_SPEECH_USAGE` | `6` | `character_count_usage`: `total_characters`, per-language breakdown, `estimated_cost`. | `price_per_million_characters` of the `speech-synthesis` service. |
-| `CHAT_TRANSLATION_USAGE` | `7` | `character_count_usage`: `total_characters`, per-language breakdown, `estimated_cost`. | `price_per_million_characters` of the `translation` service. |
+| Artifact | Payload | Pricing source |
+| --- | --- | --- |
+| `SPEECH_TRANSCRIPTION_USAGE` | `duration_usage`: `duration_sec`, per-speaker/per-language breakdown, `estimated_cost`, `reference_artifact_id` pointing at the VTT artifact. | `price_per_hour` of the `transcription` service. |
+| `SYNTHESIZED_SPEECH_USAGE` | `character_count_usage`: `total_characters`, per-language breakdown, `estimated_cost`. | `price_per_million_characters` of the `speech-synthesis` service. |
+| `CHAT_TRANSLATION_USAGE` | `character_count_usage`: `total_characters`, per-language breakdown, `estimated_cost`. | `price_per_million_characters` of the `translation` service. |
 
 Usage that happens in a breakout room is rolled up and attributed to the parent room, so a two-room group exercise still produces one billing trail.
 

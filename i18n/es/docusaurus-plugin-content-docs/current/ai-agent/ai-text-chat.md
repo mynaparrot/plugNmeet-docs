@@ -197,10 +197,10 @@ En la creación de la sala, `ai_text_chat_features` solo habilita el servicio y,
 
 ## Artefactos de uso y facturación
 
-| Artefacto | Tipo | Contenido |
-| --- | --- | --- |
-| `AI_TEXT_CHAT_INTERACTION_USAGE` | `8` | `token_usage` de `chat_model`: `prompt_tokens`, `completion_tokens`, `total_tokens`, `estimated_cost`. |
-| `AI_TEXT_CHAT_SUMMARIZATION_USAGE` | `9` | `token_usage` del resumen de la ventana de contexto en segundo plano, con el precio de `summarize_model`. |
+| Artefacto | Contenido |
+| --- | --- |
+| `AI_TEXT_CHAT_INTERACTION_USAGE` | `token_usage` de `chat_model`: `prompt_tokens`, `completion_tokens`, `total_tokens`, `estimated_cost`. |
+| `AI_TEXT_CHAT_SUMMARIZATION_USAGE` | `token_usage` del resumen de la ventana de contexto en segundo plano, con el precio de `summarize_model`. |
 
 Ambos son registros de metadatos, no archivos descargables, y se entregan mediante el webhook [`artifact_created`](/docs/others/webhooks#artifact-created) al terminar la sala. El uso de las salas para grupos pequeños se atribuye a la sala principal.
 

@@ -220,7 +220,7 @@ The room can also bring its own key and gateway:
 ### Budget & Billing
 
 - **`max_avatar_minutes`** caps billable avatar video per room, up to `240`. `0` uses the server default. The counter is cumulative across restarts in the same room, so stopping and restarting the agent does not reset it.
-- **Separate artifact.** Avatar minutes are written to `AI_AGENT_AVATAR_USAGE` (type `13`) as a duration record. They are never mixed into LLM token totals, and `AI_AGENT_USAGE` stays purely token and audio usage.
+- **Separate artifact.** Avatar minutes are written to `AI_AGENT_AVATAR_USAGE` as a duration record. They are never mixed into LLM token totals, and `AI_AGENT_USAGE` stays purely token and audio usage.
 - **BYOK sessions record zero cost.** The duration is still recorded, `*_estimated_cost` is omitted, and the breakdown carries `custom_avatar_provider_<provider>: 1`.
 - Keep `max_avatar_minutes` in line with `max_audio_minutes` so the two budgets end together.
 

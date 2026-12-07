@@ -122,17 +122,17 @@ El moderador habilita la traducción del chat público con `allowed_trans_langs`
 
 ### Archivo de transcripción
 
-Cuando `allowed_transcription_storage` está activo, los fragmentos finales se guardan por orador. Al terminar la sala, el servidor los reúne en un archivo WebVTT estándar con etiquetas de voz `<v Speaker Name>` y lo guarda como artefacto `SPEECH_TRANSCRIPTION` (tipo `4`, tipo mime `text/vtt`). El archivo se puede descargar mediante [`/auth/artifact/getDownloadToken`](/docs/api/artifact/download) y aparece en [`/auth/artifact/fetch`](/docs/api/artifact/fetch).
+Cuando `allowed_transcription_storage` está activo, los fragmentos finales se guardan por orador. Al terminar la sala, el servidor los reúne en un archivo WebVTT estándar con etiquetas de voz `<v Speaker Name>` y lo guarda como artefacto `SPEECH_TRANSCRIPTION` (tipo mime `text/vtt`). El archivo se puede descargar mediante [`/auth/artifact/getDownloadToken`](/docs/api/artifact/download) y aparece en [`/auth/artifact/fetch`](/docs/api/artifact/fetch).
 
 ### Artefactos de uso
 
 Al terminar la sala, el servidor genera hasta tres artefactos de uso mediante el webhook [`artifact_created`](/docs/others/webhooks#artifact-created):
 
-| Artefacto | Tipo | Contenido | Origen del precio |
-| --- | --- | --- | --- |
-| `SPEECH_TRANSCRIPTION_USAGE` | `5` | `duration_usage`: `duration_sec`, desglose por orador y por idioma, `estimated_cost` y `reference_artifact_id` que apunta al artefacto VTT. | `price_per_hour` del servicio `transcription`. |
-| `SYNTHESIZED_SPEECH_USAGE` | `6` | `character_count_usage`: `total_characters`, desglose por idioma, `estimated_cost`. | `price_per_million_characters` del servicio `speech-synthesis`. |
-| `CHAT_TRANSLATION_USAGE` | `7` | `character_count_usage`: `total_characters`, desglose por idioma, `estimated_cost`. | `price_per_million_characters` del servicio `translation`. |
+| Artefacto | Contenido | Origen del precio |
+| --- | --- | --- |
+| `SPEECH_TRANSCRIPTION_USAGE` | `duration_usage`: `duration_sec`, desglose por orador y por idioma, `estimated_cost` y `reference_artifact_id` que apunta al artefacto VTT. | `price_per_hour` del servicio `transcription`. |
+| `SYNTHESIZED_SPEECH_USAGE` | `character_count_usage`: `total_characters`, desglose por idioma, `estimated_cost`. | `price_per_million_characters` del servicio `speech-synthesis`. |
+| `CHAT_TRANSLATION_USAGE` | `character_count_usage`: `total_characters`, desglose por idioma, `estimated_cost`. | `price_per_million_characters` del servicio `translation`. |
 
 El uso que se produce en una sala para grupos pequeños se acumula y se atribuye a la sala principal, así que un ejercicio en dos salas deja un solo registro de facturación.
 

@@ -87,10 +87,10 @@ El resumen es asíncrono. Mientras la reunión está en curso no se genera nada 
 
 El resumen genera dos artefactos mediante el webhook [`artifact_created`](/docs/others/webhooks#artifact-created). Ambos se envían de forma forzada a la cola fiable de webhooks, así que un endpoint inaccesible durante un tiempo no los descarta sin aviso.
 
-| Artefacto | Tipo | Contenido |
-| --- | --- | --- |
-| `MEETING_SUMMARY` | `2` | Archivo de texto plano `summary_<roomSid>-<ts>.txt`, tipo mime `text/plain`. |
-| `MEETING_SUMMARY_USAGE` | `3` | `token_usage`: `prompt_tokens`, `completion_tokens`, `total_tokens`, `estimated_cost`, con `reference_artifact_id` que apunta al artefacto `MEETING_SUMMARY`. |
+| Artefacto | Contenido |
+| --- | --- |
+| `MEETING_SUMMARY` | Archivo de texto plano `summary_<roomSid>-<ts>.txt`, tipo mime `text/plain`. |
+| `MEETING_SUMMARY_USAGE` | `token_usage`: `prompt_tokens`, `completion_tokens`, `total_tokens`, `estimated_cost`, con `reference_artifact_id` que apunta al artefacto `MEETING_SUMMARY`. |
 
 `estimated_cost` se calcula a partir de `insights.services.meeting_summarizing.pricing[summarize_model]`. Si esa entrada de precios no existe, el registro de uso se escribe igualmente, pero sin estimación de costo.
 
@@ -102,8 +102,8 @@ El resumen genera dos artefactos mediante el webhook [`artifact_created`](/docs/
 
 ```javascript
 switch (payload.room_artifact.type) {
-  case 2: {
-    // MEETING_SUMMARY: a file. Ask for a download token.
+  case "MEETING_SUMMARY": {
+    // Un archivo. Pida un token de descarga.
     const { token } = await api.post('/auth/artifact/getDownloadToken', {
       artifact_id: payload.room_artifact.artifact_id,
     });
@@ -111,15 +111,15 @@ switch (payload.room_artifact.type) {
     await saveSummary(payload.room.room_id, file);
     break;
   }
-  case 3:
-    // MEETING_SUMMARY_USAGE: metadata only, no file to download.
+  case "MEETING_SUMMARY_USAGE":
+    // Solo metadatos, sin archivo que descargar.
     await recordTokenUsage(payload.room_artifact.metadata.token_usage);
     break;
 }
 ```
 
 :::note Los registros de uso no son archivos
-`MEETING_SUMMARY_USAGE` no tiene contenido descargable. Pedir un token de descarga para el tipo `3` no tiene sentido; lea los campos de uso directamente en el contenido del webhook o en `/auth/artifact/fetch`.
+`MEETING_SUMMARY_USAGE` no tiene contenido descargable. Pedir un token de descarga para `MEETING_SUMMARY_USAGE` no tiene sentido; lea los campos de uso directamente en el contenido del webhook o en `/auth/artifact/fetch`.
 :::
 
 El modelo común de artefactos, incluida la atribución desde las salas para grupos pequeños, se describe en [Resúmenes y artefactos de uso](/docs/ai-agent/artifacts-and-billing). Para los subtítulos en vivo y los archivos de transcripción, consulte [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation).

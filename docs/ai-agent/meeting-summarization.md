@@ -87,10 +87,10 @@ Summarization is asynchronous. Nothing is generated while the meeting is running
 
 Summarization emits two artifacts through the [`artifact_created`](/docs/others/webhooks#artifact-created) webhook. Both are forced into the reliable webhook queue, so a temporarily unreachable endpoint does not silently drop them.
 
-| Artifact | Type | Payload |
-| --- | --- | --- |
-| `MEETING_SUMMARY` | `2` | Plain-text file `summary_<roomSid>-<ts>.txt`, mime type `text/plain`. |
-| `MEETING_SUMMARY_USAGE` | `3` | `token_usage`: `prompt_tokens`, `completion_tokens`, `total_tokens`, `estimated_cost`, with `reference_artifact_id` pointing at the `MEETING_SUMMARY` artifact. |
+| Artifact | Payload |
+| --- | --- |
+| `MEETING_SUMMARY` | Plain-text file `summary_<roomSid>-<ts>.txt`, mime type `text/plain`. |
+| `MEETING_SUMMARY_USAGE` | `token_usage`: `prompt_tokens`, `completion_tokens`, `total_tokens`, `estimated_cost`, with `reference_artifact_id` pointing at the `MEETING_SUMMARY` artifact. |
 
 `estimated_cost` is calculated from `insights.services.meeting_summarizing.pricing[summarize_model]`. If that pricing entry is missing, the usage record is still written but carries no cost estimate.
 
@@ -102,8 +102,8 @@ Summarization emits two artifacts through the [`artifact_created`](/docs/others/
 
 ```javascript
 switch (payload.room_artifact.type) {
-  case 2: {
-    // MEETING_SUMMARY: a file. Ask for a download token.
+  case "MEETING_SUMMARY": {
+    // A file. Ask for a download token.
     const { token } = await api.post('/auth/artifact/getDownloadToken', {
       artifact_id: payload.room_artifact.artifact_id,
     });
@@ -111,15 +111,15 @@ switch (payload.room_artifact.type) {
     await saveSummary(payload.room.room_id, file);
     break;
   }
-  case 3:
-    // MEETING_SUMMARY_USAGE: metadata only, no file to download.
+  case "MEETING_SUMMARY_USAGE":
+    // Metadata only, no file to download.
     await recordTokenUsage(payload.room_artifact.metadata.token_usage);
     break;
 }
 ```
 
 :::note Usage records are not files
-`MEETING_SUMMARY_USAGE` has no downloadable body. Calling the download-token endpoint for type `3` is not meaningful; read the usage fields directly from the webhook payload or from `/auth/artifact/fetch`.
+`MEETING_SUMMARY_USAGE` has no downloadable body. Calling the download-token endpoint for `MEETING_SUMMARY_USAGE` is not meaningful; read the usage fields directly from the webhook payload or from `/auth/artifact/fetch`.
 :::
 
 The shared artifact model, including breakout-room attribution, is described in [Summaries & Usage Artifacts](/docs/ai-agent/artifacts-and-billing). For live captions and transcript files, see [Live Captions, STT & Translation](/docs/ai-agent/speech-to-text-and-translation).

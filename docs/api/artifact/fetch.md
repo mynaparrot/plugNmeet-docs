@@ -66,9 +66,10 @@ A few common examples include:
 
 AI Agent artifacts (created when an AI Agent session ends, attributed to the parent room):
 
-*   `AI_AGENT_SESSION_SUMMARY` (value `11`): a structured JSON summary of the session, including evaluation, quiz results, and continuation context.
-*   `AI_AGENT_USAGE` (value `10`): token and audio usage by role and modality, with estimated costs. Omitted costs indicate a BYOK session.
-*   `AI_AGENT_AVATAR_USAGE` (value `13`): realtime avatar video duration and estimated cost. Created only when an avatar ran. Omitted costs indicate a BYOK avatar.
+*   `AI_AGENT_SESSION_SUMMARY`: a structured JSON summary of the session, including evaluation, quiz results, and continuation context.
+*   `AI_AGENT_TRANSCRIPT`: the full session record, including spoken turns and teaching tool calls.
+*   `AI_AGENT_USAGE`: token and audio usage by role and modality, with estimated costs. Omitted costs indicate a BYOK session.
+*   `AI_AGENT_AVATAR_USAGE`: realtime avatar video duration and estimated cost. Created only when an avatar ran. Omitted costs indicate a BYOK avatar.
 
 See [Summaries & Usage Artifacts](/docs/ai-agent/artifacts-and-billing) for the full schema.
 

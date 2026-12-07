@@ -8,13 +8,14 @@ sidebar_position: 11
 
 # Resúmenes y artefactos de uso del agente de IA
 
-Cada sesión del Agente de IA genera dos artefactos, más un tercero cuando hay un avatar en tiempo real. Todos se almacenan asociados a la **sala principal**:
+Cada sesión del Agente de IA genera un resumen y un artefacto de uso, más la transcripción cuando se habló o se enseñó algo, y un cuarto cuando hay un avatar en tiempo real. Todos se almacenan asociados a la **sala principal**:
 
-| Artefacto | Valor de tipo | Finalidad |
-| --- | --- | --- |
-| `AI_AGENT_SESSION_SUMMARY` | `11` | Informe JSON estructurado de la sesión: qué se aprendió, qué se practicó, los resultados de los cuestionarios, la actividad en el espacio de trabajo y el contexto de continuación para la siguiente sesión. |
-| `AI_AGENT_USAGE` | `10` | Uso de tokens y de audio, desglosado por rol y modalidad, con los costos estimados. |
-| `AI_AGENT_AVATAR_USAGE` | `13` | Duración y costo del video de avatar, en las sesiones que usaron un avatar en tiempo real. |
+| Artefacto | Finalidad |
+| --- | --- |
+| `AI_AGENT_SESSION_SUMMARY` | Informe JSON estructurado de la sesión: qué se aprendió, qué se practicó, los resultados de los cuestionarios, la actividad en el espacio de trabajo y el contexto de continuación para la siguiente sesión. Enlaza su transcripción con `transcript_artifact_id`. |
+| `AI_AGENT_TRANSCRIPT` | Registro completo de la sesión: cada turno hablado más las llamadas a herramientas didácticas, en orden. Se escribe antes del resumen, así que se conserva aunque la síntesis del resumen falle. |
+| `AI_AGENT_USAGE` | Uso de tokens y de audio, desglosado por rol y modalidad, con los costos estimados. |
+| `AI_AGENT_AVATAR_USAGE` | Duración y costo del video de avatar, en las sesiones que usaron un avatar en tiempo real. |
 
 Esta página describe los tres, con los nombres de campo exactos que se utilizan en `plugnmeet_room_artifacts.proto`.
 
@@ -34,28 +35,28 @@ No consulte los artefactos de forma periódica. Escuche `artifact_created`, comp
 
 ## Todos los tipos de artefactos de Insights
 
-`RoomArtifactType` cubre todos los artefactos que produce la plataforma Insights. Los tipos `1` a `9` provienen de los servicios de voz, resumen y chat de texto; los tipos `10` a `13` provienen del Agente de IA.
+`RoomArtifactType` cubre todos los artefactos que produce la plataforma Insights. Los servicios de voz, resumen y chat de texto producen los artefactos `MEETING_*`, `SPEECH_*`, `CHAT_*` y `AI_TEXT_CHAT_*`; el Agente de IA produce los artefactos `AI_AGENT_*`.
 
-| Tipo | Nombre | Formato | Modelo de precios | Guía de la función |
-| --- | --- | --- | --- | --- |
-| `1` | `MEETING_ANALYTICS` | Archivo descargable | Ninguno. Son analíticas de la plataforma, no un servicio facturado por el proveedor. | [Analíticas](/docs/others/analytics) |
-| `2` | `MEETING_SUMMARY` | Archivo descargable (`text/plain`) | Ninguno. El registro facturable es el tipo `3`. | [Resumen de reuniones con IA](/docs/ai-agent/meeting-summarization) |
-| `3` | `MEETING_SUMMARY_USAGE` | Metadatos de uso | Uso de tokens con `estimated_cost`. | [Resumen de reuniones con IA](/docs/ai-agent/meeting-summarization) |
-| `4` | `SPEECH_TRANSCRIPTION` | Archivo descargable (`text/vtt`) | Ninguno. El registro facturable es el tipo `5`. | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
-| `5` | `SPEECH_TRANSCRIPTION_USAGE` | Metadatos de uso | Duración (`duration_sec`, con la tarifa `price_per_hour`). | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
-| `6` | `SYNTHESIZED_SPEECH_USAGE` | Metadatos de uso | Número de caracteres, con la tarifa `price_per_million_characters`. | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
-| `7` | `CHAT_TRANSLATION_USAGE` | Metadatos de uso | Número de caracteres, con la tarifa `price_per_million_characters`. | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
-| `8` | `AI_TEXT_CHAT_INTERACTION_USAGE` | Metadatos de uso | Uso de tokens de `chat_model`. | [Chat de IA en la reunión](/docs/ai-agent/ai-text-chat) |
-| `9` | `AI_TEXT_CHAT_SUMMARIZATION_USAGE` | Metadatos de uso | Uso de tokens de `summarize_model`. | [Chat de IA en la reunión](/docs/ai-agent/ai-text-chat) |
-| `10` | `AI_AGENT_USAGE` | Metadatos de uso | Uso de tokens y de audio, por rol y modalidad. | Esta página |
-| `11` | `AI_AGENT_SESSION_SUMMARY` | Archivo descargable (JSON) | Ninguno. El registro facturable es el tipo `10`. | Esta página |
-| `12` | `AI_AGENT_TRANSCRIPT` | Archivo descargable | Ninguno. El registro facturable es el tipo `10`. | [Guía para desarrolladores y API](/docs/ai-agent/developer-guide) |
-| `13` | `AI_AGENT_AVATAR_USAGE` | Metadatos de uso | Duración (`duration_sec`, con la tarifa `avatar_model.price_per_minute`). | Esta página |
+| Nombre | Formato | Modelo de precios | Guía de la función |
+| --- | --- | --- | --- |
+| `MEETING_ANALYTICS` | Archivo descargable | Ninguno. Son analíticas de la plataforma, no un servicio facturado por el proveedor. | [Analíticas](/docs/others/analytics) |
+| `MEETING_SUMMARY` | Archivo descargable (`text/plain`) | Ninguno. El registro facturable es `MEETING_SUMMARY_USAGE`. | [Resumen de reuniones con IA](/docs/ai-agent/meeting-summarization) |
+| `MEETING_SUMMARY_USAGE` | Metadatos de uso | Uso de tokens con `estimated_cost`. | [Resumen de reuniones con IA](/docs/ai-agent/meeting-summarization) |
+| `SPEECH_TRANSCRIPTION` | Archivo descargable (`text/vtt`) | Ninguno. El registro facturable es `SPEECH_TRANSCRIPTION_USAGE`. | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
+| `SPEECH_TRANSCRIPTION_USAGE` | Metadatos de uso | Duración (`duration_sec`, con la tarifa `price_per_hour`). | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
+| `SYNTHESIZED_SPEECH_USAGE` | Metadatos de uso | Número de caracteres, con la tarifa `price_per_million_characters`. | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
+| `CHAT_TRANSLATION_USAGE` | Metadatos de uso | Número de caracteres, con la tarifa `price_per_million_characters`. | [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation) |
+| `AI_TEXT_CHAT_INTERACTION_USAGE` | Metadatos de uso | Uso de tokens de `chat_model`. | [Chat de IA en la reunión](/docs/ai-agent/ai-text-chat) |
+| `AI_TEXT_CHAT_SUMMARIZATION_USAGE` | Metadatos de uso | Uso de tokens de `summarize_model`. | [Chat de IA en la reunión](/docs/ai-agent/ai-text-chat) |
+| `AI_AGENT_USAGE` | Metadatos de uso | Uso de tokens y de audio, por rol y modalidad. | Esta página |
+| `AI_AGENT_SESSION_SUMMARY` | Archivo descargable (JSON) | Ninguno. El registro facturable es `AI_AGENT_USAGE`. | Esta página |
+| `AI_AGENT_TRANSCRIPT` | Archivo descargable | Ninguno. El registro facturable es `AI_AGENT_USAGE`. | [Guía para desarrolladores y API](/docs/ai-agent/developer-guide) |
+| `AI_AGENT_AVATAR_USAGE` | Metadatos de uso | Duración (`duration_sec`, con la tarifa `avatar_model.price_per_minute`). | Esta página |
 
 En toda la tabla se aplican dos reglas:
 
-- **Artefactos de archivo** (`1`, `2`, `4`, `11`, `12`): su backend necesita un token de descarga de [`/auth/artifact/getDownloadToken`](/docs/api/artifact/download) antes de poder leerlos.
-- **Artefactos de uso** (`3`, `5`–`10`, `13`): llevan sus cifras en `room_artifact.metadata` y no tienen archivo que descargar. Su `reference_artifact_id` apunta al archivo que facturan, cuando existe.
+- **Artefactos de archivo** (`MEETING_ANALYTICS`, `MEETING_SUMMARY`, `SPEECH_TRANSCRIPTION`, `AI_AGENT_SESSION_SUMMARY`, `AI_AGENT_TRANSCRIPT`): su backend necesita un token de descarga de [`/auth/artifact/getDownloadToken`](/docs/api/artifact/download) antes de poder leerlos.
+- **Artefactos de uso** (`*_USAGE`, `AI_AGENT_USAGE`, `AI_AGENT_AVATAR_USAGE`): llevan sus cifras en `room_artifact.metadata` y no tienen archivo que descargar. Su `reference_artifact_id` apunta al archivo que facturan, cuando existe.
 
 El uso que se produce en una sala para grupos pequeños se atribuye a la sala principal en todos los tipos. La misma lista de tipos aparece en la [referencia de webhooks](/docs/others/webhooks#artifact-created).
 
@@ -77,6 +78,7 @@ El archivo de resumen es JSON y se genera con los nombres de campo del proto (sn
 | `workspace_activity` | object | Qué herramientas y espacios de trabajo se han utilizado. |
 | `continuation` | object | Contexto y enfoque para la siguiente sesión. |
 | `narrative_summary` | string | Un párrafo breve y legible para docentes, comerciales o notas del CRM. |
+| `transcript_artifact_id` | string | Identificador del artefacto `AI_AGENT_TRANSCRIPT` correspondiente. Aparece cuando se escribió una transcripción. |
 | `usage` | map | Uso de tokens por rol: `session`, `delegation`, `summary`, `speech_eval` y `vision`. Consulte [Uso por rol](#uso-por-rol). |
 | `avatar_usage` | object | Duración y costo del video de avatar. Solo aparece cuando la sesión usó un avatar en tiempo real. |
 | `speech_evaluation` | object | Ficha de pronunciación y habla. Solo aparece cuando se ejecutó `evaluate_speech`. Consulte [`speech_evaluation`](#speech_evaluation). |
@@ -167,12 +169,42 @@ Cada entrada describe un concepto:
 
 ### `continuation`
 
+La memoria operativa de la sesión: qué se trató, qué se hizo de verdad, dónde se detuvo y qué debe hacer primero la siguiente sesión. Cada campo se deriva de la telemetría (herramientas usadas, cuestionarios, progreso, veredictos del examinador, último turno hablado); el modelo puede pulir la redacción, pero mantiene los hechos. Las listas y cadenas vacías se omiten.
+
 | Campo | Tipo JSON | Descripción |
 | --- | --- | --- |
-| `next_session_focus` | string | Enfoque recomendado para la siguiente sesión. |
-| `recommended_warm_up` | string | Actividad breve de apertura para la siguiente sesión. |
-| `unfinished_subtopics` | string[] | Subtemas que aún no se han tratado. |
-| `previous_session_context_prompt` | string | Prompt de contexto ya preparado. Páselo a la siguiente sesión como `user_metadata.previous_session_context` en [`/auth/room/join`](/docs/api/room/join#metadatos-del-usuario). |
+| `what_was_covered` | string[] | Conceptos y preguntas trabajados (dominados + practicados + difíciles + progreso + preguntas de quiz). |
+| `completed_activities` | array | Actividades realmente ejecutadas. Ver abajo. Nada se inventa: una actividad existe solo si hay señal de ella. |
+| `last_completed_activity` | string | Etiqueta de la última actividad completada, p. ej. `Quiz (quiz) — 1 de 1 correctas`. |
+| `active_activity_at_stop` | string | En qué trabajaba el agente al terminar la sesión. |
+| `exact_stopping_point` | string | El último turno hablado, p. ej. `The participant last said: "..."`. El punto de reanudación más exacto. |
+| `open_questions_or_loops` | string[] | Lo que quedó abierto: conceptos flojos, quizzes no superados, sonidos con 2+ repeticiones. |
+| `unfinished_subtopics` | string[] | Subtemas permitidos aún no dominados. |
+| `next_session_focus` | string | Lo primero que debe trabajar la siguiente sesión. |
+| `recommended_warm_up` | string | Apertura breve para retomar el ejercicio detenido. |
+| `next_concrete_action` | string | La primera acción exacta al retomar (reenseñar con ejemplo, corregir un error, recordar la última actividad). Nunca un genérico «material nuevo». |
+| `next_step_success_criteria` | string[] | Cuándo cuenta como superada la reanudación (explica con sus palabras, completa la primera actividad, resuelve una tarea nueva sin ayuda). |
+| `next_session_plan` | array | Primeros pasos ordenados de la sesión retomada. Ver abajo. Se omite sin señal de reanudación. |
+| `previous_session_context_prompt` | string | Resumen listo para el siguiente agente. Páselo —o el objeto `continuation` entero— como `user_metadata.previous_session_context` en [`/auth/room/join`](/docs/api/room/join#metadatos-del-usuario). Ver [Continuidad entre sesiones](/docs/ai-agent/developer-guide#flujo-de-continuidad-entre-sesiones). |
+
+Cada entrada de `completed_activities[]` contiene:
+
+| Campo | Tipo JSON | Descripción |
+| --- | --- | --- |
+| `title` | string | Etiqueta, p. ej. `Whiteboard explanation`, `Quiz question`, `Pronunciation practice`. |
+| `surface` | string | `whiteboard`, `notepad`, `quiz`, `voice` o `chat`. |
+| `what_agent_did` | string | Qué hizo el agente, con recuentos. |
+| `what_participant_did` | string | Qué hizo el participante, p. ej. `2 respuestas enviadas`. |
+| `outcome` | string | Resultado, p. ej. `1 de 2 correctas`, `puntuación media 78/100 (good)`. |
+
+Cada entrada de `next_session_plan[]` contiene:
+
+| Campo | Tipo JSON | Descripción |
+| --- | --- | --- |
+| `order` | number | Orden del paso, desde 1. |
+| `objective` | string | Qué corrige o enseña el paso. |
+| `activity` | string | Cómo ejecutarlo (ejemplo + práctica guiada). |
+| `success_criteria` | string | Cuándo cuenta como logrado. |
 
 ### `speech_evaluation`
 
@@ -296,10 +328,18 @@ El ejemplo siguiente es un resumen realista de una sesión de estudio de 20 minu
     "notepad_used": true
   },
   "continuation": {
-    "next_session_focus": "Subjunctive after expressions of desire",
-    "recommended_warm_up": "Order a meal using a role-play with three menu items",
+    "what_was_covered": ["greetings", "ordering with 'quisiera'", "travel vocabulary"],
+    "completed_activities": [
+      { "title": "Whiteboard explanation", "surface": "whiteboard", "what_agent_did": "explained the material on the shared whiteboard (5 calls)", "outcome": "the worked example stayed available on the board" },
+      { "title": "Which phrase politely asks for the bill?", "surface": "quiz", "what_agent_did": "ran a quiz question on the material", "what_participant_did": "1 answers submitted", "outcome": "1 of 1 answers correct" }
+    ],
+    "last_completed_activity": "Which phrase politely asks for the bill? (quiz) — 1 of 1 answers correct",
+    "exact_stopping_point": "The participant last said: \"Quiero que tú vengas conmigo, ¿correcto?\"",
+    "open_questions_or_loops": ["Still shaky: subjunctive after 'quiero que'"],
     "unfinished_subtopics": ["travel vocabulary"],
-    "previous_session_context_prompt": "Previous session (Everyday Spanish): mastered greetings and ordering; struggled with the subjunctive after 'quiero que'. Start with a short warm-up, then practise the subjunctive."
+    "next_session_focus": "Revisit \"subjunctive after 'quiero que'\" before moving on.",
+    "next_concrete_action": "Correct the misconception about \"subjunctive after 'quiero que'\" with one counter-example, then have the participant explain it back.",
+    "previous_session_context_prompt": "In the previous session the topic was \"Everyday Spanish conversation\".\nExact stopping point: The participant last said: \"Quiero que tú vengas conmigo, ¿correcto?\"\nNext session focus: Revisit \"subjunctive after 'quiero que'\" before moving on."
   },
   "narrative_summary": "Ana practised greetings and ordering food with confidence. She answered most quiz questions correctly, but the subjunctive after 'quiero que' needs more practice. Start the next session with a meal role-play, then focus on the subjunctive.",
   "usage": {
@@ -363,6 +403,31 @@ En el JSON, los valores del desglose son cadenas porque protobuf codifica `int64
 :::caution Nombres de campo en el ejemplo
 El ejemplo utiliza los nombres de campo que se enumeran en esta página. Algunos campos, como las claves de `breakdown` dentro de `usage`, pueden variar según el proveedor. Lea los valores que necesite e ignore las claves que no reconozca.
 :::
+
+## `AI_AGENT_TRANSCRIPT`
+
+El archivo de transcripción es JSON con los nombres de campo del proto. Se escribe **antes** de la síntesis del resumen con el modelo, así que un tiempo de espera nunca pierde el registro. El resumen enlaza con `transcript_artifact_id` y el artefacto de resumen apunta de vuelta con `reference_artifact_id`.
+
+| Campo | Tipo JSON | Descripción |
+| --- | --- | --- |
+| `generated_at` | string | Marca ISO-8601 de cuando se escribió la transcripción. |
+| `summary_artifact_id` | string | Identificador del `AI_AGENT_SESSION_SUMMARY` correspondiente. Opcional. |
+| `user_info` | object | El alumno de la sesión 1 a 1. Siempre presente. Igual que `user_info` del resumen. |
+| `session` | object | Mismos datos de sesión que el resumen. |
+| `is_truncated` | boolean | `true` cuando el registro alcanzó su tope de 2000 líneas; guarda entonces la parte más reciente, no toda. |
+| `entries` | array | Una entrada por línea, en orden. Las transcripciones vacías no se escriben. |
+
+Cada elemento de `entries[]` contiene:
+
+| Campo | Tipo JSON | Descripción |
+| --- | --- | --- |
+| `sequence` | number | Número de línea, desde 1. |
+| `timestamp` | string (int64) | Hora de la línea, en milisegundos Unix. |
+| `role` | string | `participant` (voz del alumno), `agent` (voz del agente) o `tool` (llamada didáctica). |
+| `text` | string | Texto hablado (hasta 4000 caracteres por línea). Vacío en líneas `tool`. |
+| `tool_name` | string | Solo en líneas `tool`, p. ej. `whiteboard_write_content`, `create_quiz`, `evaluate_speech`, `ext_<su_tool>`. |
+
+Solo se registran herramientas didácticas (`whiteboard_*`, `notepad_*`, `create_quiz`, `create_poll`, `record_learning_progress`, `evaluate_speech`, `fetch_external_knowledge`, `send_ai_chat_message`, más `ext_*` de MCP). Las ruidosas (`manage_user_wait_clock`, `whiteboard_laser_point`, capturas, info de sala, resultados) y los argumentos o salidas nunca se guardan: la entrada lleva solo el nombre. Las notas de contexto no forman parte de la transcripción.
 
 ## `AI_AGENT_USAGE`
 
@@ -481,7 +546,7 @@ pricing:
 
 **Avatares BYOK.** Cuando la sala aportó su propia clave de avatar, la duración se registra igual pero no se calcula ningún precio: el campo `*_estimated_cost` se omite y el desglose incluye `custom_avatar_provider_<provider>: 1`, por ejemplo `custom_avatar_provider_beyond_presence`.
 
-La duración del avatar se acumula entre reinicios dentro de la misma sala, así que `max_avatar_minutes` no se restablece al detener y volver a iniciar el agente. Una sala sin avatar no genera ningún artefacto de tipo `13`.
+La duración del avatar se acumula entre reinicios dentro de la misma sala, así que `max_avatar_minutes` no se restablece al detener y volver a iniciar el agente. Una sala sin avatar no genera ningún artefacto `AI_AGENT_AVATAR_USAGE`.
 
 ## Uso de los artefactos en sus sistemas
 
@@ -490,7 +555,8 @@ La duración del avatar se acumula entre reinicios dentro de la misma sala, así
 | Mostrar un informe del alumno a un docente | `evaluation`, `quiz_evaluation`, `continuation`, `narrative_summary` |
 | Mostrar la pronunciación | `speech_evaluation` con puntuación, `recurring_issues` y consejos por `attempts` |
 | Alimentar un CRM | `user_info.ex_user_id`, `session.duration_seconds`, `quiz_evaluation.accuracy_percent`, `narrative_summary` |
-| Continuar la siguiente sesión | `continuation.previous_session_context_prompt` |
+| Continuar la siguiente sesión | `continuation` (objeto entero) o `continuation.previous_session_context_prompt` |
+| Auditar lo ocurrido | `AI_AGENT_TRANSCRIPT` `entries` (`sequence`, `role`, `text`, `tool_name`) |
 | Hacer seguimiento del costo de la plataforma | `AI_AGENT_USAGE`, `total_tokens_estimated_cost` y la ausencia de `custom_provider_*` |
 | Hacer seguimiento del examinador y la visión | Rol `speech_eval` (`speech_eval_audio_millis` en Azure) y rol `vision` |
 | Hacer seguimiento del costo del avatar | `AI_AGENT_AVATAR_USAGE`, `duration_sec_estimated_cost` y la ausencia de `custom_avatar_provider_*` |
@@ -501,7 +567,7 @@ Para conocer el flujo de continuidad, consulte [Continuidad entre sesiones](/doc
 ## Notas sobre privacidad
 
 - El resumen contiene información de alumnos y visitantes, además de respuestas de cuestionarios. Trátelo como datos personales conforme a su política de privacidad.
-- El resumen es una evaluación, no una transcripción. Las transcripciones son un tipo de artefacto distinto.
+- El resumen es una evaluación; el registro literal es `AI_AGENT_TRANSCRIPT`. Obtenga `AI_AGENT_TRANSCRIPT` cuando necesite el diálogo.
 - Su servidor decide durante cuánto tiempo se conservan los artefactos.
 
 Consulte el [Resumen de seguridad](/docs/security-overview#85-artefactos-del-servicio-de-ia) para saber cómo se almacenan y se conservan los artefactos del servicio de IA.

@@ -221,7 +221,7 @@ La sala también puede aportar su propia clave y su propia puerta de enlace:
 ### Presupuesto y facturación
 
 - **`max_avatar_minutes`** limita el video de avatar facturable por sala, hasta `240`. `0` usa el valor predeterminado del servidor. El contador es acumulativo entre reinicios dentro de la misma sala, así que detener y volver a iniciar el agente no lo restablece.
-- **Artefacto aparte.** Los minutos de avatar se escriben en `AI_AGENT_AVATAR_USAGE` (tipo `13`) como registro de duración. Nunca se mezclan con los totales de tokens del LLM, y `AI_AGENT_USAGE` recoge solo uso de tokens y audio.
+- **Artefacto aparte.** Los minutos de avatar se escriben en `AI_AGENT_AVATAR_USAGE` como registro de duración. Nunca se mezclan con los totales de tokens del LLM, y `AI_AGENT_USAGE` recoge solo uso de tokens y audio.
 - **Las sesiones BYOK registran costo cero.** La duración se anota igual, se omite `*_estimated_cost` y el desglose incluye `custom_avatar_provider_<provider>: 1`.
 - Mantenga `max_avatar_minutes` en línea con `max_audio_minutes` para que ambos presupuestos terminen a la vez.
 

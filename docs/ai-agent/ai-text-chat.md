@@ -197,10 +197,10 @@ Memory is scoped to one user in one room. It is not shared between participants,
 
 ## Usage Artifacts & Billing
 
-| Artifact | Type | Payload |
-| --- | --- | --- |
-| `AI_TEXT_CHAT_INTERACTION_USAGE` | `8` | `token_usage` for `chat_model`: `prompt_tokens`, `completion_tokens`, `total_tokens`, `estimated_cost`. |
-| `AI_TEXT_CHAT_SUMMARIZATION_USAGE` | `9` | `token_usage` for the background context-window summarization, priced against `summarize_model`. |
+| Artifact | Payload |
+| --- | --- |
+| `AI_TEXT_CHAT_INTERACTION_USAGE` | `token_usage` for `chat_model`: `prompt_tokens`, `completion_tokens`, `total_tokens`, `estimated_cost`. |
+| `AI_TEXT_CHAT_SUMMARIZATION_USAGE` | `token_usage` for the background context-window summarization, priced against `summarize_model`. |
 
 Both are metadata records, not downloadable files, and both are delivered through the [`artifact_created`](/docs/others/webhooks#artifact-created) webhook at room end. Usage from breakout rooms is attributed to the parent room.
 

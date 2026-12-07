@@ -42,7 +42,7 @@ La tabla enumera los 33 campos de `InsightsAIAgentFeatures` en `plugnmeet_create
 | Campo | Tipo | Obligatorio | Descripción |
 | --- | --- | --- | --- |
 | `is_allow` | bool | Sí | Interruptor general del Agente de IA en esta sala. |
-| `session_mode` | enum | Sí | `AI_AGENT_SESSION_MODE_NORMAL_ROOM` (0), `AI_AGENT_SESSION_MODE_CONTROLLED_USERS` (1) o `AI_AGENT_SESSION_MODE_OPEN_PER_USER` (2). |
+| `session_mode` | enum | Sí | `AI_AGENT_SESSION_MODE_NORMAL_ROOM`, `AI_AGENT_SESSION_MODE_CONTROLLED_USERS` o `AI_AGENT_SESSION_MODE_OPEN_PER_USER`. |
 | `auto_session_config` | object | Según el modo | Ajustes de enrutamiento para las sesiones 1 a 1 automáticas. Consulte [`auto_session_config`](#auto_session_config). |
 | `avatar` | object | No | Avatar de video en tiempo real, con sincronización labial, para la voz del agente. Consulte [`avatar`](#avatar). |
 | `agent_display_name` | string | No | Nombre con el que se muestra el agente. Predeterminado: `AI Assistant`. |
@@ -420,12 +420,15 @@ El hook funciona por encima de las reglas integradas descritas arriba, que se si
 
 ## Flujo de continuidad entre sesiones
 
-La continuidad permite que un alumno o un prospecto que regresa retome la conversación donde la dejó. El flujo consta de cuatro pasos:
+La continuidad permite que un alumno que regresa retome donde lo dejó. El siguiente agente no reinicia la clase: saluda brevemente, reconoce el punto exacto de parada y continúa la actividad sin terminar. El flujo consta de cuatro pasos:
 
-1. **La sesión termina.** El servidor escribe un artefacto `AI_AGENT_SESSION_SUMMARY` para la sala principal y envía un webhook `artifact_created`. Consulte [Webhooks](/docs/others/webhooks#artifact-created).
-2. **Su backend obtiene el artefacto.** Llame a [`/auth/artifact/fetch`](/docs/api/artifact/fetch) con `type: "AI_AGENT_SESSION_SUMMARY"` (o `11`) y el identificador de la sala.
-3. **Su backend prepara el contexto.** Puede pasar el JSON del resumen o utilizar su valor `continuation.previous_session_context_prompt`, que es un prompt breve redactado precisamente para este fin.
-4. **Comienza la siguiente sesión.** Envíe el contexto como `user_metadata.previous_session_context` en la siguiente solicitud a [`/auth/room/join`](/docs/api/room/join#metadatos-del-usuario). El campo se define en `protocol/proto_files/plugnmeet_gen_token.proto` y admite hasta 2000 caracteres.
+1. **La sesión termina.** El servidor escribe primero un `AI_AGENT_TRANSCRIPT` y después un `AI_AGENT_SESSION_SUMMARY` para la sala principal, y envía un webhook `artifact_created` por artefacto. Consulte [Webhooks](/docs/others/webhooks#artifact-created). La transcripción primero garantiza que el registro sobrevive aunque falle la síntesis del resumen.
+2. **Su backend obtiene el artefacto.** Llame a [`/auth/artifact/fetch`](/docs/api/artifact/fetch) con `type: "AI_AGENT_SESSION_SUMMARY"` y el identificador de la sala.
+3. **Su backend prepara el contexto.** Elija una opción:
+   - **Lo más simple (recomendado, empiece aquí):** pase `JSON.stringify(summary.continuation)`. La continuación ya incluye `evaluation.concepts_mastered`, `concepts_practiced` y `struggled_with` en `what_was_covered`, `open_questions_or_loops` y `previous_session_context_prompt`; no se pierde nada.
+   - **Completo:** pase el JSON entero de `AI_AGENT_SESSION_SUMMARY` o `{ evaluation, continuation, narrative_summary }`. Los campos ajenos (`usage`, `session`, `user_info`) se ignoran.
+   - **Ajuste del docente:** pase texto plano, p. ej. notas editadas en su interfaz. Lo que no sea JSON se usa tal cual.
+4. **Comienza la siguiente sesión.** Envíe el contexto como `user_metadata.previous_session_context` en la siguiente solicitud a [`/auth/room/join`](/docs/api/room/join#metadatos-del-usuario). El campo se define en `protocol/proto_files/plugnmeet_gen_token.proto` y no tiene límite de longitud. El servidor lo retira antes de difundir, lo guarda en Redis por `user_id` (con reserva `default` para salas de espera) y lo inyecta como memoria delimitada `PREVIOUS_SESSION_SUMMARY` con regla de reanudación: lo ya tratado o completado no se reenseña salvo que se pida un repaso.
 
 ```json
 {
@@ -434,7 +437,7 @@ La continuidad permite que un alumno o un prospecto que regresa retome la conver
     "name": "Ana",
     "user_id": "learner-1042",
     "user_metadata": {
-      "previous_session_context": "Last session: the learner practised greetings and ordering food. Struggled with the subjunctive. Next focus: travel vocabulary."
+      "previous_session_context": "{\"what_was_covered\":[\"greetings\",\"ordering food\"],\"exact_stopping_point\":\"The participant last said: ...\",\"next_session_focus\":\"Revisit subjunctive\",\"unfinished_subtopics\":[\"travel vocabulary\"]}"
     }
   }
 }
@@ -442,7 +445,7 @@ La continuidad permite que un alumno o un prospecto que regresa retome la conver
 
 Los ajustes de la sala, como `session_mode` y `topic`, siguen en `ai_agent_features` al llamar a [`/room/create`](/docs/api/room/create). Solo el contexto del alumno viaja con la solicitud de unión a la sala.
 
-La continuidad por usuario funciona mejor con `OPEN_PER_USER` y `CONTROLLED_USERS`, modos en los que su backend conoce la identidad del alumno. Utilice el campo `user_info.ex_user_id` del resumen para asociar al alumno con sus propios registros.
+La continuidad por usuario funciona mejor con `OPEN_PER_USER` y `CONTROLLED_USERS`, modos en los que su backend conoce la identidad del alumno. Utilice el campo `user_info.ex_user_id` del resumen para asociar al alumno con sus propios registros. Los esquemas completos están en [Resúmenes y artefactos de uso](/docs/ai-agent/artifacts-and-billing).
 
 ## Endpoints de Insights en tiempo de ejecución (`/api/insights/*`)
 
