@@ -461,7 +461,7 @@ The browser client talks to the Insights services through `/api/insights/*` endp
 
 Room-level permission for every one of these calls comes from `insights_features` at [`/room/create`](/docs/api/room/create#insights-features). A call for a feature the room did not enable is rejected, regardless of the participant's role.
 
-## In-Room Endpoints (`/api/aiAgent/*`)
+## In-Room Endpoints (`/api/insights/aiAgent/*`)
 
 The browser client controls the agent through these endpoints. They are authenticated with the participant's room JWT, not with the server API key. Requests and responses use **protobuf** (`application/x-protobuf`), not JSON.
 
@@ -469,13 +469,13 @@ The browser client controls the agent through these endpoints. They are authenti
 
 | Endpoint | Method | Request message | Who may call it | Purpose |
 | --- | --- | --- | --- | --- |
-| `/api/aiAgent/start` | POST | `AIAgentStartReq` | Room admin only | Starts the agent. Optionally overrides `system_prompt`. |
-| `/api/aiAgent/stop` | POST | `AIAgentStopReq` | Admin, current delegate, or pre-authorized participant | Stops the session. Optional `reason`, for example `host_stopped`. |
-| `/api/aiAgent/status` | GET or POST | `AIAgentStatusReq` | Any participant in the room | Returns `AIAgentStatusRes` with the current `AIAgentStateMsg`. |
-| `/api/aiAgent/pause` | POST | `AIAgentPauseReq` | Admin, delegate, or pre-authorized participant | Pauses the agent. |
-| `/api/aiAgent/resume` | POST | `AIAgentResumeReq` | Admin, delegate, or pre-authorized participant | Resumes a paused agent. |
-| `/api/aiAgent/sendContext` | POST | `AIAgentSendContextReq` | Admin, delegate, or pre-authorized participant | Injects external context, such as a timer event or LMS data. `source` can be `lms` or `timer`. |
-| `/api/aiAgent/redelegate` | POST | `AIAgentRedelegateReq` | Admin, delegate, or pre-authorized participant | Moves control to another participant. An empty `target_user_id` lets the server choose. |
+| `/api/insights/aiAgent/start` | POST | `AIAgentStartReq` | Room admin only | Starts the agent. Optionally overrides `system_prompt`. |
+| `/api/insights/aiAgent/stop` | POST | `AIAgentStopReq` | Admin, current delegate, or pre-authorized participant | Stops the session. Optional `reason`, for example `host_stopped`. |
+| `/api/insights/aiAgent/status` | GET or POST | `AIAgentStatusReq` | Any participant in the room | Returns `AIAgentStatusRes` with the current `AIAgentStateMsg`. |
+| `/api/insights/aiAgent/pause` | POST | `AIAgentPauseReq` | Admin, delegate, or pre-authorized participant | Pauses the agent. |
+| `/api/insights/aiAgent/resume` | POST | `AIAgentResumeReq` | Admin, delegate, or pre-authorized participant | Resumes a paused agent. |
+| `/api/insights/aiAgent/sendContext` | POST | `AIAgentSendContextReq` | Admin, delegate, or pre-authorized participant | Injects external context, such as a timer event or LMS data. `source` can be `lms` or `timer`. |
+| `/api/insights/aiAgent/redelegate` | POST | `AIAgentRedelegateReq` | Admin, delegate, or pre-authorized participant | Moves control to another participant. An empty `target_user_id` lets the server choose. |
 
 </div>
 
@@ -496,7 +496,7 @@ AIAgentSendContextReq {
 }
 ```
 
-Post the encoded bytes to `/api/aiAgent/sendContext` with the participant's room JWT in the `Authorization` header.
+Post the encoded bytes to `/api/insights/aiAgent/sendContext` with the participant's room JWT in the `Authorization` header.
 
 ## Related Pages
 

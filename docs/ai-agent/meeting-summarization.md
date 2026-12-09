@@ -30,6 +30,8 @@ Because the capture is a mix rather than per-speaker tracks, the summary reflect
 
 Both providers use the `meeting_summarizing` service entry in `config.yaml`, including its `pricing` table. See [Server & Provider Setup](/docs/ai-agent/configuration) and the [Google Gemini](/docs/ai-agent/providers/google) and [OpenAI & Self-Hosted](/docs/ai-agent/providers/openai) provider guides.
 
+Google also accepts `options.summarize_mode`: `batch` (default, durable `Batches.Create` job) or `standard` (direct `GenerateContent` call on the uploaded file).
+
 :::info Azure
 Native Azure Cognitive Services (`provider: "azure"`) does not implement `meeting_summarizing`. To keep summarization on Microsoft Azure, define an Azure OpenAI resource as a `providers.openai` account — see the [Microsoft Azure Provider Guide](/docs/ai-agent/providers/azure).
 :::

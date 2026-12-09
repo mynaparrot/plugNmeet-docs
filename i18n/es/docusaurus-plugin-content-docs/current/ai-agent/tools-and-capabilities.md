@@ -57,6 +57,8 @@ Cuando el agente dibuja, usa un motor de disposición que coloca las formas en e
 | Texto y contenido | `whiteboard_write_content` | Escribe títulos, etiquetas y párrafos. |
 | Trazo libre | `whiteboard_draw_freehand_svg` | Dibuja un trazo libre a partir de datos SVG, para bocetos y anotaciones con estilo manuscrito. |
 | Diagramas | `whiteboard_draw_diagram` | Renderiza un diagrama **Mermaid** (diagramas de flujo, de secuencia) en la pizarra. |
+| Gráficos de funciones | `whiteboard_draw_graph` | Dibuja un plano de coordenadas (ejes x/y, cuadrícula, marcas) y representa funciones o polilíneas a partir de coordenadas matemáticas, nunca píxeles. |
+| Gráficos de datos | `whiteboard_draw_chart` | Dibuja un gráfico categórico de barras, líneas o circular a partir de 2–12 entradas `{label, value}`; el cliente genera ejes, marcas y proporciones. |
 | Puntero láser | `whiteboard_laser_point` | Señala un elemento durante unos segundos para dirigir la atención sin modificar el dibujo. |
 | Cambio de página y de archivo | `whiteboard_manage_board` (`switch_page`, `switch_office_file`) | Cambia entre páginas y entre archivos de Office y PDF cargados en la pizarra. |
 | Zoom | `whiteboard_manage_board` (`zoom_to_elements`) | Hace zoom sobre un conjunto de elementos para que los participantes vean la zona relevante. |
@@ -115,7 +117,7 @@ El anfitrión puede exigir un mínimo de trabajo por sesión con `activity_rules
 
 | Cuota | Se cumple con | Capacidad requerida |
 | --- | --- | --- |
-| `min_whiteboard_drawings` | `whiteboard_draw_shapes`, `whiteboard_write_content`, `whiteboard_draw_freehand_svg`, `whiteboard_draw_diagram` | `allow_whiteboard_write` |
+| `min_whiteboard_drawings` | `whiteboard_draw_shapes`, `whiteboard_write_content`, `whiteboard_draw_freehand_svg`, `whiteboard_draw_diagram`, `whiteboard_draw_graph`, `whiteboard_draw_chart` | `allow_whiteboard_write` |
 | `min_quizzes` | `create_quiz`, `create_poll` (una encuesta activa a la vez) | `allow_polls` |
 | `min_notepad_entries` | `notepad_write` | `allow_notepad_write` |
 | `min_participant_exercises` | `whiteboard_manage_board` con `unlock_board`, o `set_workspace_lock` con `unlock` | `allow_whiteboard_write` o `allow_notepad_write` |

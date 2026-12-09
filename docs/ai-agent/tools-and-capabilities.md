@@ -57,6 +57,8 @@ When the agent draws, it uses a layout engine that places shapes in free space, 
 | Text & content | `whiteboard_write_content` | Writes headings, labels, and paragraphs. |
 | Freehand | `whiteboard_draw_freehand_svg` | Draws a freehand path from SVG data, for sketches and handwriting-style annotations. |
 | Diagrams | `whiteboard_draw_diagram` | Renders a **Mermaid** diagram (flowcharts, sequence diagrams) onto the board. |
+| Graphs | `whiteboard_draw_graph` | Draws a coordinate plane (x/y axes, grid, ticks) and plots functions or polylines from mathematical coordinates — never pixels. |
+| Charts | `whiteboard_draw_chart` | Draws a categorical bar, line, or pie chart from 2–12 `{label, value}` entries — the client owns axes, ticks, and proportions. |
 | Laser pointer | `whiteboard_laser_point` | Points at an element temporarily, to direct attention without changing the drawing. |
 | Page & file switching | `whiteboard_manage_board` (`switch_page`, `switch_office_file`) | Moves between pages, and between Office and PDF files that were uploaded to the whiteboard. |
 | Zoom | `whiteboard_manage_board` (`zoom_to_elements`) | Zooms to a set of elements so participants see the relevant area. |
@@ -115,7 +117,7 @@ A host can require a minimum amount of work per session with `activity_rules`. E
 
 | Quota | Satisfied by | Required capability |
 | --- | --- | --- |
-| `min_whiteboard_drawings` | `whiteboard_draw_shapes`, `whiteboard_write_content`, `whiteboard_draw_freehand_svg`, `whiteboard_draw_diagram` | `allow_whiteboard_write` |
+| `min_whiteboard_drawings` | `whiteboard_draw_shapes`, `whiteboard_write_content`, `whiteboard_draw_freehand_svg`, `whiteboard_draw_diagram`, `whiteboard_draw_graph`, `whiteboard_draw_chart` | `allow_whiteboard_write` |
 | `min_quizzes` | `create_quiz`, `create_poll` (one active poll at a time) | `allow_polls` |
 | `min_notepad_entries` | `notepad_write` | `allow_notepad_write` |
 | `min_participant_exercises` | `whiteboard_manage_board` with `unlock_board`, or `set_workspace_lock` with `unlock` | `allow_whiteboard_write` or `allow_notepad_write` |

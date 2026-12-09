@@ -465,7 +465,7 @@ El cliente de navegador se comunica con los servicios de Insights mediante los e
 
 El permiso a nivel de sala de todas estas llamadas proviene de `insights_features` en [`/room/create`](/docs/api/room/create#insights-features). Una llamada a una función que la sala no habilitó se rechaza, sea cual sea el rol del participante.
 
-## Endpoints dentro de la sala (`/api/aiAgent/*`)
+## Endpoints dentro de la sala (`/api/insights/aiAgent/*`)
 
 El cliente de navegador controla el agente a través de estos endpoints. La autenticación se realiza con el JWT de sala del participante, no con la clave de API del servidor. Las solicitudes y las respuestas usan **protobuf** (`application/x-protobuf`), no JSON.
 
@@ -473,13 +473,13 @@ El cliente de navegador controla el agente a través de estos endpoints. La aute
 
 | Endpoint | Método | Mensaje de solicitud | Quién puede llamarlo | Finalidad |
 | --- | --- | --- | --- | --- |
-| `/api/aiAgent/start` | POST | `AIAgentStartReq` | Solo el administrador de la sala | Inicia el agente. Opcionalmente sustituye `system_prompt`. |
-| `/api/aiAgent/stop` | POST | `AIAgentStopReq` | Administrador, delegado actual o participante preautorizado | Detiene la sesión. Admite un `reason` opcional, por ejemplo `host_stopped`. |
-| `/api/aiAgent/status` | GET o POST | `AIAgentStatusReq` | Cualquier participante de la sala | Devuelve `AIAgentStatusRes` con el `AIAgentStateMsg` actual. |
-| `/api/aiAgent/pause` | POST | `AIAgentPauseReq` | Administrador, delegado o participante preautorizado | Pausa el agente. |
-| `/api/aiAgent/resume` | POST | `AIAgentResumeReq` | Administrador, delegado o participante preautorizado | Reanuda un agente en pausa. |
-| `/api/aiAgent/sendContext` | POST | `AIAgentSendContextReq` | Administrador, delegado o participante preautorizado | Inyecta contexto externo, como un evento de temporizador o datos del LMS. `source` puede ser `lms` o `timer`. |
-| `/api/aiAgent/redelegate` | POST | `AIAgentRedelegateReq` | Administrador, delegado o participante preautorizado | Traslada el control a otro participante. Si `target_user_id` está vacío, el servidor elige. |
+| `/api/insights/aiAgent/start` | POST | `AIAgentStartReq` | Solo el administrador de la sala | Inicia el agente. Opcionalmente sustituye `system_prompt`. |
+| `/api/insights/aiAgent/stop` | POST | `AIAgentStopReq` | Administrador, delegado actual o participante preautorizado | Detiene la sesión. Admite un `reason` opcional, por ejemplo `host_stopped`. |
+| `/api/insights/aiAgent/status` | GET o POST | `AIAgentStatusReq` | Cualquier participante de la sala | Devuelve `AIAgentStatusRes` con el `AIAgentStateMsg` actual. |
+| `/api/insights/aiAgent/pause` | POST | `AIAgentPauseReq` | Administrador, delegado o participante preautorizado | Pausa el agente. |
+| `/api/insights/aiAgent/resume` | POST | `AIAgentResumeReq` | Administrador, delegado o participante preautorizado | Reanuda un agente en pausa. |
+| `/api/insights/aiAgent/sendContext` | POST | `AIAgentSendContextReq` | Administrador, delegado o participante preautorizado | Inyecta contexto externo, como un evento de temporizador o datos del LMS. `source` puede ser `lms` o `timer`. |
+| `/api/insights/aiAgent/redelegate` | POST | `AIAgentRedelegateReq` | Administrador, delegado o participante preautorizado | Traslada el control a otro participante. Si `target_user_id` está vacío, el servidor elige. |
 
 </div>
 
@@ -500,7 +500,7 @@ AIAgentSendContextReq {
 }
 ```
 
-Envíe los bytes codificados a `/api/aiAgent/sendContext` con el JWT de sala del participante en el encabezado `Authorization`.
+Envíe los bytes codificados a `/api/insights/aiAgent/sendContext` con el JWT de sala del participante en el encabezado `Authorization`.
 
 ## Páginas relacionadas
 
