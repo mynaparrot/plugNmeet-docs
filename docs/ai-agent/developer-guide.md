@@ -146,11 +146,15 @@ Avatar secrets follow the same lifecycle. `avatar.api_key`, `avatar.endpoint`, a
 | `CONTROLLED_USERS` | Automatic, for listed participants | Each allowed participant gets `<Name> (AI Session)` | Disabled room-wide | Assigned rosters, onboarding groups |
 | `OPEN_PER_USER` | Automatic, for any visitor | Each visitor gets an isolated session, up to `max_concurrent_sessions` | Disabled room-wide | 24/7 study rooms, product demo links |
 
-In the automatic modes, the main room works as a lobby. Participants who are not authorized wait in the main room.
+In the automatic modes, the main room works as a lobby, and the room admin stays there. In `CONTROLLED_USERS`, an unlisted non-admin is denied; in `OPEN_PER_USER`, a visitor may wait in the lobby while session capacity is full.
 
 ## Request Examples
 
 All examples post to `/auth/room/create`. They use the standard API authentication headers described in the [Create Room API](/docs/api/room/create). Only the relevant parts are shown; other metadata fields are optional.
+
+:::info Automatic Routing: The Admin Stays in the Main Room
+This behavior applies to the automatic modes, `CONTROLLED_USERS` and `OPEN_PER_USER`. At join time, the room admin stays in the parent (main) room even when their `user_id` is listed in `allowed_participant_ids`. Each eligible non-admin participant enters their own 1:1 child breakout session. In `CONTROLLED_USERS`, a non-admin who is not listed is denied. From the main room, an admin can join an active or assigned session as an **observer**, not as the assigned participant: public chat works, while the microphone, private chat, and AI chat are unavailable. Moderator agent controls stay available. `NORMAL_ROOM` is different: there, moderators create and assign breakout rooms manually, so no automatic routing happens.
+:::
 
 ### 1. `NORMAL_ROOM`: Teacher-Led Breakouts
 

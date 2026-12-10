@@ -71,7 +71,7 @@ This form gives you granular control over every aspect of the session.
 
 -   **General Settings**:
     -   **Room Title**: The name of your session (e.g., "Weekly Biology Seminar"). This is what students will see.
-    -   **Activity mode**: Appears right below the room title once the AI agent is enabled site-wide. Keep **Live Web Conference (Standard)** for a normal room that can also run the agent as a co-tutor, or choose **AI Autonomous Tutor (1-on-1 Study Room)** to run the activity as a private AI study room. See [section 5](#5-ai-agent--ai-tutor-activities-beta).
+    -   **Activity mode**: Appears right below the room title once the AI agent is enabled site-wide. Keep **Live Web Conference (Standard)** for a normal room that can also run the agent as a co-tutor, or choose **AI Autonomous Tutor (1-on-1 Study Room)** to run the activity as a private AI study room. See [section 5](#5-ai-agent--ai-tutor-activities).
     -   **Welcome Message**: A custom message that appears in the chat when users join. Great for posting an agenda or instructions.
     -   **Max Participants**: Limit the number of users who can join the session.
 
@@ -110,11 +110,18 @@ plugNmeet is packed with tools to foster interaction and collaboration.
 -   **AI-Powered Features**: If enabled on the server, you can access:
     -   **Live Transcription & Translation**: Get a real-time transcript of the conversation, which can be translated by users into their preferred language.
     -   **AI Meeting Summarization**: Automatically generate and download a summary of the meeting's key points.
-    -   **AI Agent / Tutor**: A voice agent can join a conference room as a co-tutor, or run the whole activity as a private 1-on-1 study room. See [section 5](#5-ai-agent--ai-tutor-activities-beta).
+    -   **AI Agent / Tutor**: A voice agent can join a conference room as a co-tutor, or run the whole activity as a private 1-on-1 study room. See [section 5](#5-ai-agent--ai-tutor-activities).
 
 ---
 
-## 5. AI Agent & AI Tutor Activities (beta)
+## 5. AI Agent & AI Tutor Activities
+
+:::warning Important for administrators
+-   **Teachers, admins and moderators always start in the parent room.** They land in the main conference room first, even when their user ID is on the assigned-student list. From there they can view the active sessions and join one, including their own assigned session.
+-   **Assigned students go straight to their own 1-on-1 tutoring session.** With a controlled session, a student who is not assigned is denied.
+-   **Each participant has a separate 1-on-1 AI session.** Participants join their own session directly, while admins can open any running session from the main room to observe and help.
+-   **An admin in the main room is an observer, not the assigned participant.** Microphone, private chat and AI chat are unavailable; public chat works. Moderator agent controls stay available.
+:::
 
 :::info AI Agent Availability (beta)
 The plugNmeet AI Agent is still in **beta** and has not been released for general availability. Everything in this section describes the beta Moodle plugin implementation and may change before general release. See the [AI Agent overview](/docs/ai-agent/overview) and the [Education guide](/docs/ai-agent/educator-guide).
@@ -232,7 +239,7 @@ This is one of the most powerful features for **Moodle virtual classrooms**. You
     -   Require students to **send at least one chat message**.
     -   Require students to **enable their webcam** at least once.
 
-For activities that run the AI agent, two extra criteria appear: **AI tutoring session completed** and **minimum AI score** (0–100). See [section 5](#5-ai-agent--ai-tutor-activities-beta).
+For activities that run the AI agent, two extra criteria appear: **AI tutoring session completed** and **minimum AI score** (0–100). See [section 5](#5-ai-agent--ai-tutor-activities).
 
 This system moves beyond passive viewing and encourages active, measurable engagement.
 

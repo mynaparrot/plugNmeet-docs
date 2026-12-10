@@ -71,7 +71,7 @@ Este formulario le otorga un control granular sobre cada aspecto de la sesión.
 
 -   **Configuración General**:
     -   **Título de la Sala**: El nombre de su sesión (por ejemplo, "Seminario Semanal de Biología"). Esto es lo que verán los estudiantes.
-    -   **Modo de actividad**: Aparece justo debajo del título de la sala en cuanto el agente de IA está habilitado en todo el sitio. Mantenga **Conferencia web en vivo (estándar)** para una sala normal que además puede incluir al agente como cotutor, o elija **Tutor autónomo de IA (sala de estudio 1 a 1)** para que la actividad funcione como una sala de estudio privada con IA. Consulte la [sección 5](#5-actividades-con-agente-de-ia-y-tutor-de-ia-beta).
+    -   **Modo de actividad**: Aparece justo debajo del título de la sala en cuanto el agente de IA está habilitado en todo el sitio. Mantenga **Conferencia web en vivo (estándar)** para una sala normal que además puede incluir al agente como cotutor, o elija **Tutor autónomo de IA (sala de estudio 1 a 1)** para que la actividad funcione como una sala de estudio privada con IA. Consulte la [sección 5](#5-actividades-con-agente-de-ia-y-tutor-de-ia).
     -   **Mensaje de Bienvenida**: Un mensaje personalizado que aparece en el chat cuando los usuarios se unen. Ideal para publicar una agenda o instrucciones.
     -   **Máximo de Participantes**: Limita el número de usuarios que pueden unirse a la sesión.
 
@@ -110,11 +110,18 @@ plugNmeet está repleto de herramientas para fomentar la interacción y la colab
 -   **Funciones Impulsadas por IA**: Si están habilitadas en el servidor, puede acceder a:
     -   **Transcripción y Traducción en Vivo**: Obtenga una transcripción en tiempo real de la conversación, que los usuarios pueden traducir a su idioma preferido.
     -   **Resumen de Reuniones con IA**: Genere y descargue automáticamente un resumen de los puntos clave de la reunión.
-    -   **Agente de IA / tutor**: Un agente de voz puede unirse a una sala de conferencias como cotutor o convertir toda la actividad en una sala de estudio privada 1 a 1. Consulte la [sección 5](#5-actividades-con-agente-de-ia-y-tutor-de-ia-beta).
+    -   **Agente de IA / tutor**: Un agente de voz puede unirse a una sala de conferencias como cotutor o convertir toda la actividad en una sala de estudio privada 1 a 1. Consulte la [sección 5](#5-actividades-con-agente-de-ia-y-tutor-de-ia).
 
 ---
 
-## 5. Actividades con agente de IA y tutor de IA (beta)
+## 5. Actividades con agente de IA y tutor de IA
+
+:::warning Importante para administradores
+-   **Profesores, administradores y moderadores siempre empiezan en la sala principal.** Entran primero en la sala principal de la conferencia, incluso cuando su ID de usuario figura en la lista de estudiantes asignados. Desde allí pueden ver las sesiones activas y unirse a una de ellas, incluida su propia sesión asignada.
+-   **Los estudiantes asignados pasan directamente a su propia sesión de tutoría 1 a 1.** En una sesión controlada, el estudiante que no está asignado queda rechazado.
+-   **Cada participante tiene su propia sesión individual con el agente de IA.** Los participantes entran directamente en ella; los administradores pueden abrir cualquier sesión activa desde la sala principal para observar y ayudar.
+-   **Un administrador en la sala principal es observador, no el participante asignado.** El micrófono, el chat privado y el chat con IA no están disponibles; el chat público sí. Los controles de agente de moderador siguen disponibles.
+:::
 
 :::info Disponibilidad del agente de IA (beta)
 El agente de IA de plugNmeet sigue en **beta** y aún no se ha publicado para disponibilidad general. Todo lo que se describe en esta sección corresponde a la implementación beta del plugin de Moodle y puede cambiar antes del lanzamiento general. Consulte la [descripción general del agente de IA](/docs/ai-agent/overview) y la [guía para educadores](/docs/ai-agent/educator-guide).
@@ -232,7 +239,7 @@ Esta es una de las características más potentes para las **aulas virtuales de 
     -   Requerir que los estudiantes **envíen al menos un mensaje de chat**.
     -   Requerir que los estudiantes **activen su cámara web** al menos una vez.
 
-En las actividades que utilizan el agente de IA aparecen dos criterios adicionales: **Sesión de tutoría con IA completada** y **Puntuación mínima de IA** (0–100). Consulte la [sección 5](#5-actividades-con-agente-de-ia-y-tutor-de-ia-beta).
+En las actividades que utilizan el agente de IA aparecen dos criterios adicionales: **Sesión de tutoría con IA completada** y **Puntuación mínima de IA** (0–100). Consulte la [sección 5](#5-actividades-con-agente-de-ia-y-tutor-de-ia).
 
 Este sistema va más allá de la visualización pasiva y fomenta un compromiso activo y medible.
 

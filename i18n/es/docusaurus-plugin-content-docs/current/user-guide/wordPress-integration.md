@@ -89,7 +89,7 @@ Este formulario le da un control granular sobre cada aspecto de la sesión.
 Cuando el Agente de IA está habilitado en todo el sitio, el encabezado de la página muestra un selector **Modo de sala** (Room mode) sobre las pestañas:
 
 -   **Conferencia web en vivo** (Live Web Conference): una sala multiusuario normal. El agente de IA puede participar en ella en cuanto habilite **Ejecutar el agente de IA en esta sala** (Run AI agent in this room) en **Insights e IA** (Insights).
--   **Agente de IA autónomo (1 a 1)** corresponde a **Autonomous AI Agent (1-on-1)** en la interfaz: la sala solo aloja sesiones del agente de IA. Cada participante tiene su propia sesión y varias pueden ejecutarse a la vez hasta el límite de sesiones simultáneas de la sala. Véase la [Sección 4](#4-salas-con-agente-de-ia-beta).
+-   **Agente de IA autónomo (1 a 1)** corresponde a **Autonomous AI Agent (1-on-1)** en la interfaz: la sala solo aloja sesiones del agente de IA. Cada participante tiene su propia sesión y varias pueden ejecutarse a la vez hasta el límite de sesiones simultáneas de la sala. Véase la [Sección 4](#4-salas-con-agente-de-ia).
 
 #### Básico
 Esta pestaña cubre la información esencial para su sala.
@@ -116,7 +116,7 @@ Esta pestaña ofrece una amplia gama de ajustes para controlar funcionalidades e
 - **Cifrado de Extremo a Extremo:** Habilite E2EE para una máxima seguridad.
 
 #### Insights e IA
-Esta pestaña contiene dos tarjetas. **Herramientas para reuniones de Insights e IA** (Insights & AI meeting tools) habilita la transcripción, la traducción del chat y los resúmenes de reuniones. **Agente de IA y sesión autónoma 1 a 1** (AI Agent & 1-on-1 autonomous session; beta, visible cuando el Agente de IA está habilitado en todo el sitio) contiene las instrucciones del agente, las salvaguardas, las herramientas del espacio de trabajo y los límites; véase la [Sección 4](#4-salas-con-agente-de-ia-beta).
+Esta pestaña contiene dos tarjetas. **Herramientas para reuniones de Insights e IA** (Insights & AI meeting tools) habilita la transcripción, la traducción del chat y los resúmenes de reuniones. **Agente de IA y sesión autónoma 1 a 1** (AI Agent & 1-on-1 autonomous session; beta, visible cuando el Agente de IA está habilitado en todo el sitio) contiene las instrucciones del agente, las salvaguardas, las herramientas del espacio de trabajo y los límites; véase la [Sección 4](#4-salas-con-agente-de-ia).
 
 #### Ajustes de bloqueo predeterminados
 Configure el estado inicial de "bloqueo" para varias funciones cuando un participante se une. Por ejemplo, puede iniciar la reunión con los micrófonos, webcams o la pizarra bloqueados para mantener el orden. Los moderadores pueden desbloquear estas funciones durante la reunión.
@@ -175,7 +175,14 @@ Ahora, todos sus enlaces directos a las salas se abrirán en un diseño limpio y
 
 ---
 
-## 4. Salas con agente de IA (beta)
+## 4. Salas con agente de IA
+
+:::warning Importante para administradores
+-   **Administradores y moderadores siempre empiezan en la sala principal.** Entran primero en la sala principal, incluso cuando su ID de usuario figura en la lista de **Participantes autorizados** (Allowed participants). Desde allí pueden ver las sesiones activas y unirse a una de ellas, incluida su propia sesión asignada.
+-   **Los usuarios autorizados que no son administradores pasan directamente a su propia sesión 1 a 1.** En el modo controlado, un usuario autenticado que no está en la lista queda rechazado.
+-   **Cada participante tiene su propia sesión individual con el agente de IA.** Los participantes entran directamente en ella; los administradores pueden abrir cualquier sesión activa desde la sala principal para observar y ayudar.
+-   **Un administrador en la sala principal es observador, no el participante asignado.** El micrófono, el chat privado y el chat con IA no están disponibles; el chat público sí. Los controles de agente de moderador siguen disponibles.
+:::
 
 :::info Disponibilidad del Agente de IA (beta)
 El Agente de IA de plugNmeet sigue en fase beta y aún no está disponible de forma general. La integración con WordPress descrita en esta sección documenta la implementación beta y puede cambiar antes de su lanzamiento general. Consulte la [descripción general del Agente de IA](/docs/ai-agent/overview) y la [guía para desarrolladores y de la API](/docs/ai-agent/developer-guide).
@@ -234,7 +241,7 @@ Las salas de agente usan el mismo shortcode o enlace directo que cualquier otra 
 Lo que necesita el visitante depende del modo de la sesión:
 
 -   **Sesión abierta para cada usuario** (Open session for each user): cualquier visitante se une de inmediato, dentro del límite de sesiones simultáneas.
--   **Sesión controlada para usuarios seleccionados** (Controlled session for selected users): el visitante debe haber iniciado sesión y estar en la lista **Participantes permitidos** (Allowed participants). Los invitados ven un aviso que les pide iniciar sesión y los usuarios autenticados que no están en la lista son rechazados. Los moderadores quedan exentos de la lista de participantes permitidos.
+-   **Sesión controlada para usuarios seleccionados** (Controlled session for selected users): el visitante debe haber iniciado sesión y estar en la lista **Participantes permitidos** (Allowed participants). Los invitados ven un aviso que les pide iniciar sesión y los usuarios autenticados que no están en la lista son rechazados. Los moderadores nunca se rechazan: entran en la sala principal, tal como se describe en la nota anterior.
 
 Los usuarios autenticados quedan vinculados a su cuenta de WordPress, de modo que el informe de la sesión se asocia a un usuario real. Las contraseñas de la sala siguen aplicándose por rol, y la tabla de grabaciones no se muestra en las páginas de salas de agente porque una sesión 1 a 1 no tiene grabación que mostrar.
 
@@ -272,7 +279,7 @@ La página de **Artefactos** contiene todos los demás archivos y datos generado
 - **Informes de Análisis:** Descargue análisis completos post-reunión en formato Excel, detallando la participación de los asistentes, tiempo de habla, calidad de la conexión y más.
 - **Resúmenes Generados por IA:** Acceda y descargue resúmenes de reuniones creados por la IA.
 - **Archivos de Transcripción:** Descargue transcripciones de voz a texto del audio de la reunión.
-- **Informes de Sesión de IA (beta)** (AI Session Reports): abra el artefacto de una sesión de agente 1 a 1 para ver su informe —puntuaciones, resumen narrativo, evaluación del cuestionario, registro de progreso, actividad en el espacio de trabajo, uso de tokens y uso del avatar— y expórtelo con **Descargar Excel** (Download Excel). Véase la [Sección 4](#4-salas-con-agente-de-ia-beta).
+- **Informes de Sesión de IA (beta)** (AI Session Reports): abra el artefacto de una sesión de agente 1 a 1 para ver su informe —puntuaciones, resumen narrativo, evaluación del cuestionario, registro de progreso, actividad en el espacio de trabajo, uso de tokens y uso del avatar— y expórtelo con **Descargar Excel** (Download Excel). Véase la [Sección 4](#4-salas-con-agente-de-ia).
 
 ![Detalles del artefacto](/img/wordpress/8.png)
 

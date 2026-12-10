@@ -155,7 +155,14 @@ You have two menu item types under **Plug N Meet**:
 
 ---
 
-## 4. AI Agent Rooms (beta)
+## 4. AI Agent Rooms
+
+:::warning Important for administrators
+-   **Admins and moderators always start in the parent room.** They land in the main room first, even when their user ID is on the **Allowed participants** list. From there they can view the active sessions and join one, including their own assigned session.
+-   **Allowed non-admin users go straight to their own 1-on-1 agent session.** In controlled mode, a logged-in user who is not on the list is denied.
+-   **Each participant has a separate 1-on-1 AI session.** Participants join their own session directly, while admins can open any running session from the main room to observe and help.
+-   **An admin in the main room is an observer, not the assigned participant.** Microphone, private chat and AI chat are unavailable; public chat works. Moderator agent controls stay available.
+:::
 
 :::info AI Agent Availability (beta)
 The plugNmeet AI Agent (a 1-on-1 voice and whiteboard assistant) is still in **beta** and has not been released for general availability. The Joomla integration details in this section describe the beta implementation and may change before general release. In beta it is configured per room with a **Room mode** setting. See the [AI Agent overview](/docs/ai-agent/overview) and the [Developer & API Guide](/docs/ai-agent/developer-guide).
@@ -176,7 +183,7 @@ The agent runs on your plugNmeet server, so the server must have the AI Agent se
 A room edit form starts with a **Room mode** selector:
 
 - **Web Conference** — a normal multi-user room. Enable **Run AI agent in this room** to let the agent take part as an additional participant. No per-user autonomous session is created; the agent runs in session mode `0`.
-- **Autonomous AI Agent → Controlled session for selected users** (mode `1`) — the room only hosts agent sessions. Each selected registered user gets a private session that starts automatically. Pick up to 32 users in **Allowed participants**; guests are asked to log in and logged-in users outside the list are rejected. Users granted **Join as admin** permission for the room are not filtered.
+- **Autonomous AI Agent → Controlled session for selected users** (mode `1`) — the room only hosts agent sessions. Each selected registered user gets a private session that starts automatically. Pick up to 32 users in **Allowed participants**; guests are asked to log in and logged-in users outside the list are rejected. Users granted **Join as admin** permission for the room are not filtered: they enter the main room instead, as the note above describes.
 - **Autonomous AI Agent → Open session for each user** (mode `2`) — every visitor, guests included, gets a private session that starts automatically. The room's **Maximum concurrent sessions** is still capped by the global limit.
 
 ### Login and user identity
@@ -227,10 +234,10 @@ An AI Agent room uses the same entry flow as any other room: the visitor opens t
 
 What a visitor needs depends on the room's **Room mode**:
 
-- **Controlled session for selected users** — the login and allow-list requirements are described in [section 4](#4-ai-agent-rooms-beta).
+- **Controlled session for selected users** — the login and allow-list requirements are described in [section 4](#4-ai-agent-rooms).
 - **Open session for each user** — every visitor, guests included, gets a private session as soon as they join, within the concurrent session limits.
 
-Each participant gets their own isolated agent session, tied to their Joomla account when they are logged in.
+Each allowed participant gets their own isolated agent session, tied to their Joomla account when they are logged in. Admins and moderators stay in the main room as observers and can join a session from there.
 
 ---
 

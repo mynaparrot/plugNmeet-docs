@@ -90,7 +90,7 @@ This form gives you granular control over every aspect of the session.
 When the AI Agent is enabled site-wide, the page header shows a **Room mode** switch above the tabs:
 
 -   **Live Web Conference:** A normal multi-user room. An AI agent can take part in it once you enable **Run AI agent in this room** under **Insights**.
--   **Autonomous AI Agent (1-on-1):** The room hosts only AI agent sessions. Each participant gets their own session, and several can run at the same time up to the room's concurrent session limit. See [Section 4](#4-ai-agent-rooms-beta).
+-   **Autonomous AI Agent (1-on-1):** The room hosts only AI agent sessions. Each participant gets their own session, and several can run at the same time up to the room's concurrent session limit. See [Section 4](#4-ai-agent-rooms).
 
 #### Basic
 This tab covers the essential information for your room.
@@ -117,7 +117,7 @@ This tab provides a wide range of settings to control specific functionalities w
 - **End-to-End Encryption:** Enable E2EE for maximum security.
 
 #### Insights AI
-This tab holds two cards. **Insights & AI meeting tools** enables transcription, chat translation and meeting summaries. **AI Agent & 1-on-1 autonomous session** (beta, visible when the AI Agent is enabled site-wide) holds the agent instructions, guardrails, workspace tools and limits — see [Section 4](#4-ai-agent-rooms-beta).
+This tab holds two cards. **Insights & AI meeting tools** enables transcription, chat translation and meeting summaries. **AI Agent & 1-on-1 autonomous session** (beta, visible when the AI Agent is enabled site-wide) holds the agent instructions, guardrails, workspace tools and limits — see [Section 4](#4-ai-agent-rooms).
 
 #### Default Lock Settings
 Configure the initial "locked" state for various features when a participant joins. For example, you can start the meeting with microphones, webcams, or the whiteboard locked to maintain order. Moderators can unlock these features during the meeting.
@@ -176,7 +176,14 @@ Now, all your direct room links will open in a clean, professional layout using 
 
 ---
 
-## 4. AI Agent Rooms (beta)
+## 4. AI Agent Rooms
+
+:::warning Important for administrators
+-   **Admins and moderators always start in the parent room.** They land in the main room first, even when their user ID is on the **Allowed participants** list. From there they can view the active sessions and join one, including their own assigned session.
+-   **Allowed non-admin users go straight to their own 1-on-1 agent session.** In controlled mode, a logged-in user who is not on the list is denied.
+-   **Each participant has a separate 1-on-1 AI session.** Participants join their own session directly, while admins can open any running session from the main room to observe and help.
+-   **An admin in the main room is an observer, not the assigned participant.** Microphone, private chat and AI chat are unavailable; public chat works. Moderator agent controls stay available.
+:::
 
 :::info AI Agent Availability (beta)
 The plugNmeet AI Agent is still in beta and has not been released for general availability. The WordPress integration described in this section documents the beta implementation and may change before general release. See the [AI Agent overview](/docs/ai-agent/overview) and the [Developer & API Guide](/docs/ai-agent/developer-guide).
@@ -235,7 +242,7 @@ Agent rooms use the same shortcode or direct link as any other room. The page sh
 What a visitor needs depends on the session mode:
 
 -   **Open session for each user** — every visitor joins immediately, within the concurrent session limit.
--   **Controlled session for selected users** — the visitor must be logged in and on the **Allowed participants** list. Guests see a notice asking them to log in, and logged-in users outside the list are rejected. Users whose WordPress role joins them as a moderator bypass the list.
+-   **Controlled session for selected users** — the visitor must be logged in and on the **Allowed participants** list. Guests see a notice asking them to log in, and logged-in users outside the list are rejected. A user whose WordPress role makes them a moderator is never rejected: they enter the main room instead, as the note above describes.
 
 Logged-in users are tied to their WordPress account, so the session report is attached to a real user. Room passwords still apply per role, and the recordings table is not shown on agent room pages because a 1-on-1 session has no recording to display.
 
@@ -273,7 +280,7 @@ The **Artifacts** page contains all other files and data generated during the se
 - **Analytics Reports:** Download comprehensive post-meeting analytics in Excel format, detailing participant engagement, talk time, connection quality, and more.
 - **AI-Generated Summaries:** Access and download meeting summaries created by the AI.
 - **Transcription Files:** Download speech-to-text transcripts of the meeting audio.
-- **AI Session Reports (beta):** Open a 1-on-1 agent session artifact to see its report — scores, narrative summary, quiz evaluation, progress log, workspace activity, token usage and avatar usage — and export it with **Download Excel**. See [Section 4](#4-ai-agent-rooms-beta).
+- **AI Session Reports (beta):** Open a 1-on-1 agent session artifact to see its report — scores, narrative summary, quiz evaluation, progress log, workspace activity, token usage and avatar usage — and export it with **Download Excel**. See [Section 4](#4-ai-agent-rooms).
 
 ![Artifact details](/img/wordpress/8.png)
 

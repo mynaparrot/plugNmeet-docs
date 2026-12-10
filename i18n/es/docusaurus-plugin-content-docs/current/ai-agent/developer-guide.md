@@ -146,11 +146,15 @@ Los secretos del avatar siguen el mismo ciclo de vida. `avatar.api_key`, `avatar
 | `CONTROLLED_USERS` | Automático, para los participantes indicados | Cada participante autorizado recibe `<Name> (AI Session)` | Desactivadas en toda la sala | Listas de alumnos asignados, grupos de incorporación |
 | `OPEN_PER_USER` | Automático, para cualquier visitante | Cada visitante recibe una sesión aislada, hasta `max_concurrent_sessions` | Desactivadas en toda la sala | Salas de estudio 24/7, enlaces de demostración de producto |
 
-En los modos automáticos, la sala principal funciona como sala de espera. Los participantes que no están autorizados permanecen en ella.
+En los modos automáticos, la sala principal funciona como sala de espera y el administrador de la sala permanece en ella. En `CONTROLLED_USERS`, un participante que no sea administrador y no esté en la lista no puede entrar; en `OPEN_PER_USER`, un visitante puede esperar en la sala de espera si la capacidad de sesiones está completa.
 
 ## Ejemplos de solicitudes
 
 Todos los ejemplos se envían a `/auth/room/create`. Utilizan los encabezados de autenticación estándar de la API que se describen en la [API para crear una sala](/docs/api/room/create). Solo se muestran las partes relevantes; el resto de campos de metadatos son opcionales.
+
+:::info Enrutamiento automático: el administrador permanece en la sala principal
+Este comportamiento corresponde a los modos automáticos, `CONTROLLED_USERS` y `OPEN_PER_USER`. Al unirse, el administrador de la sala permanece en la sala principal (padre), incluso si su `user_id` figura en `allowed_participant_ids`. Cada participante autorizado que no sea administrador entra en su propia sesión individual (1 a 1) en una sala de grupo secundaria. En `CONTROLLED_USERS`, un participante que no sea administrador y no esté en la lista no puede entrar. Desde la sala principal, el administrador puede unirse a una sesión activa o asignada como **observador**, no como el participante asignado: el chat público sí funciona, mientras que el micrófono, el chat privado y el chat con IA no están disponibles. Los controles de agente de moderador siguen disponibles. `NORMAL_ROOM` es distinto: en ese modo, los moderadores crean y asignan las salas de grupo manualmente, así que no hay enrutamiento automático.
+:::
 
 ### 1. `NORMAL_ROOM`: sesiones de grupo dirigidas por el docente
 

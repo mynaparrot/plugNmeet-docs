@@ -155,7 +155,14 @@ Dispone de dos tipos de menú en **Plug N Meet**:
 
 ---
 
-## 4. Salas con agente de IA (beta)
+## 4. Salas con agente de IA
+
+:::warning Importante para administradores
+-   **Administradores y moderadores siempre empiezan en la sala principal.** Entran primero en la sala principal, incluso cuando su ID de usuario figura en la lista de **Participantes autorizados** (Allowed participants). Desde allí pueden ver las sesiones activas y unirse a una de ellas, incluida su propia sesión asignada.
+-   **Los usuarios autorizados que no son administradores pasan directamente a su propia sesión 1 a 1.** En el modo controlado, un usuario autenticado que no está en la lista queda rechazado.
+-   **Cada participante tiene su propia sesión individual con el agente de IA.** Los participantes entran directamente en ella; los administradores pueden abrir cualquier sesión activa desde la sala principal para observar y ayudar.
+-   **Un administrador en la sala principal es observador, no el participante asignado.** El micrófono, el chat privado y el chat con IA no están disponibles; el chat público sí. Los controles de agente de moderador siguen disponibles.
+:::
 
 :::info Disponibilidad del agente de IA (beta)
 El Agente de IA de plugNmeet (un asistente de voz y pizarra 1 a 1) sigue en **beta** y aún no está disponible de forma general. Los detalles de la integración con Joomla descritos en esta sección corresponden a la implementación beta y pueden cambiar antes del lanzamiento general. En la beta se configura por sala con el ajuste **Modo de sala** (Room mode). Consulte la [descripción general del Agente de IA](/docs/ai-agent/overview) y la [guía para desarrolladores y de la API](/docs/ai-agent/developer-guide).
@@ -176,7 +183,7 @@ El agente se ejecuta en su servidor plugNmeet, por lo que el servidor debe tener
 El formulario de edición de sala comienza con un selector **Modo de sala** (Room mode):
 
 - **Conferencia web** — una sala multiusuario normal. Active **Ejecutar el agente de IA en esta sala** para que el agente participe como un participante adicional. No se crea ninguna sesión autónoma por usuario; el agente se ejecuta en el modo de sesión `0`.
-- **Agente de IA autónomo → Sesión controlada para usuarios seleccionados** (modo `1`) — la sala solo aloja sesiones del agente. Cada usuario registrado seleccionado recibe una sesión privada que se inicia de forma automática. Elija hasta 32 usuarios en **Participantes permitidos**; se pide a los invitados que inicien sesión y se rechaza a los usuarios con sesión iniciada que no estén en la lista. Los usuarios con permiso **Entrar como administrador** para la sala no se filtran.
+- **Agente de IA autónomo → Sesión controlada para usuarios seleccionados** (modo `1`) — la sala solo aloja sesiones del agente. Cada usuario registrado seleccionado recibe una sesión privada que se inicia de forma automática. Elija hasta 32 usuarios en **Participantes permitidos**; se pide a los invitados que inicien sesión y se rechaza a los usuarios con sesión iniciada que no estén en la lista. Los usuarios con permiso **Entrar como administrador** para la sala no se filtran: entran en la sala principal, tal como se describe en la nota anterior.
 - **Agente de IA autónomo → Sesión abierta para cada usuario** (modo `2`) — todos los visitantes, incluidos los invitados, reciben una sesión privada que se inicia de forma automática. El **Máximo de sesiones simultáneas** de la sala sigue limitado por el máximo global.
 
 ### Inicio de sesión e identidad del usuario
@@ -227,10 +234,10 @@ Entrar en una sala de agente de IA funciona igual que en cualquier otra sala: el
 
 Lo que necesita un visitante depende del **Modo de sala** seleccionado:
 
-- **Sesión controlada para usuarios seleccionados**: los requisitos de inicio de sesión y de lista de participantes autorizados se describen en la [sección 4](#4-salas-con-agente-de-ia-beta).
+- **Sesión controlada para usuarios seleccionados**: los requisitos de inicio de sesión y de lista de participantes autorizados se describen en la [sección 4](#4-salas-con-agente-de-ia).
 - **Sesión abierta para cada usuario**: todos los visitantes, incluidos los invitados, reciben una sesión privada en cuanto entran, dentro de los límites de sesiones simultáneas.
 
-Cada participante obtiene su propia sesión de agente aislada, vinculada a su cuenta de Joomla cuando ha iniciado sesión.
+Cada participante autorizado obtiene su propia sesión de agente aislada, vinculada a su cuenta de Joomla cuando ha iniciado sesión. Los administradores y moderadores permanecen en la sala principal como observadores y pueden unirse a una sesión desde allí.
 
 ---
 
