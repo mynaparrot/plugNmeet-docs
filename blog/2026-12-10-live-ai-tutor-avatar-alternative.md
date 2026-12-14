@@ -42,6 +42,16 @@ This mode is different from private tutoring: the AI agent is in the live confer
 
 Both modes are described in the [AI Agent overview](/docs/ai-agent/overview), and the step-by-step setup is in [Get your AI tutor room live in under an hour](/blog/launch-ai-tutor-room-in-under-an-hour).
 
+<figure>
+  <img src="/img/ai-agent/ai_avatar_whiteboard01.png" alt="AI tutor's shared notepad with lesson notes and no poll open" />
+  <figcaption>Shared notes: the tutor's lesson summary stays visible as the student works.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/ai-agent/ai_avatar_poll_whiteboard02.png" alt="AI tutor presents a poll alongside whiteboard material" />
+  <figcaption>Quick check: the student answers a poll while the tutor's whiteboard remains in view.</figcaption>
+</figure>
+
 ## It teaches from your material
 
 A tutor that invents answers is worse than no tutor. plugNmeet answers from the sources you attach, and every session stays on the topic you set.

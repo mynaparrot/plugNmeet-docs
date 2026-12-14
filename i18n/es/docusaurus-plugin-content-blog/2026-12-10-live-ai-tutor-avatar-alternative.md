@@ -42,6 +42,16 @@ Este modo es distinto de la tutoría privada: el agente de IA está en la misma 
 
 Ambos modos se describen en la [descripción general del Agente de IA](/docs/ai-agent/overview) y la configuración paso a paso está en [Ponga su sala de tutor con IA en marcha en menos de una hora](/blog/launch-ai-tutor-room-in-under-an-hour).
 
+<figure>
+  <img src="/img/ai-agent/ai_avatar_whiteboard01.png" alt="Bloc compartido del tutor de IA con notas de la clase y sin una encuesta abierta" />
+  <figcaption>Notas compartidas: el resumen del tutor permanece visible mientras el estudiante trabaja.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/ai-agent/ai_avatar_poll_whiteboard02.png" alt="El tutor de IA presenta una encuesta junto al material de la pizarra" />
+  <figcaption>Comprobación rápida: el estudiante responde una encuesta mientras la pizarra del tutor sigue a la vista.</figcaption>
+</figure>
+
 ## Enseña con su propio material
 
 Un tutor que inventa respuestas es peor que no tener tutor. plugNmeet responde a partir de las fuentes que usted adjunta y cada sesión se mantiene en el tema que usted define.
