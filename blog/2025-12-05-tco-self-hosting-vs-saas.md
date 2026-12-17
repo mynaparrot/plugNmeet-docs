@@ -77,6 +77,6 @@ Self-hosting with a platform like plugNmeet requires a small upfront investment 
 ---
 **Ready to take control of your video conferencing budget?**
 
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **Read our [Scalable Deployment Guide](/docs/developer-guide/scalable-setup)**
 *   **Check out our [Live Demo](https://demo.plugnmeet.com/landing.html)**

@@ -96,4 +96,4 @@ plugNmeet es gratuito, de código abierto y usado en clases, talleres y webinars
 
 *   **Pruebe la [demo en vivo](https://demo.plugnmeet.com/landing.html): abra la pizarra, prepare una prueba, pruebe salas de grupo**
 *   **Añádalo a Moodle en minutos: [documentación de Moodle](/docs/user-guide/moodle-integration)**
-*   **Apoye el [proyecto en GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Apoye el [proyecto en GitHub](https://github.com/mynaparrot/plugNmeet)**

@@ -89,5 +89,5 @@ Once you've mastered the art of the webinar, you can apply these same principles
 **Ready to build your perfect webinar platform?**
 
 *   **Try our [Live Demo](https://demo.plugnmeet.com/landing.html) to see the features in action**
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **Read our [API Documentation](/docs/api/intro) to start building**

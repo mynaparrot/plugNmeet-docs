@@ -60,4 +60,4 @@ By building on the powerful, secure foundation of the modern web browser, we can
 
 *   **Try our [Live Demo](https://demo.plugnmeet.com/landing.html) right now in your browser**
 *   **Read our complete [Security Overview](/docs/security-overview)**
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

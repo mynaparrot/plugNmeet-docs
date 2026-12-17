@@ -90,4 +90,4 @@ When you choose plugNmeet, you're not just getting an application. You're gettin
 *   **Review our [Security and Privacy Overview](/docs/security-overview)**
 *   **Dive deep into our [E2EE Key Models](/blog/e2ee-key-models-guide)**
 *   **Read our [Scalable Deployment Guide](/docs/developer-guide/scalable-setup)**
-*   **Explore the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

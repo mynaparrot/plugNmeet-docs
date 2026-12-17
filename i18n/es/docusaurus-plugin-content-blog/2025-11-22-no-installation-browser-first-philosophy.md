@@ -60,4 +60,4 @@ Al construir sobre la base potente y segura del navegador web moderno, podemos o
 
 *   **Prueba nuestra [Demo en Vivo](https://demo.plugnmeet.com/landing.html) ahora mismo en tu navegador**
 *   **Lee nuestro completo [Resumen de Seguridad](/docs/security-overview)**
-*   **Explora nuestro [Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explora nuestro [Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet)**

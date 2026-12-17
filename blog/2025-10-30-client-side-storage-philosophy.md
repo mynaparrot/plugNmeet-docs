@@ -59,4 +59,4 @@ It's a simple principle that leads to a more private, more secure, and more resp
 **Want to learn more about our security model?**
 
 *   **Read our complete [Security Overview](/docs/security-overview)**
-*   **Explore the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

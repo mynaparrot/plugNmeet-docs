@@ -100,6 +100,6 @@ We can't wait for you to experience the new Plug-N-Meet.
 
 **Ready to upgrade?**
 
-*   **[Explore the Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **[Explore the Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **[Review the updated API Documentation](/docs/api/get-client-files)**
 *   **[Check out the Live Demo to see the new UI in action](https://demo.plugnmeet.com/landing.html)**

@@ -65,5 +65,5 @@ It’s one more way we’re working to build a future where technology connects 
 **Ready to break down your own language barriers?**
 
 *   **Try the Live Captions and Translation in our [Live Demo](https://demo.plugnmeet.com/landing.html)**
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **Read our [Introduction](/docs/intro) to see what else is possible**

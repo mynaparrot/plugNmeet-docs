@@ -145,7 +145,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/mynaparrot/plugNmeet-server',
+          href: 'https://github.com/mynaparrot/plugNmeet',
           label: 'GitHub',
           position: 'right',
         },
@@ -180,7 +180,7 @@ const config: Config = {
           items: [
             {
               label: 'Forum',
-              href: 'https://github.com/mynaparrot/plugNmeet-server/discussions',
+              href: 'https://github.com/mynaparrot/plugNmeet/discussions',
             },
             {
               label: 'Discord chat',
@@ -193,7 +193,7 @@ const config: Config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/mynaparrot/plugNmeet-server',
+              href: 'https://github.com/mynaparrot/plugNmeet',
             },
             {
               label: 'Blog',

@@ -35,7 +35,7 @@ mkdir plugnmeet-dev
 cd plugnmeet-dev
 
 # Clonar el repositorio del servidor principal
-git clone https://github.com/mynaparrot/plugNmeet-server server
+git clone https://github.com/mynaparrot/plugNmeet server
 
 # Clonar el repositorio del cliente front-end
 git clone https://github.com/mynaparrot/plugNmeet-client client
@@ -48,7 +48,7 @@ git clone https://github.com/mynaparrot/plugNmeet-recorder recorder
 
 ## Paso 2: Configurar y ejecutar el servidor backend
 
-El repositorio `plugNmeet-server` contiene un archivo `docker-compose.yaml` que orquesta todos los servicios de backend necesarios.
+El repositorio `plugNmeet` contiene un archivo `docker-compose.yaml` que orquesta todos los servicios de backend necesarios.
 
 ```sh
 # Navegar al directorio del servidor

@@ -447,7 +447,7 @@ export default function HomepageFeatures(): JSX.Element {
               </Link>
               <a
                 className="pnm-btn pnm-btn--outline pnm-btn--lg"
-                href="https://github.com/mynaparrot/plugNmeet-server"
+                href="https://github.com/mynaparrot/plugNmeet"
                 target="_blank"
                 rel="noopener noreferrer"
               >

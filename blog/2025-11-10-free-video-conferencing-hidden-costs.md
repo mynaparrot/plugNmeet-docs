@@ -58,6 +58,6 @@ Don't settle for a "free" service that treats you like the product. Choose a pla
 ---
 **Ready to experience true freedom?**
 
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **Try our [Live Demo](https://demo.plugnmeet.com/landing.html) to see all the features, for free**
 *   **Read our [Installation Guide](/docs/intro) to start building your own platform**

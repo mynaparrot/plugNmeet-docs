@@ -71,5 +71,5 @@ Las mejores herramientas son las que se quitan de en medio y dejan que tu conten
 **¿Listo para mejorar tus presentaciones?**
 
 *   **Prueba nuestra [Demostración en Vivo](https://demo.plugnmeet.com/landing.html) y compruébalo tú mismo**
-*   **Explora nuestro [Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explora nuestro [Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **Lee nuestra [Guía de Implementación Escalable](/docs/developer-guide/scalable-setup)**

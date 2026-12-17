@@ -97,5 +97,5 @@ En lugar de solo hablar a su audiencia, trabaje junto a ella.
 **¿Listo para diseñar su próximo webinar interactivo?**
 
 *   **[Pruebe estas funciones en nuestra Demostración en Vivo](https://demo.plugnmeet.com/landing.html)**
-*   **[Explore nuestro Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **[Explore nuestro Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **[Lea nuestra Guía del Moderador](/docs/user-guide/moderator) para obtener más consejos sobre la gestión de sesiones interactivas.**

@@ -59,4 +59,4 @@ By building our whiteboard as a core, native feature, we've created a fast, powe
 
 *   **Try our [Live Demo](https://demo.plugnmeet.com/landing.html) and experience the whiteboard yourself**
 *   **Read our guide on [Using Analytics to Understand Your Classroom](/blog/classroom-analytics-for-educators)**
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

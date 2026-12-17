@@ -86,4 +86,4 @@ En última instancia, no se trata de construir una sala más grande, sino de cre
 *   **[Prueba la función de Transmisión en Vivo en nuestra Demo en Vivo](https://demo.plugnmeet.com/landing.html)**
 *   **[Obtén más información sobre nuestro servicio Cloud de nivel empresarial](https://www.plugnmeet.cloud)**
 *   **[Revisa nuestra Guía de Despliegue Escalable](/docs/developer-guide/scalable-setup)**
-*   **[Explora el Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **[Explora el Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet)**

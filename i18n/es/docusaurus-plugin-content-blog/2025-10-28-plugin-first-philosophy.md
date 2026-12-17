@@ -63,5 +63,5 @@ plugNmeet no es un destino; es una característica. Es la capa de comunicación 
 **¿Listo para integrar un potente video en tu plataforma?**
 
 *   **Echa un vistazo a nuestro [Plugin de Moodle](/docs/user-guide/moodle-integration)**
-*   **Explora nuestro [Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explora nuestro [Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **Lee nuestra [Documentación de la API](/docs/api/intro) para construir tu propia integración**

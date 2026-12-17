@@ -89,6 +89,6 @@ Estamos increíblemente emocionados por el futuro de la comunicación inteligent
 
 **¿Listo para actualizar?**
 
-*   **[Explore el Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **[Explore el Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **[Revise la Documentación de la API](/docs/api/intro)**
 *   **[Consulte la Demostración en Vivo para ver la nueva interfaz de usuario en acción](https://demo.plugnmeet.com/landing.html)**

@@ -164,4 +164,4 @@ plugNmeet API SECRET: zumyyYWqv7KR2kUqvYdq4z4sXg7XTBD2ljT6
 - **Want to host it?** → [Installation](/docs/installation) → [Security Overview](/docs/security-overview)
 - **Want to build on it?** → [Developer Guide](/docs/developer-guide/intro) → [API Intro](/docs/api/intro) → [PHP Quick Start](/docs/tutorials/quick_php)
 - **Need scale or migration?** → [Scalable Deployment](/docs/developer-guide/scalable-setup) → [Migrating from BBB](/docs/tutorials/migration-from-bbb)
-- **Like the project?** Star us on [GitHub](https://github.com/mynaparrot/plugNmeet-server) and join [Discord](https://discord.gg/2X2ZaCHu4C).
+- **Like the project?** Star us on [GitHub](https://github.com/mynaparrot/plugNmeet) and join [Discord](https://discord.gg/2X2ZaCHu4C).

@@ -71,5 +71,5 @@ The best tools are the ones that get out of your way and let your content shine.
 **Ready to level up your presentations?**
 
 *   **Try our [Live Demo](https://demo.plugnmeet.com/landing.html) and test it yourself**
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **Read our [Scalable Deployment Guide](/docs/developer-guide/scalable-setup)**

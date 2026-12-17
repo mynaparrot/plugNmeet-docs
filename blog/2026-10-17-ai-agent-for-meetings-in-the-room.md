@@ -89,4 +89,4 @@ Related reading: [5 ways an AI assistant can transform your virtual classroom](/
 
 ---
 
-**Try it on your own server.** [Read the docs](/docs/ai-agent/overview) or [run plugNmeet](https://github.com/mynaparrot/plugNmeet-server) with your own AI provider keys. The [public live demo](https://demo.plugnmeet.com/landing.html) shows the meeting platform — whiteboard, polls, breakout rooms — but the AI agent is not part of it.
+**Try it on your own server.** [Read the docs](/docs/ai-agent/overview) or [run plugNmeet](https://github.com/mynaparrot/plugNmeet) with your own AI provider keys. The [public live demo](https://demo.plugnmeet.com/landing.html) shows the meeting platform — whiteboard, polls, breakout rooms — but the AI agent is not part of it.

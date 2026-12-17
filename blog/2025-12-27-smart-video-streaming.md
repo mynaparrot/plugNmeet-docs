@@ -72,4 +72,4 @@ Our goal is to make real-time communication a stable, reliable utility for every
 
 *   **Try our [Live Demo](https://demo.plugnmeet.com/landing.html) and see the difference**
 *   **Read our [Architecture Deep Dive](/blog/backend-architecture-deep-dive) to learn more**
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

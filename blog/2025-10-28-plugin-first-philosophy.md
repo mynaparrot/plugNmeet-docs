@@ -63,5 +63,5 @@ plugNmeet isn't a destination; it's a feature. It's the communication layer your
 **Ready to integrate powerful video into your platform?**
 
 *   **Check out our [Moodle Plugin](/docs/user-guide/moodle-integration)**
-*   **Explore our Open-Source Project on [GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our Open-Source Project on [GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **Read our [API Documentation](/docs/api/intro) to build your own integration**

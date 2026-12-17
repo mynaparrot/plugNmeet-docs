@@ -78,4 +78,4 @@ Stop letting your meetings descend into chaos. Take control, and deliver the pro
 
 *   **Try the Moderator features in our [Live Demo](https://demo.plugnmeet.com/landing.html)**
 *   **Read the full [Moderator Guide](/docs/user-guide/moderator)**
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

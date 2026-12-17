@@ -129,7 +129,7 @@ Second, **WHIP support** for live broadcasting. If you followed [our OBS + WHIP 
 
 ### For Admins: Upgrading to v2.5.0
 
-For the complete list of changes, see the [v2.5.0 release notes on GitHub](https://github.com/mynaparrot/plugNmeet-server/releases/tag/v2.5.0).
+For the complete list of changes, see the [v2.5.0 release notes on GitHub](https://github.com/mynaparrot/plugNmeet/releases/tag/v2.5.0).
 
 A few things to know before you upgrade:
 
@@ -146,4 +146,4 @@ v2.5.0 is the release where plugNmeet stops feeling like "video + extras" and st
 
 Spin it up with our [simple installation script](/docs/installation), open the [Moderator Guide](/docs/user-guide/moderator) to walk your hosts through the new flows, or dive into the [Create Poll API](/docs/api/room/create-poll) if you're integrating from an LMS.
 
-And if you like where this is going, star us on [GitHub](https://github.com/mynaparrot/plugNmeet-server) — it genuinely keeps the project moving.
+And if you like where this is going, star us on [GitHub](https://github.com/mynaparrot/plugNmeet) — it genuinely keeps the project moving.

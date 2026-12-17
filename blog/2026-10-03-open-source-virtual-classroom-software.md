@@ -99,4 +99,4 @@ plugNmeet is free, open source and used in classes, workshops and webinars. The 
 
 *   **Try the [Live Demo](https://demo.plugnmeet.com/landing.html) — open the whiteboard, make a quiz, try breakout rooms**
 *   **Add it to Moodle in minutes: [Moodle integration docs](/docs/user-guide/moodle-integration)**
-*   **Star the [open-source project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Star the [open-source project on GitHub](https://github.com/mynaparrot/plugNmeet)**

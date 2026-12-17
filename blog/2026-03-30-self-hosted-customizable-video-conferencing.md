@@ -56,5 +56,5 @@ plugNmeet offers a powerful, open-source alternative that empowers you to build 
 **Ready to take control of your video conferencing?**
 
 *   **Explore our [Live Demo](https://demo.plugnmeet.com/landing.html) to see the features in action.**
-*   **Visit our [GitHub Repository](https://github.com/mynaparrot/plugNmeet-server) to get started with self-hosting.**
+*   **Visit our [GitHub Repository](https://github.com/mynaparrot/plugNmeet) to get started with self-hosting.**
 *   **Dive into our [API Documentation](/docs/api/intro) to begin building your custom solution.**

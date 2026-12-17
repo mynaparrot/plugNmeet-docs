@@ -62,4 +62,4 @@ Stop switching tabs. Start collaborating dynamically.
 
 *   **Try the "Share External Link" feature in our [Live Demo](https://demo.plugnmeet.com/landing.html)**
 *   **Explore our [API Documentation](/docs/api/intro) for deeper integration possibilities**
-*   **Check out the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Check out the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

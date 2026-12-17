@@ -129,7 +129,7 @@ Segunda, la **compatibilidad con WHIP** para emisión en directo. Si siguió [nu
 
 ### Para administradores: actualización a la v2.5.0
 
-Para la lista completa de cambios, consulte las [notas de la versión v2.5.0 en GitHub](https://github.com/mynaparrot/plugNmeet-server/releases/tag/v2.5.0).
+Para la lista completa de cambios, consulte las [notas de la versión v2.5.0 en GitHub](https://github.com/mynaparrot/plugNmeet/releases/tag/v2.5.0).
 
 Antes de actualizar tenga en cuenta lo siguiente:
 

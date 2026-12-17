@@ -88,4 +88,4 @@ Lecturas relacionadas: [5 formas en que un asistente de IA transforma su aula vi
 
 ---
 
-**Pruébelo en su propio servidor.** [Lea la documentación](/docs/ai-agent/overview) o [ejecute plugNmeet](https://github.com/mynaparrot/plugNmeet-server) con sus propias claves de proveedor de IA. La [demostración pública](https://demo.plugnmeet.com/landing.html) muestra la plataforma de reuniones —pizarra, encuestas, salas de grupo—, pero el agente de IA no forma parte de ella.
+**Pruébelo en su propio servidor.** [Lea la documentación](/docs/ai-agent/overview) o [ejecute plugNmeet](https://github.com/mynaparrot/plugNmeet) con sus propias claves de proveedor de IA. La [demostración pública](https://demo.plugnmeet.com/landing.html) muestra la plataforma de reuniones —pizarra, encuestas, salas de grupo—, pero el agente de IA no forma parte de ella.

@@ -25,7 +25,7 @@
   },
   "link.item.label.Forum": {
     "message": "Forum",
-    "description": "The label of footer link with label=Forum linking to https://github.com/mynaparrot/plugNmeet-server/discussions"
+    "description": "The label of footer link with label=Forum linking to https://github.com/mynaparrot/plugNmeet/discussions"
   },
   "link.item.label.Discord chat": {
     "message": "Discord chat",
@@ -33,7 +33,7 @@
   },
   "link.item.label.GitHub": {
     "message": "GitHub",
-    "description": "The label of footer link with label=GitHub linking to https://github.com/mynaparrot/plugNmeet-server"
+    "description": "The label of footer link with label=GitHub linking to https://github.com/mynaparrot/plugNmeet"
   },
   "link.item.label.Blog": {
     "message": "Blog",

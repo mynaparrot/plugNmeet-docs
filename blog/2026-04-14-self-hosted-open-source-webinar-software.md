@@ -59,5 +59,5 @@ Choose an **open source webinar software** and **self-hosted meeting** platform 
 **Ready to build your perfect webinar and meeting platform?**
 
 *   **Explore our [Live Demo](https://demo.plugnmeet.com/landing.html) to see the features in action.**
-*   **Visit our [GitHub Repository](https://github.com/mynaparrot/plugNmeet-server) to get started with self-hosting.**
+*   **Visit our [GitHub Repository](https://github.com/mynaparrot/plugNmeet) to get started with self-hosting.**
 *   **Dive into our [API Documentation](/docs/api/intro) to begin building your custom solution.**

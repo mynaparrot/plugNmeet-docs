@@ -70,4 +70,4 @@ Stop talking *at* your audience. Start working *with* them.
 
 *   **Try the Breakout Rooms feature in our [Live Demo](https://demo.plugnmeet.com/landing.html)**
 *   **Read our [Moderator Guide](/docs/user-guide/moderator) for more tips**
-*   **Explore the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

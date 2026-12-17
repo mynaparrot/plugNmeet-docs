@@ -72,4 +72,4 @@ Nuestro objetivo es hacer de la comunicación en tiempo real una utilidad establ
 
 *   **Pruebe nuestra [Demostración en Vivo](https://demo.plugnmeet.com/landing.html) y vea la diferencia**
 *   **Lea nuestro [Análisis Profundo de la Arquitectura](/blog/backend-architecture-deep-dive) para obtener más información**
-*   **Explore nuestro [Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore nuestro [Proyecto de Código Abierto en GitHub](https://github.com/mynaparrot/plugNmeet)**

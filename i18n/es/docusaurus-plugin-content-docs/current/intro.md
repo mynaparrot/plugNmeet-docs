@@ -164,4 +164,4 @@ Secreto de API de plugNmeet: zumyyYWqv7KR2kUqvYdq4z4sXg7XTBD2ljT6
 - **¿Quiere alojarlo?** → [Instalación](/docs/installation) → [Resumen de seguridad](/docs/security-overview)
 - **¿Quiere desarrollar sobre él?** → [Guía de desarrollo](/docs/developer-guide/intro) → [Introducción a la API](/docs/api/intro) → [Inicio rápido con PHP](/docs/tutorials/quick_php)
 - **¿Necesita escala o migración?** → [Despliegue escalable](/docs/developer-guide/scalable-setup) → [Migrar desde BBB](/docs/tutorials/migration-from-bbb)
-- **¿Le gusta el proyecto?** Apóyenos en [GitHub](https://github.com/mynaparrot/plugNmeet-server) y únase a [Discord](https://discord.gg/2X2ZaCHu4C).
+- **¿Le gusta el proyecto?** Apóyenos en [GitHub](https://github.com/mynaparrot/plugNmeet) y únase a [Discord](https://discord.gg/2X2ZaCHu4C).

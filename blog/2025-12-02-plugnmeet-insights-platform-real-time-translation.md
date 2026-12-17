@@ -89,6 +89,6 @@ We're incredibly excited about the future of intelligent, productive communicati
 
 **Ready to upgrade?**
 
-*   **[Explore the Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **[Explore the Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **[Review the API Documentation](/docs/api/intro)**
 *   **[Check out the Live Demo to see the new UI in action](https://demo.plugnmeet.com/landing.html)**

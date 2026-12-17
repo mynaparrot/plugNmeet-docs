@@ -86,4 +86,4 @@ Ultimately, it's not about building a bigger room; it's about building a better 
 *   **[Try the Live Broadcasting feature in our Live Demo](https://demo.plugnmeet.com/landing.html)**
 *   **[Learn more about our enterprise-grade Cloud Service](https://www.plugnmeet.cloud)**
 *   **[Review our Scalable Deployment Guide](/docs/developer-guide/scalable-setup)**
-*   **[Explore the Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **[Explore the Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

@@ -75,4 +75,4 @@ It's one more tool that elevates your meetings from simple calls into powerful, 
 
 *   **Try the "Play External Video" feature in our [Live Demo](https://demo.plugnmeet.com/landing.html)**
 *   **Explore our [Moderator Guide](/docs/user-guide/moderator) to learn more about in-meeting controls**
-*   **Check out the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Check out the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

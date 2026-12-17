@@ -62,6 +62,6 @@ Owning your video stack allows you to build a defensible, unique, and cost-effec
 ---
 **Ready to take ownership of your video strategy?**
 
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **Check out our [Live Demo](https://demo.plugnmeet.com/landing.html)**
 *   **Read our [API Documentation](/docs/api/intro)**

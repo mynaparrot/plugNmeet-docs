@@ -69,4 +69,4 @@ Stop guessing what your audience is thinking. Start asking.
 
 *   **Try the Live Polling feature in our [Live Demo](https://demo.plugnmeet.com/landing.html)**
 *   **Read our [Moderator Guide](/docs/user-guide/moderator) for more details on engagement tools**
-*   **Explore the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

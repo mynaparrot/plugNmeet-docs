@@ -97,5 +97,5 @@ Stop talking *at* your audience. Start working *with* them.
 **Ready to design your next interactive webinar?**
 
 *   **[Try these features in our Live Demo](https://demo.plugnmeet.com/landing.html)**
-*   **[Explore our Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **[Explore our Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **[Read our Moderator Guide](/docs/user-guide/moderator) for more tips on managing interactive sessions.**

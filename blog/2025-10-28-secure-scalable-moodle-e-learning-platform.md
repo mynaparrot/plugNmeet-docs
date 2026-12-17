@@ -73,4 +73,4 @@ And for the educators and course creators on the front lines, you don't need to 
 
 *   **Learn more about our [Moodle Integration](/docs/user-guide/moodle-integration)**
 *   **Try the whiteboard and other features in our [Live Demo](https://demo.plugnmeet.com/landing.html)**
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

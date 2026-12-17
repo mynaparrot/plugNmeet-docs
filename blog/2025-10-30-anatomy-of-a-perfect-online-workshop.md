@@ -81,4 +81,4 @@ From the initial setup and interactive icebreaker, through the deep collaboratio
 
 *   **Try these features in our [Live Demo](https://demo.plugnmeet.com/landing.html)**
 *   **Explore our [Webhooks Documentation](/docs/others/webhooks) to learn about automation**
-*   **Check out the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Check out the [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**

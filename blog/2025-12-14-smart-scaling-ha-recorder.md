@@ -71,5 +71,5 @@ This pragmatic approach ensures you get the most out of plugNmeet without unnece
 **Ready to optimize your plugNmeet deployment?**
 
 *   **Read our [Scalable Deployment Guide](/docs/developer-guide/scalable-setup)**
-*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **Explore our [Open-Source Project on GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **Check out our [Live Demo](https://demo.plugnmeet.com/landing.html)**

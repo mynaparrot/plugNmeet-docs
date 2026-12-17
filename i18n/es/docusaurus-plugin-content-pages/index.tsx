@@ -12,7 +12,7 @@ const jsonLd = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Any (Web browser)",
   isAccessibleForFree: true,
-  license: "https://github.com/mynaparrot/plugNmeet-server/blob/main/LICENSE",
+  license: "https://github.com/mynaparrot/plugNmeet/blob/main/LICENSE",
   description:
     "Videoconferencia WebRTC de código abierto para su sitio web: reuniones HD autoalojadas y marca blanca con pizarra, salas de grupo, grabación, transmisión RTMP en directo y subtítulos, traducción y resúmenes con IA. Sin instalaciones.",
   url: "https://www.plugnmeet.org/es/",

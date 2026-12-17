@@ -49,7 +49,7 @@ const HeroBanner = () => {
             </Link>
             <a
               className="pnm-btn pnm-btn--ghost"
-              href="https://github.com/mynaparrot/plugNmeet-server"
+              href="https://github.com/mynaparrot/plugNmeet"
               target="_blank"
               rel="noopener noreferrer"
             >

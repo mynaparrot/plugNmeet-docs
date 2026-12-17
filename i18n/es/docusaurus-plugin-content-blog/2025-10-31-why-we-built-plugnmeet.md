@@ -71,5 +71,5 @@ No estamos creando una herramienta para todos. Estamos creando una **plataforma 
 
 *   **[¿Migrando de BigBlueButton? Lo hemos hecho fácil.](/docs/tutorials/migration-from-bbb)**
 *   **[Explore nuestra documentación de la API](/docs/api/intro)**
-*   **[Explore el proyecto de código abierto en GitHub](https://github.com/mynaparrot/plugNmeet-server)**
+*   **[Explore el proyecto de código abierto en GitHub](https://github.com/mynaparrot/plugNmeet)**
 *   **[Pruebe la demostración en vivo para experimentar la interfaz moderna.](https://demo.plugnmeet.com/landing.html)**
