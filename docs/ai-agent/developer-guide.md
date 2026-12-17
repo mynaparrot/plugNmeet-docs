@@ -35,7 +35,7 @@ Before any room can use the agent, your server must have an `insights.services.a
 
 ## `ai_agent_features` Field Reference
 
-The table lists all 33 fields of `InsightsAIAgentFeatures` in `plugnmeet_create_room_insights.proto`, plus the nested `AIAgentAutoSessionConfig`, `InsightsAIAgentAvatarConfig`, `InsightsAIAgentActivityRules`, `ExternalMCPServerConfig`, and `InsightsAIAgentCustomProvider` messages.
+The table lists all 31 fields of `InsightsAIAgentFeatures` in `plugnmeet_create_room_insights.proto`, plus the nested `AIAgentAutoSessionConfig`, `InsightsAIAgentAvatarConfig`, `InsightsAIAgentActivityRules`, `ExternalMCPServerConfig`, and `InsightsAIAgentCustomProvider` messages.
 
 <div className="pnm-fit-table pnm-fit-table--fields">
 
@@ -53,9 +53,7 @@ The table lists all 33 fields of `InsightsAIAgentFeatures` in `plugnmeet_create_
 | `strict_topic_enforcement` | bool | No | Decline out-of-topic requests. Default: `true`. |
 | `topic_anchor_interval_turns` | uint32 | No | Re-inject the topic anchor every N turns. Default `6`, range `3` to `12`. |
 | `activity_rules` | object | No | Mandatory activity quotas and ordered lesson milestones. See [`activity_rules`](#activity_rules). |
-| `spoken_lang` | string (BCP-47) | No | The learner's or visitor's language, for example `en-US`. |
-| `target_lang` | string (BCP-47) | No | Language being learned. Leave empty for non-language topics. |
-| `instruction_lang` | string (BCP-47) | No | Language the agent explains in. If empty, `spoken_lang` is used. |
+| `agent_lang` | string (BCP-47) | No | Default language for the agent's speech, conversation, explanations, and text. Empty defaults to `en`. |
 | `voice` | string | No | Provider voice ID. Must be on the server's allow-list. |
 | `speaking_rate` | float | No | Speech speed, `0.5` to `2.0`. Default `1.0`. |
 | `allow_whiteboard_write` | bool | No | Allow the agent to draw on the whiteboard. Default `true`. |
@@ -184,8 +182,7 @@ This behavior applies to the automatic modes, `CONTROLLED_USERS` and `OPEN_PER_U
           "forbidden_topics": ["homework answers for graded tests"],
           "strict_topic_enforcement": true,
           "topic_anchor_interval_turns": 6,
-          "spoken_lang": "en-US",
-          "instruction_lang": "en-US",
+          "agent_lang": "en-US",
           "speaking_rate": 1.0,
           "allow_whiteboard_write": true,
           "allow_polls": true,
@@ -259,9 +256,7 @@ This behavior applies to the automatic modes, `CONTROLLED_USERS` and `OPEN_PER_U
           "topic": "Everyday Spanish conversation",
           "allowed_subtopics": ["greetings", "ordering food", "travel vocabulary"],
           "forbidden_topics": ["politics", "medical advice"],
-          "spoken_lang": "en-US",
-          "target_lang": "es-ES",
-          "instruction_lang": "en-US",
+          "agent_lang": "es-ES",
           "speaking_rate": 0.9,
           "voice": "YOUR_PROVIDER_VOICE_ID",
           "max_session_seconds": 1200,

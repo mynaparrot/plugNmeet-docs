@@ -218,7 +218,7 @@ The rooms list has a **Mode** column so you can tell conference and agent rooms 
 The **AI Agent & 1-on-1 autonomous session** card accepts:
 
 -   **Session topic** (200 characters or fewer) and **Agent instructions** — both required. **Preset instructions** fills the instructions with a ready-made prompt (customer support, product demo, 1-on-1 tutor, language coach, interview screener); keep **Custom instructions** to write your own.
--   **Agent display name** (default "AI Assistant") and **Maximum session duration**. Under **Language & voice**: spoken language, reply language, instructions language, voice and speaking rate (0.5–2.0).
+-   **Agent display name** (default "AI Assistant") and **Maximum session duration**. Under **Language & voice**: the agent language (`agent_lang`, BCP-47), voice and speaking rate (0.5–2.0).
 -   **Workspace tools** — whiteboard writing, whiteboard vision, polls, notepad writing and chat messages, plus **Allow web fetch** with **Knowledge files** (PDF, Word, Excel, PowerPoint, image, TXT, or MD from the media library, up to 10 MB each) and **Knowledge URLs** (HTTPS pages or direct file links) when web fetch is allowed site-wide, and **Enable MCP servers** when at least one server is configured. Files and URLs share one limit of 20 sources.
 -   **Topic boundaries & guardrails** — allowed subtopics, forbidden topics, strict topic enforcement and the topic reminder interval (3–12 turns).
 -   **Mandatory agent actions & milestones** — minimum whiteboard drawings, quizzes, notepad entries and participant exercises (0–20 each) and up to 16 required milestones of 240 characters each.

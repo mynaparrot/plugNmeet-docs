@@ -170,7 +170,7 @@ The **AI Tutor & Agent Settings** section configures the agent per activity:
 -   **Tool permissions** (all on by default): whiteboard writing, whiteboard vision capture, creating polls/quizzes, notepad writing, and chat messages.
 -   **Web access**: **Allow fetching web content** is off by default and only offered when web fetch is enabled site-wide, with an optional list of allowed knowledge sources. Add **Knowledge files** (PDF, Word, Excel, PowerPoint, PNG, JPG, JPEG, or WebP, up to 10 MB each, at most 20 sources including URLs) and/or **Knowledge URLs** (HTTPS pages or direct file links) — the plugNmeet server downloads and reads them for the agent.
 -   **Topic guardrails**: strictly enforce the lesson topic (on by default), allowed subtopics, forbidden topics, and topic re-anchoring every 3–12 turns (default 6).
--   **Language and voice**: spoken, target, and instruction language codes, a voice name, and speaking rate (0.5–2.0).
+-   **Language and voice**: an agent language code (`agent_lang`, BCP-47), a voice name, and speaking rate (0.5–2.0).
 -   **Maximum session duration (minutes)**: one cap drives the AI session, the AI audio, and the talking avatar — 1 minute up to the site limit (hard cap 120).
 -   **Remember student progress across sessions** (on by default): the previous session's context is sent with the next join, so the tutor continues where the student stopped.
 -   **Use AI tutor score for the gradebook** (default on in AI tutor activities): the best AI session score becomes the grade instead of attendance progress.

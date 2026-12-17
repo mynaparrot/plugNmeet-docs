@@ -35,7 +35,7 @@ Antes de que una sala pueda utilizar el agente, su servidor debe incluir una ent
 
 ## Referencia de campos de `ai_agent_features`
 
-La tabla enumera los 33 campos de `InsightsAIAgentFeatures` en `plugnmeet_create_room_insights.proto`, además de los mensajes anidados `AIAgentAutoSessionConfig`, `InsightsAIAgentAvatarConfig`, `InsightsAIAgentActivityRules`, `ExternalMCPServerConfig` e `InsightsAIAgentCustomProvider`.
+La tabla enumera los 31 campos de `InsightsAIAgentFeatures` en `plugnmeet_create_room_insights.proto`, además de los mensajes anidados `AIAgentAutoSessionConfig`, `InsightsAIAgentAvatarConfig`, `InsightsAIAgentActivityRules`, `ExternalMCPServerConfig` e `InsightsAIAgentCustomProvider`.
 
 <div className="pnm-fit-table pnm-fit-table--fields">
 
@@ -53,9 +53,7 @@ La tabla enumera los 33 campos de `InsightsAIAgentFeatures` en `plugnmeet_create
 | `strict_topic_enforcement` | bool | No | Rechazar las solicitudes fuera del tema. Predeterminado: `true`. |
 | `topic_anchor_interval_turns` | uint32 | No | Vuelve a insertar el anclaje del tema cada N turnos. Predeterminado `6`, rango de `3` a `12`. |
 | `activity_rules` | object | No | Cuotas de actividad obligatorias e hitos ordenados de la lección. Consulte [`activity_rules`](#activity_rules). |
-| `spoken_lang` | string (BCP-47) | No | Idioma del alumno o del visitante, por ejemplo `en-US`. |
-| `target_lang` | string (BCP-47) | No | Idioma que se está aprendiendo. Déjelo vacío para temas que no sean de idiomas. |
-| `instruction_lang` | string (BCP-47) | No | Idioma en el que el agente explica. Si está vacío, se usa `spoken_lang`. |
+| `agent_lang` | string (BCP-47) | No | Idioma predeterminado para el habla, la conversación, las explicaciones y el texto del agente. Si está vacío, se usa `en`. |
 | `voice` | string | No | Identificador de voz del proveedor. Debe figurar en la lista de voces permitidas del servidor. |
 | `speaking_rate` | float | No | Velocidad del habla, de `0.5` a `2.0`. Predeterminado `1.0`. |
 | `allow_whiteboard_write` | bool | No | Permite que el agente dibuje en la pizarra. Predeterminado `true`. |
@@ -184,8 +182,7 @@ Este comportamiento corresponde a los modos automáticos, `CONTROLLED_USERS` y `
           "forbidden_topics": ["homework answers for graded tests"],
           "strict_topic_enforcement": true,
           "topic_anchor_interval_turns": 6,
-          "spoken_lang": "en-US",
-          "instruction_lang": "en-US",
+          "agent_lang": "en-US",
           "speaking_rate": 1.0,
           "allow_whiteboard_write": true,
           "allow_polls": true,
@@ -259,9 +256,7 @@ Este comportamiento corresponde a los modos automáticos, `CONTROLLED_USERS` y `
           "topic": "Everyday Spanish conversation",
           "allowed_subtopics": ["greetings", "ordering food", "travel vocabulary"],
           "forbidden_topics": ["politics", "medical advice"],
-          "spoken_lang": "en-US",
-          "target_lang": "es-ES",
-          "instruction_lang": "en-US",
+          "agent_lang": "es-ES",
           "speaking_rate": 0.9,
           "voice": "YOUR_PROVIDER_VOICE_ID",
           "max_session_seconds": 1200,

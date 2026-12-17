@@ -290,6 +290,7 @@ The AI Agent is a 1-on-1 voice assistant with a shared whiteboard and notepad. I
 | system_prompt | string | Yes, when `is_allow` | Host instructions for the agent. |
 | topic | string | Yes, when `is_allow` | The topic the agent stays within. |
 | [activity_rules](/docs/ai-agent/developer-guide#activity_rules) | object | No | Mandatory quotas `min_whiteboard_drawings`, `min_quizzes`, `min_notepad_entries`, `min_participant_exercises` (each 0–20), plus up to 16 `required_milestones`. |
+| agent_lang | string | No | Default language for the agent's speech, conversation, explanations, and text (BCP-47). Empty defaults to `en`. |
 | allow_web_fetch | boolean | No | Allow fetching approved HTTPS pages. Default `false`. |
 | allowed_knowledge_urls | string[] | No | Up to 20 HTTPS URL prefixes the agent may fetch, each up to 1024 characters. |
 | [mcp_servers](/docs/ai-agent/developer-guide#external-mcp-servers-mcp_servers) | map | No | Up to 2 external MCP servers. Each has `url` (HTTPS), `headers`, `allowed_tools` (up to 8, read-only), and an optional `scope`. |

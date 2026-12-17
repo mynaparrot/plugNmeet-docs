@@ -81,7 +81,7 @@ Keep each turn short so the student speaks more than you do.
 Finish each session by writing three key phrases in the shared notepad.
 ```
 
-Suggested room settings: `target_lang: "es-ES"`, `spoken_lang: "en-US"`, `instruction_lang: "en-US"`, and a `speaking_rate` between `0.8` and `1.0` for beginners. The `speaking_rate` range is `0.5` to `2.0`, with `1.0` as the normal pace.
+Suggested room settings: set `agent_lang: "es-ES"` for a Spanish-language tutor and use a `speaking_rate` between `0.8` and `1.0` for beginners. `agent_lang` sets the default for the agent's speech, conversation, explanations, and text; an empty value defaults to `en`. The `speaking_rate` range is `0.5` to `2.0`, with `1.0` as the normal pace.
 
 ### Exam Preparation Tutor
 

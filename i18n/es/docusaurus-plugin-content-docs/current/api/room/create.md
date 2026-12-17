@@ -294,6 +294,7 @@ El Agente de IA es un asistente de voz 1 a 1 con una pizarra y un bloc de notas 
 | system_prompt              | string    | Sí, si `is_allow` | Instrucciones del moderador para el agente. |
 | topic                      | string    | Sí, si `is_allow` | Tema dentro del cual debe mantenerse el agente. |
 | [activity_rules](/docs/ai-agent/developer-guide#activity_rules) | object | No | Cuotas obligatorias `min_whiteboard_drawings`, `min_quizzes`, `min_notepad_entries` y `min_participant_exercises` (cada una de 0 a 20), más hasta 16 `required_milestones`. |
+| agent_lang | string | No | Idioma predeterminado para el habla, la conversación, las explicaciones y el texto del agente (BCP-47). Si está vacío, se usa `en`. |
 | allow_web_fetch            | boolean   | No                | Permite consultar páginas HTTPS aprobadas. Predeterminado `false`. |
 | allowed_knowledge_urls     | string[]  | No                | Hasta 20 prefijos de URL HTTPS que el agente puede consultar, de hasta 1024 caracteres cada uno. |
 | [mcp_servers](/docs/ai-agent/developer-guide#servidores-mcp-externos-mcp_servers) | map | No | Hasta 2 servidores MCP externos. Cada uno tiene `url` (HTTPS), `headers`, `allowed_tools` (hasta 8, solo lectura) y un `scope` opcional. |
