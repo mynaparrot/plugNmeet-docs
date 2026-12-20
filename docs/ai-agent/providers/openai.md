@@ -232,6 +232,7 @@ ai_agent:
 | `options.summarize_model` | string | none | Model for the end-of-session summary. |
 | `options.default_voice` | string | `"marin"` | Default agent voice. Rooms may pick a different voice with `ai_agent_features.voice`. |
 | `options.turn_detection` | string | `"semantic_vad"` | `"semantic_vad"`, `"server_vad"`, or `"none"` for push-to-talk style control. |
+| `options.silence_duration_ms` | string | `"1000"` | End-of-speech silence window in milliseconds. Applies only with `turn_detection: "server_vad"`; ignored with `semantic_vad`, `none`, and Live mode. Quote the integer in YAML. |
 | `options.input_transcription_model` | string | `"gpt-transcribe"` | Transcribes participant speech for artifact logging. Set `"none"` to disable. |
 | `options.realtime_auth_header` | string | `"Authorization"` | Header used on the Realtime WebSocket. Set `"api-key"` for Azure OpenAI and some gateways. |
 
@@ -433,6 +434,7 @@ Mode 2 speech is billed by **audio duration**, so `pricing.live_model.price_per_
 - [Server & Provider Setup](/docs/ai-agent/configuration): provider structure, capability matrix, and BYOK.
 - [Google Gemini Provider Guide](/docs/ai-agent/providers/google)
 - [Microsoft Azure Provider Guide](/docs/ai-agent/providers/azure): running the agent on Azure OpenAI with `provider: "openai"`.
+- [xAI Grok Voice Provider Guide](/docs/ai-agent/providers/xai)
 - [Live Captions, STT & Translation](/docs/ai-agent/speech-to-text-and-translation)
 - [AI Meeting Summarization](/docs/ai-agent/meeting-summarization)
 - [Agent Capabilities & Guardrails](/docs/ai-agent/tools-and-capabilities): tool set shared by both agent architectures.

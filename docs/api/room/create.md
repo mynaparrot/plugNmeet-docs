@@ -295,7 +295,7 @@ The AI Agent is a 1-on-1 voice assistant with a shared whiteboard and notepad. I
 | allowed_knowledge_urls | string[] | No | Up to 20 HTTPS URL prefixes the agent may fetch, each up to 1024 characters. |
 | [mcp_servers](/docs/ai-agent/developer-guide#external-mcp-servers-mcp_servers) | map | No | Up to 2 external MCP servers. Each has `url` (HTTPS), `headers`, `allowed_tools` (up to 8, read-only), and an optional `scope`. |
 | max_session_seconds | integer | No | Session cap, `60` to `7200`. Default `1800`. |
-| custom_provider | object | No | Per-room BYOK: `provider`, `api_key`, `endpoint`, `auth_header`, and model overrides. Never broadcast; stored only in Redis. |
+| custom_provider | object | No | Per-room BYOK for Google, OpenAI, or xAI (`xai`): `provider`, `api_key`, `endpoint`, `auth_header`, and model overrides. Never broadcast; stored only in Redis. |
 
 :::note External URL Hook
 If the server configures an [`external_url_hook`](/docs/others/hooks#external-url-hook-server), it is called once for each `allowed_knowledge_urls` prefix and each `mcp_servers` key. A refusal returns the hook's message and no room is created.

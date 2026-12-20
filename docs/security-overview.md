@@ -107,7 +107,7 @@ The telephone dial-in feature is powered by the **[livekit/sip](https://github.c
 
 ### 5. AI Services & Data Privacy (The Insights Platform)
 
-The Plug-N-Meet Insights Platform integrates with third-party AI providers (such as Microsoft Azure and Google) to offer advanced features. As the operator of the platform, it is your responsibility to understand how this data is handled and to update your own privacy policy accordingly.
+The Plug-N-Meet Insights Platform integrates with third-party AI providers (including Microsoft Azure, Google, OpenAI, and xAI) to offer advanced features. As the operator of the platform, it is your responsibility to understand how this data is handled and to update your own privacy policy accordingly.
 
 #### 5.1. Audio-Based AI Features
 

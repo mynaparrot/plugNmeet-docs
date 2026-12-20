@@ -8,7 +8,7 @@ sidebar_position: 4
 
 # Avatar Providers Guide
 
-Google Gemini, OpenAI, and Azure power what the agent **says and knows**. An avatar provider gives that voice a **face**: it renders the agent's speech as real-time, lip-synced video inside the plugNmeet room. Seven providers are supported: `beyond_presence`, `anam`, `simli`, `tavus`, `heygen`, and the two generic ones, `livekit_datastream` and `websocket`, which point at an avatar server you host yourself.
+Google Gemini, OpenAI-compatible models (including Azure OpenAI), and xAI Grok Voice power what the agent **says and knows**. An avatar provider gives that voice a **face**: it renders the agent's speech as real-time, lip-synced video inside the plugNmeet room. Seven providers are supported: `beyond_presence`, `anam`, `simli`, `tavus`, `heygen`, and the two generic ones, `livekit_datastream` and `websocket`, which point at an avatar server you host yourself.
 
 ## How It Works
 
@@ -241,4 +241,4 @@ The room can also bring its own key and gateway:
 - [Developer & API Guide](/docs/ai-agent/developer-guide#avatar): every `avatar` field and request example.
 - [Summaries & Usage Artifacts](/docs/ai-agent/artifacts-and-billing): the `AI_AGENT_AVATAR_USAGE` payload.
 - [Security Overview](/docs/security-overview): how BYOK secrets and E2EE interact with a media participant.
-- [Google Gemini Provider Guide](/docs/ai-agent/providers/google), [OpenAI & Self-Hosted](/docs/ai-agent/providers/openai), [Microsoft Azure](/docs/ai-agent/providers/azure): the voice side of the session.
+- Voice providers: [Google Gemini](/docs/ai-agent/providers/google), [OpenAI & Self-Hosted](/docs/ai-agent/providers/openai), [Microsoft Azure](/docs/ai-agent/providers/azure), and [xAI Grok Voice](/docs/ai-agent/providers/xai).

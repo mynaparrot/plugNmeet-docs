@@ -238,10 +238,10 @@ The `usage` map has one entry per role:
 | `session` | The realtime voice model: the live conversation, including audio. |
 | `delegation` | The text model that handles tool calls and delegated turns. Present for providers that use a separate delegation model. |
 | `summary` | The text model that wrote the end-of-session summary, including knowledge digests done before the session. |
-| `speech_eval` | The pronunciation examiner behind `evaluate_speech`. Token-priced on Google/OpenAI; duration-priced on Azure (see `speech_eval_audio_millis` below). |
+| `speech_eval` | The pronunciation examiner behind `evaluate_speech`. Token-priced on Google, OpenAI, and xAI; duration-priced on Azure (see `speech_eval_audio_millis` below). |
 | `vision` | Image reading of scanned pages and knowledge images. Falls back to `summarize_model` pricing when no `vision_model` price is set. |
 
-Each entry is a token usage object, described in the next section.
+Each entry uses the token-usage object shape described in the next section. For xAI's realtime session, token counts can be zero while the total estimated cost includes minute and text-item charges.
 
 The optional `avatar_usage` object is a duration usage, not a token role:
 
@@ -482,13 +482,15 @@ Session-wide keys:
 
 | Key | Meaning |
 | --- | --- |
-| `audio_millis` | Speech duration in milliseconds, used for audio-priced and minute-priced sessions. |
+| `audio_millis` | Speech or connected-session duration in milliseconds, used for audio-priced and minute-priced sessions. |
+| `text_items` | Number of text input items counted by xAI Grok Voice. This is a count, not a token total. |
+| `text_items_cost_micros` | Total xAI text-item charge in millionths of the currency unit. For example, `48000` is `$0.048`. |
 | `summary_prompt_tokens` | Input tokens used to write the summary. |
 | `summary_completion_tokens` | Output tokens used to write the summary. |
 | `speech_eval_audio_millis` | Audio duration judged by a duration-priced examiner (Azure Pronunciation Assessment). |
 | `vision_prompt_tokens` | Image-reading input tokens, priced at `vision_model` (or `summarize_model` fallback). |
 | `vision_completion_tokens` | Image-reading output tokens, priced the same way. |
-| `custom_provider_<provider>` | Set to `1` for BYOK sessions. For example, `custom_provider_openai`. |
+| `custom_provider_<provider>` | Set to `1` for BYOK sessions. For example, `custom_provider_xai`. |
 
 ### Per-Modality Cost Accounting
 
@@ -499,8 +501,9 @@ Costs are estimated from the `pricing` table in your server's `config.yaml`. Eac
 - **Image input** uses the image rate.
 - **Cached input** uses the cached rate when set. Without a cached rate, cached tokens are priced as uncached input.
 - **Cache writes** use the cache-write rate when set.
-- **Minute-priced live speech** (OpenAI Live) is estimated from `audio_millis` and the `price_per_minute` rate.
-- **Pronunciation examiner** (`speech_eval`) is token-priced on Google/OpenAI at `speech_eval_model` rates, and duration-priced on Azure at `price_per_minute` / `price_per_hour` from `speech_eval_audio_millis`.
+- **Minute-priced live speech** (OpenAI Live and xAI Grok Voice) is estimated from `audio_millis` and the `price_per_minute` rate.
+- **xAI text input items** are billed separately from tokens and duration. Set `ai_agent.pricing.realtime_model.price_per_text_item`; the per-item amount is accumulated into `text_items_cost_micros` and the session total. If no applicable rate is configured, the count remains but the item cost is zero.
+- **Pronunciation examiner** (`speech_eval`) is token-priced on Google, OpenAI, and xAI at `speech_eval_model` rates, and duration-priced on Azure at `price_per_minute` / `price_per_hour` from `speech_eval_audio_millis`.
 - **Image reading** (`vision`) is priced at `vision_model` rates, falling back to `summarize_model` when no vision price is set.
 
 The estimate is an accounting aid. It does not replace your provider's invoice. Keep your `pricing` values in line with your provider contract.
@@ -521,7 +524,7 @@ When a room uses its own provider through `custom_provider` (BYOK), the server t
 
 - The three `*_estimated_cost` fields are **not included** in the usage artifact.
 - The breakdown includes `custom_provider_<provider>: 1`. Your billing or webhook code can read this flag to skip platform charges.
-- Token counts are still recorded, so you can track usage even when you pay the provider directly.
+- Usage counts, including xAI `text_items`, are still recorded. BYOK sessions do not include platform cost estimates; `text_items_cost_micros` is `0` for those sessions.
 
 Use this flag in your billing logic:
 

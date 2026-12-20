@@ -8,7 +8,7 @@ sidebar_position: 4
 
 # Guía de proveedores de avatar
 
-Google Gemini, OpenAI y Azure determinan lo que el agente **dice y sabe**. Un proveedor de avatar le pone **rostro**: convierte la voz del agente en video con sincronización labial dentro de la sala de plugNmeet, en tiempo real. Hay siete proveedores compatibles: `beyond_presence`, `anam`, `simli`, `tavus`, `heygen` y los dos genéricos, `livekit_datastream` y `websocket`, que apuntan a un servidor de avatar que usted mismo aloja.
+Google Gemini, los modelos compatibles con OpenAI (incluido Azure OpenAI) y xAI Grok Voice determinan lo que el agente **dice y sabe**. Un proveedor de avatar le pone **rostro**: convierte la voz del agente en video con sincronización labial dentro de la sala de plugNmeet, en tiempo real. Hay siete proveedores compatibles: `beyond_presence`, `anam`, `simli`, `tavus`, `heygen` y los dos genéricos, `livekit_datastream` y `websocket`, que apuntan a un servidor de avatar que usted mismo aloja.
 
 ## Cómo funciona
 
@@ -242,4 +242,4 @@ La sala también puede aportar su propia clave y su propia puerta de enlace:
 - [Guía para desarrolladores y API](/docs/ai-agent/developer-guide#avatar): todos los campos de `avatar` y un ejemplo de solicitud.
 - [Resúmenes y artefactos de uso](/docs/ai-agent/artifacts-and-billing): carga de `AI_AGENT_AVATAR_USAGE`.
 - [Descripción general de la seguridad](/docs/security-overview): cómo interactúan los secretos BYOK y el E2EE con un participante de medios.
-- [Guía del proveedor Google Gemini](/docs/ai-agent/providers/google), [OpenAI y autoalojados](/docs/ai-agent/providers/openai), [Microsoft Azure](/docs/ai-agent/providers/azure): el lado de voz de la sesión.
+- Proveedores de voz: [Google Gemini](/docs/ai-agent/providers/google), [OpenAI y autoalojados](/docs/ai-agent/providers/openai), [Microsoft Azure](/docs/ai-agent/providers/azure) y [xAI Grok Voice](/docs/ai-agent/providers/xai).

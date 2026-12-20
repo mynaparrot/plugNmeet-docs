@@ -187,6 +187,7 @@ ai_agent:
     realtime_model: "gemini-3.8-live"
     summarize_model: "gemini-3.1-flash-lite"
     api_version: "v1beta"
+    silence_duration_ms: "1000"
   pricing:
     realtime_model:
       input_price_per_million_tokens: 0.75
@@ -210,6 +211,7 @@ ai_agent:
 | `options.realtime_model` | string | `"gemini-3.8-live"` | Live model used for the session. |
 | `options.summarize_model` | string | none | Model used for the end-of-session summary. If omitted, the server reuses the summary model from `ai_text_chat` or `meeting_summarizing`, and otherwise writes a deterministic local summary with no LLM call. |
 | `options.api_version` | string | `"v1beta"` | Required for `BidiGenerateContent`. |
+| `options.silence_duration_ms` | string | `"1000"` | End-of-speech silence window for Gemini Live automatic activity detection, in milliseconds. Blank or invalid values use the default. Quote the integer in YAML. |
 
 The **agent voice is selected per room** with `ai_agent_features.voice`, not in server configuration. Server-side options only choose models and the API version.
 
@@ -372,3 +374,4 @@ insights:
 - [AI Text Chat & Room Copilot](/docs/ai-agent/ai-text-chat): moderator tool calling and memory.
 - [OpenAI & Self-Hosted Provider Guide](/docs/ai-agent/providers/openai)
 - [Microsoft Azure Provider Guide](/docs/ai-agent/providers/azure)
+- [xAI Grok Voice Provider Guide](/docs/ai-agent/providers/xai)

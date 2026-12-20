@@ -299,7 +299,7 @@ El Agente de IA es un asistente de voz 1 a 1 con una pizarra y un bloc de notas 
 | allowed_knowledge_urls     | string[]  | No                | Hasta 20 prefijos de URL HTTPS que el agente puede consultar, de hasta 1024 caracteres cada uno. |
 | [mcp_servers](/docs/ai-agent/developer-guide#servidores-mcp-externos-mcp_servers) | map | No | Hasta 2 servidores MCP externos. Cada uno tiene `url` (HTTPS), `headers`, `allowed_tools` (hasta 8, solo lectura) y un `scope` opcional. |
 | max_session_seconds        | integer   | No                | Límite de duración de la sesión, de `60` a `7200`. Predeterminado `1800`. |
-| custom_provider            | object    | No                | BYOK por sala: `provider`, `api_key`, `endpoint`, `auth_header` y sobrescrituras de modelo. Nunca se difunde; se almacena solo en Redis. |
+| custom_provider            | object    | No                | BYOK por sala para Google, OpenAI o xAI (`xai`): `provider`, `api_key`, `endpoint`, `auth_header` y sobrescrituras de modelo. Nunca se difunde; se almacena solo en Redis. |
 
 :::note Hook de URL externa
 Si el servidor configura un [`external_url_hook`](/docs/others/hooks#hook-de-url-externa-server), se invoca una vez por cada prefijo de `allowed_knowledge_urls` y por cada clave de `mcp_servers`. Si el hook rechaza la entrada, se devuelve su mensaje y no se crea la sala.

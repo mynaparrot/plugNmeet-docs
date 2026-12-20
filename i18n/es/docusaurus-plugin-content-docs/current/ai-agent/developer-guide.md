@@ -126,13 +126,15 @@ Las cuotas se incluyen en la instrucción de sistema bloqueada y el progreso en 
 
 | Campo | Tipo | Obligatorio | Descripción |
 | --- | --- | --- | --- |
-| `provider` | string | Sí | `google` u `openai`. |
+| `provider` | string | Sí | `google`, `openai` o `xai`. |
 | `api_key` | string | Sí | Clave de API del proveedor, de 1 a 512 caracteres. Nunca se difunde. |
 | `endpoint` | string | No | URL base HTTPS de una puerta de enlace o de un servidor autoalojado, hasta 512 caracteres. |
 | `auth_header` | string | No | Nombre del encabezado que transporta la clave, hasta 128 caracteres. |
 | `realtime_model` | string | No | Sustituye el modelo en tiempo real. |
 | `delegation_model` | string | No | Sustituye el modelo de delegación. |
 | `summarize_model` | string | No | Sustituye el modelo de resumen. |
+
+Para xAI, `realtime_model` y `summarize_model` son las sobrescrituras de modelo por sala; Grok Voice no usa un modelo de delegación independiente. Si no se indican, se utilizan la configuración correspondiente del servidor o los modelos predeterminados de xAI (`grok-voice-3.0` y `grok-4.7`).
 
 Los secretos del avatar siguen el mismo ciclo de vida. `avatar.api_key`, `avatar.endpoint` y `avatar.auth_header` se eliminan de los metadatos de la sala que se publican en NATS y se conservan solo en el registro de Redis de la sala (el mismo que guarda `custom_provider`). Las salas para grupos pequeños 1 a 1 heredan ese registro, así que la sesión hija arranca sin reenviar la clave. Una sala puede aportar una clave de avatar sin aportar una clave de LLM, y al contrario.
 
@@ -307,6 +309,19 @@ Este ejemplo utiliza la puerta de enlace compatible con OpenAI del propio modera
   }
 }
 ```
+
+Para una sala que use xAI, el objeto `custom_provider` puede ser tan breve como este:
+
+```json
+{
+  "provider": "xai",
+  "api_key": "YOUR_ROOM_SCOPED_XAI_KEY",
+  "realtime_model": "grok-voice-3.0",
+  "summarize_model": "grok-4.7"
+}
+```
+
+El proveedor xAI no usa `delegation_model`. Consulte la [guía de xAI Grok Voice](/docs/ai-agent/providers/xai) para ver los valores predeterminados, los modelos auxiliares y el precio por entrada de texto.
 
 Si se establece `custom_provider`, el servidor no necesita una entrada de servicio `ai_agent` en `config.yaml`. Los modelos que omita utilizan los valores predeterminados del servidor para el proveedor elegido.
 

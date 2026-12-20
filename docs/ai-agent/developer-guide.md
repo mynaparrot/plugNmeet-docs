@@ -126,13 +126,15 @@ Quotas are injected into the locked system instruction, and live progress (`X/Y 
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `provider` | string | Yes | `google` or `openai`. |
+| `provider` | string | Yes | `google`, `openai`, or `xai`. |
 | `api_key` | string | Yes | Provider API key, 1 to 512 characters. Never broadcast. |
 | `endpoint` | string | No | HTTPS base URL for a gateway or self-hosted server, up to 512 characters. |
 | `auth_header` | string | No | Header name for the key, up to 128 characters. |
 | `realtime_model` | string | No | Overrides the realtime model. |
 | `delegation_model` | string | No | Overrides the delegation model. |
 | `summarize_model` | string | No | Overrides the summary model. |
+
+For xAI, `realtime_model` and `summarize_model` are the room-level model overrides; Grok Voice does not use a separate delegation model. Omitted models use the matching server configuration or the xAI defaults (`grok-voice-3.0` and `grok-4.7`).
 
 Avatar secrets follow the same lifecycle. `avatar.api_key`, `avatar.endpoint`, and `avatar.auth_header` are stripped from the room metadata that is published to NATS, and kept only in the room-scoped Redis record (the same record that holds `custom_provider`). 1-on-1 breakout rooms inherit that record, so a child session starts without resending the key. A room may bring an avatar key without bringing an LLM key, and the reverse.
 
@@ -307,6 +309,19 @@ This example uses the host's own OpenAI-compatible gateway for a single room. Th
   }
 }
 ```
+
+For a room using xAI, the `custom_provider` object can be as small as:
+
+```json
+{
+  "provider": "xai",
+  "api_key": "YOUR_ROOM_SCOPED_XAI_KEY",
+  "realtime_model": "grok-voice-3.0",
+  "summarize_model": "grok-4.7"
+}
+```
+
+The xAI provider does not use `delegation_model`. See the [xAI Grok Voice guide](/docs/ai-agent/providers/xai) for model defaults, auxiliary models, and per-text-item pricing.
 
 If `custom_provider` is set, the server does not need an `ai_agent` service entry in `config.yaml`. Models you omit fall back to the server defaults for the chosen provider.
 

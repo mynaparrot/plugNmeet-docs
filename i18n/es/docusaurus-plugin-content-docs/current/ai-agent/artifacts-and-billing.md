@@ -234,10 +234,10 @@ El mapa `usage` tiene una entrada por rol:
 | `session` | El modelo de voz en tiempo real: la conversación en directo, incluido el audio. |
 | `delegation` | El modelo de texto que gestiona las llamadas a herramientas y los turnos delegados. Presente en los proveedores que usan un modelo de delegación independiente. |
 | `summary` | El modelo de texto que redactó el resumen al finalizar la sesión, incluidos los resúmenes de conocimiento previos a la sesión. |
-| `speech_eval` | El examinador de pronunciación de `evaluate_speech`. Con tarifa por tokens en Google/OpenAI y por duración en Azure (`speech_eval_audio_millis`). |
+| `speech_eval` | El examinador de pronunciación de `evaluate_speech`. Con tarifa por tokens en Google, OpenAI y xAI, y por duración en Azure (`speech_eval_audio_millis`). |
 | `vision` | Lectura de imágenes de páginas escaneadas e imágenes de conocimiento. Si no hay precio de `vision_model`, se aplica la tarifa de `summarize_model`. |
 
-Cada entrada es un objeto de uso de tokens, descrito en la sección siguiente.
+Cada entrada usa la estructura del objeto de uso de tokens descrita en la sección siguiente. En la sesión realtime de xAI, los recuentos de tokens pueden ser cero aunque el costo total estimado incluya los cargos por minuto y por entrada de texto.
 
 El objeto opcional `avatar_usage` es un uso por duración, no un rol de tokens:
 
@@ -472,13 +472,15 @@ Claves de toda la sesión:
 
 | Clave | Significado |
 | --- | --- |
-| `audio_millis` | Duración del habla en milisegundos, utilizada en las sesiones con precio por audio y por minuto. |
+| `audio_millis` | Duración del habla o de la conexión, en milisegundos; se usa en las sesiones con precio por audio o por minuto. |
+| `text_items` | Cantidad de entradas de texto contabilizadas por xAI Grok Voice. Es un recuento, no una cantidad de tokens. |
+| `text_items_cost_micros` | Cargo total por las entradas de texto de xAI, en millonésimas de la unidad monetaria. Por ejemplo, `48000` equivale a `$0.048`. |
 | `summary_prompt_tokens` | Tokens de entrada empleados en redactar el resumen. |
 | `summary_completion_tokens` | Tokens de salida empleados en redactar el resumen. |
 | `speech_eval_audio_millis` | Duración de audio evaluada por un examinador con precio por duración (Azure Pronunciation Assessment). |
 | `vision_prompt_tokens` | Tokens de entrada de lectura de imágenes, con tarifa de `vision_model` (o de `summarize_model`). |
 | `vision_completion_tokens` | Tokens de salida de lectura de imágenes, con la misma tarifa. |
-| `custom_provider_<provider>` | Se establece en `1` en las sesiones BYOK. Por ejemplo, `custom_provider_openai`. |
+| `custom_provider_<provider>` | Se establece en `1` en las sesiones BYOK. Por ejemplo, `custom_provider_xai`. |
 
 ### Cálculo de costos por modalidad
 
@@ -489,8 +491,9 @@ Los costos se estiman a partir de la tabla `pricing` del archivo `config.yaml` d
 - **La entrada de imagen** usa la tarifa de imagen.
 - **La entrada en caché** usa la tarifa de caché cuando está definida. Si no hay tarifa de caché, los tokens en caché se facturan como entrada no cacheada.
 - **Las escrituras en caché** usan la tarifa de escritura en caché cuando está definida.
-- **El habla en directo con precio por minuto** (OpenAI Live) se estima a partir de `audio_millis` y de la tarifa `price_per_minute`.
-- **El examinador de pronunciación** (`speech_eval`) usa tarifa por tokens en Google/OpenAI (`speech_eval_model`) y por duración en Azure (`price_per_minute` / `price_per_hour` desde `speech_eval_audio_millis`).
+- **El habla en directo con precio por minuto** (OpenAI Live y xAI Grok Voice) se estima a partir de `audio_millis` y de la tarifa `price_per_minute`.
+- **Las entradas de texto de xAI** se cobran aparte de los tokens y de la duración. Defina `ai_agent.pricing.realtime_model.price_per_text_item`; el importe por entrada se suma en `text_items_cost_micros` y en el total de la sesión. Si no se configura una tarifa aplicable, se conserva el recuento, pero el costo de las entradas es cero.
+- **El examinador de pronunciación** (`speech_eval`) usa tarifas por tokens de Google, OpenAI y xAI (`speech_eval_model`) y por duración en Azure (`price_per_minute` / `price_per_hour` desde `speech_eval_audio_millis`).
 - **La lectura de imágenes** (`vision`) usa la tarifa de `vision_model` y, si no hay precio de visión, la de `summarize_model`.
 
 La estimación es una ayuda contable. No sustituye a la factura de su proveedor. Mantenga los valores de `pricing` alineados con su contrato con el proveedor.
@@ -511,7 +514,7 @@ Cuando una sala utiliza su propio proveedor mediante `custom_provider` (BYOK), e
 
 - Los tres campos `*_estimated_cost` **no se incluyen** en el artefacto de uso.
 - El desglose incluye `custom_provider_<provider>: 1`. Su código de facturación o de webhook puede leer este indicador para omitir los cargos de la plataforma.
-- Los recuentos de tokens se siguen registrando, de modo que puede hacer seguimiento del uso aunque pague directamente al proveedor.
+- Se conservan los recuentos de uso, incluido `text_items` de xAI. Las sesiones BYOK no incluyen estimaciones de costo para la plataforma; en ellas, `text_items_cost_micros` vale `0`.
 
 Utilice este indicador en su lógica de facturación:
 

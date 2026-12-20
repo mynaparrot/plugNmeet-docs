@@ -107,7 +107,7 @@ La función de acceso telefónico está impulsada por el proyecto **[livekit/sip
 
 ### 5. Servicios de IA y privacidad de datos (plataforma de análisis)
 
-La plataforma de análisis de plugNmeet se integra con proveedores de IA de terceros (como Microsoft Azure y Google) para ofrecer funciones avanzadas. Como operador de la plataforma, es su responsabilidad comprender cómo se manejan estos datos y actualizar su propia política de privacidad para reflejarlo.
+La plataforma Insights de plugNmeet se integra con proveedores de IA de terceros (como Microsoft Azure, Google, OpenAI y xAI) para ofrecer funciones avanzadas. Como operador de la plataforma, es su responsabilidad comprender cómo se manejan estos datos y actualizar su propia política de privacidad para reflejarlo.
 
 #### 5.1. Funciones de IA basadas en audio
 

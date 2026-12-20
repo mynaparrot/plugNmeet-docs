@@ -232,6 +232,7 @@ ai_agent:
 | `options.summarize_model` | string | ninguno | Modelo para el resumen al final de la sesión. |
 | `options.default_voice` | string | `"marin"` | Voz predeterminada del agente. Las salas pueden elegir otra voz con `ai_agent_features.voice`. |
 | `options.turn_detection` | string | `"semantic_vad"` | `"semantic_vad"`, `"server_vad"` o `"none"` para un control tipo pulsar para hablar. |
+| `options.silence_duration_ms` | string | `"1000"` | Ventana de silencio al final del habla, en milisegundos. Solo se aplica con `turn_detection: "server_vad"`; se ignora con `semantic_vad`, `none` y el modo Live. Escriba el entero entre comillas en YAML. |
 | `options.input_transcription_model` | string | `"gpt-transcribe"` | Transcribe la voz de los participantes para el registro de artefactos. Defina `"none"` para desactivarla. |
 | `options.realtime_auth_header` | string | `"Authorization"` | Encabezado usado en el WebSocket Realtime. Defina `"api-key"` para Azure OpenAI y algunas pasarelas. |
 
@@ -433,6 +434,7 @@ La voz del modo 2 se factura por **duración del audio**, así que `pricing.live
 - [Configuración del servidor y proveedores](/docs/ai-agent/configuration): estructura de proveedores, matriz de capacidades y BYOK.
 - [Guía del proveedor Google Gemini](/docs/ai-agent/providers/google)
 - [Guía del proveedor Microsoft Azure](/docs/ai-agent/providers/azure): ejecutar el agente en Azure OpenAI con `provider: "openai"`.
+- [Guía del proveedor xAI Grok Voice](/docs/ai-agent/providers/xai)
 - [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation)
 - [Resumen de reuniones con IA](/docs/ai-agent/meeting-summarization)
 - [Capacidades y límites del agente](/docs/ai-agent/tools-and-capabilities): conjunto de herramientas compartido por ambas arquitecturas de agente.

@@ -1,7 +1,7 @@
 ---
 title: "Configuración del servidor de Insights: config.yaml, proveedores, modelos y precios"
-description: "Referencia completa para configurar la plataforma Insights de plugNmeet en su servidor: cuentas de proveedor de Azure, Google y OpenAI, los seis servicios, límites de idiomas, tablas de precios, artifacts_settings y BYOK por sala."
-keywords: [configuración de plugnmeet, proveedores de insights, configuración de transcripción, configuración de traducción, configuración de síntesis de voz, configuración de openai realtime, configuración de gemini live, configuración de azure cognitive services, precios del agente de ia, artifacts settings, byok proveedor de ia, servidor de ia autoalojado, avatar beyond presence, avatar ia anam, avatar simli, avatar tavus, avatar heygen, avatar livekit datastream, servidor de avatar websocket, configuracion avatar ia]
+description: "Configure proveedores, modelos, precios, artefactos y BYOK por sala en plugNmeet Insights, incluido xAI Grok Voice para el agente de IA."
+keywords: [configuración de plugnmeet, proveedores de insights, configuración xai grok voice, precios agente grok voice, configuración de transcripción, configuración de traducción, configuración de síntesis de voz, configuración de openai realtime, configuración de gemini live, configuración de azure cognitive services, precios del agente de ia, artifacts settings, byok proveedor de ia, servidor de ia autoalojado, avatar beyond presence, avatar ia anam, avatar simli, avatar tavus, avatar heygen, avatar livekit datastream, servidor de avatar websocket, configuracion avatar ia]
 sidebar_label: Configuración del servidor y proveedores
 sidebar_position: 9
 ---
@@ -18,7 +18,7 @@ Esta página es la referencia para los administradores del servidor. Explica có
 
 La sección `insights` tiene dos partes:
 
-1. **`providers`**: sus cuentas de proveedor, agrupadas por tipo (`azure`, `google`, `openai`). Cada cuenta tiene un `id` único y sus credenciales.
+1. **`providers`**: sus cuentas de proveedor, agrupadas por tipo (`azure`, `google`, `openai`, `xai`) o por proveedor de avatar. Cada cuenta tiene un `id` único y sus credenciales.
 2. **`services`**: las funciones que usan esas cuentas. Cada entrada de servicio indica el proveedor, el `id` de la cuenta, sus `options` y su `pricing`.
 
 Esta separación permite definir una credencial una sola vez y reutilizarla en varios servicios, o usar una cuenta distinta por servicio, por ejemplo Azure para la voz y Google para el resumen.
@@ -112,13 +112,13 @@ Sustituya los nombres de modelo y los identificadores de voz por valores a los q
 
 | Clave | Tipo | Obligatoria | Descripción |
 | --- | --- | --- | --- |
-| `providers.<type>` | lista | Sí | Tipo de proveedor: `azure`, `google`, `openai` o un proveedor de avatar (`beyond_presence`, `anam`, `simli`, `tavus`, `heygen`, `livekit_datastream`, `websocket`). |
+| `providers.<type>` | lista | Sí | Tipo de proveedor: `azure`, `google`, `openai`, `xai` o un proveedor de avatar (`beyond_presence`, `anam`, `simli`, `tavus`, `heygen`, `livekit_datastream`, `websocket`). |
 | `id` | string | Sí | Nombre único de esta cuenta. Los servicios lo referencian. |
 | `credentials.api_key` | string | Sí | Clave de API del proveedor. |
 | `credentials.region` | string | Solo Azure | Región de Azure para los recursos de voz y de traducción. |
-| `options.endpoint` | string | No | URL base personalizada. Se usa para el endpoint global del traductor de Azure, para pasarelas compatibles con OpenAI, para servidores autoalojados y para pasarelas de avatar. Debe ser una URL HTTPS o WSS pública; se rechazan los hosts privados, las cadenas de consulta y los fragmentos. Si sustituye el endpoint de Tavus, debe conservar el segmento de ruta `/v2`; si sustituye el de HeyGen, el segmento `/v1/sessions`. Es obligatorio en `livekit_datastream` y `websocket`. |
+| `options.endpoint` | string | No | URL base personalizada. Se usa para el endpoint global del traductor de Azure, para pasarelas compatibles con OpenAI o xAI, para servidores autoalojados y para pasarelas de avatar. Debe ser una URL HTTPS o WSS pública; se rechazan los hosts privados, las cadenas de consulta y los fragmentos. Si sustituye el endpoint de Tavus, debe conservar el segmento de ruta `/v2`; si sustituye el de HeyGen, el segmento `/v1/sessions`. Es obligatorio en `livekit_datastream` y `websocket`. |
 | `options.avatar_id` | string | Solo proveedores de avatar | Avatar o rostro predeterminado de la cuenta. Se usa cuando la sala no define `avatar_id`. |
-| `options.auth_header` | string | Solo proveedores de avatar | Encabezado que transporta la clave en una pasarela propia, por ejemplo `x-api-key`. |
+| `options.auth_header` | string | OpenAI, xAI y proveedores de avatar | Encabezado que transporta la clave en una pasarela propia, por ejemplo `x-api-key`. |
 
 Los avatares se configuran como cuentas propias dentro de `insights.providers`, separadas de las cuentas de LLM:
 
@@ -178,22 +178,23 @@ Guarde las claves de API en un lugar seguro y restrinja los permisos de archivo 
 
 No todos los proveedores implementan todos los servicios. Asigne cada servicio a una cuenta que lo admita.
 
-| Servicio | `google` (Gemini) | `openai` (OpenAI y servidores compatibles o autoalojados) | `azure` (Cognitive Services nativos) |
-| --- | --- | --- | --- |
-| `transcription` | Sí, Gemini Live | Sí, WebSocket Realtime | Sí, voz a texto de Azure |
-| `translation` | Sí, chat en modo JSON | Sí, chat en modo JSON | Sí, Azure Translator |
-| `speech-synthesis` | Sí, Gemini TTS | Sí, `/v1/audio/speech` | Sí, voz neuronal por idioma |
-| `ai_text_chat` | Sí | Sí | No |
-| `meeting_summarizing` | Sí, trabajo por lotes con la API de archivos | Sí, transcripción por bloques más LLM | No |
-| `ai_agent` | Sí, Gemini Live | Sí, SDK Realtime o Live con delegación | No |
+| Servicio | `google` (Gemini) | `openai` (OpenAI y servidores compatibles o autoalojados) | `azure` (Cognitive Services nativos) | `xai` (Grok Voice) |
+| --- | --- | --- | --- | --- |
+| `transcription` | Sí, Gemini Live | Sí, WebSocket Realtime | Sí, voz a texto de Azure | No |
+| `translation` | Sí, chat en modo JSON | Sí, chat en modo JSON | Sí, Azure Translator | No |
+| `speech-synthesis` | Sí, Gemini TTS | Sí, `/v1/audio/speech` | Sí, voz neuronal por idioma | No |
+| `ai_text_chat` | Sí | Sí | No | No |
+| `meeting_summarizing` | Sí, trabajo por lotes con la API de archivos | Sí, transcripción por bloques más LLM | No | No |
+| `ai_agent` | Sí, Gemini Live | Sí, SDK Realtime o Live con delegación | No | Sí, Grok Voice |
 
-`azure` nativo cubre solo los tres servicios de voz y no tiene motor de LLM. Para ejecutar `ai_text_chat`, `meeting_summarizing` y `ai_agent` en Azure, añada un recurso de Azure OpenAI como cuenta de `providers.openai` con `auth_header: "api-key"`; consulte la [guía de Microsoft Azure](/docs/ai-agent/providers/azure). Se admite combinar proveedores por servicio y cada servicio mantiene su propia tabla de precios.
+El proveedor `xai` solo admite el agente de IA. Sus modelos auxiliares se usan para resúmenes, evaluación de pronunciación y lectura de imágenes, pero no implementa el servicio independiente `meeting_summarizing`. `azure` nativo cubre solo los tres servicios de voz y no tiene motor de LLM. Para ejecutar `ai_text_chat`, `meeting_summarizing` y `ai_agent` en Azure, añada un recurso de Azure OpenAI como cuenta de `providers.openai` con `auth_header: "api-key"`; consulte la [guía de Microsoft Azure](/docs/ai-agent/providers/azure). Se admite combinar proveedores por servicio y cada servicio mantiene su propia tabla de precios.
 
 Guías específicas por proveedor:
 
 - [Guía del proveedor Google Gemini](/docs/ai-agent/providers/google): los seis servicios con una sola cuenta.
 - [Guía del proveedor OpenAI y autoalojados](/docs/ai-agent/providers/openai): OpenAI Cloud, servidores compatibles con OpenAI (vLLM, Ollama, LiteLLM, Kokoro) y enrutamiento con varias cuentas.
 - [Guía del proveedor Microsoft Azure](/docs/ai-agent/providers/azure): servicios de voz nativos más Azure OpenAI para los servicios de LLM.
+- [Guía del proveedor xAI Grok Voice](/docs/ai-agent/providers/xai): agente de voz en tiempo real, modelos auxiliares y precio por entrada de texto.
 
 ## `insights.services`
 
@@ -320,36 +321,37 @@ Aquí suele bastar con un `summarize_model` más económico, porque solo comprim
 
 | Clave | Tipo | Descripción |
 | --- | --- | --- |
-| `provider` | string | Tipo de proveedor que se usa: `google` u `openai`. |
+| `provider` | string | Tipo de proveedor que se usa: `google`, `openai` o `xai`. |
 | `id` | string | Identificador de la cuenta definida en `providers`. |
-| `options.realtime_model` | string | Modelo de la sesión de voz bidireccional (audio de entrada y de salida). Lo usan ambos proveedores. |
+| `options.realtime_model` | string | Modelo de la sesión de voz bidireccional (audio de entrada y de salida). Google, OpenAI Realtime y xAI usan esta opción. |
 | `options.live_model` | string | Solo OpenAI. Modelo de voz para el SDK Live. Úselo en lugar de `realtime_model` cuando quiera el SDK Live. Requiere `delegation_model`. |
 | `options.delegation_model` | string | Solo OpenAI Live. Modelo de texto que recibe las llamadas a herramientas del modelo de voz. Obligatorio cuando se define `live_model`. |
-| `options.summarize_model` | string | Modelo de texto usado una vez al final de la sesión para refinar el artefacto `AI_AGENT_SESSION_SUMMARY`. Si no se define, el servidor usa el `summarize_model` de `ai_text_chat` o de `meeting_summarizing` del mismo proveedor y, si tampoco existe, un resumen local determinista. |
-| `options.speech_eval_model` | string | Modelo de audio del examinador de pronunciación `evaluate_speech`. Con `none` se desactiva la evaluación: la herramienta no se registra y la instrucción de sesión omite su regla. Predeterminados: `gemini-3.8-flash` (Google), `gpt-audio-1.5` (OpenAI). |
+| `options.summarize_model` | string | Modelo de texto que refina el artefacto `AI_AGENT_SESSION_SUMMARY`. xAI usa `grok-4.7` como predeterminado; Google y OpenAI pueden usar el modelo de resumen de `ai_text_chat` o `meeting_summarizing` antes de recurrir a un resumen local determinista. |
+| `options.speech_eval_model` | string | Modelo de audio del examinador `evaluate_speech`. Use `none` para desactivarlo. Predeterminados: `gemini-3.8-flash` (Google), `gpt-audio-1.5` (OpenAI) y `grok-4.7` (xAI; la entrada de audio requiere acceso de equipo o de cuenta en xAI). |
 | `options.speech_eval_provider` | string | Ejecuta el examinador en otra cuenta: `azure` selecciona la cuenta de Pronunciation Assessment de la plataforma. Sin definir, se mantiene el proveedor realtime. |
 | `options.speech_eval_account_id` | string | `id` de la cuenta en `providers.azure` que se usará con `speech_eval_provider: azure` cuando haya varias cuentas de Azure. |
-| `options.vision_model` | string | Modelo multimodal que lee páginas escaneadas e imágenes de conocimiento. Sin definir, reutiliza `summarize_model`; con `none` solo se usa el texto incrustado. |
-| `options.default_voice` | string | Identificador de voz usado cuando la sala no define `voice`. Debe ser una voz compatible con su proveedor. |
+| `options.vision_model` | string | Modelo que lee páginas escaneadas e imágenes de conocimiento. xAI usa un modelo auxiliar REST; su sesión realtime no recibe imágenes de la pizarra. Sin definir, usa el modelo de resumen del proveedor o su valor predeterminado; `none` desactiva la lectura de imágenes. |
+| `options.default_voice` | string | Identificador de voz usado cuando la sala no define `voice`. Debe ser una voz compatible con su proveedor. xAI usa `luna` como predeterminada. |
 | `options.turn_detection` | string | Solo OpenAI Realtime. `semantic_vad` (predeterminado), `server_vad` o `none`. Los servidores autoalojados suelen necesitar `server_vad` o `none`. |
+| `options.silence_duration_ms` | string | Ventana de silencio al final del habla, en milisegundos. Predeterminado: `1000`. Se aplica a Google Live y a OpenAI Realtime con `turn_detection: "server_vad"`. OpenAI la ignora con `semantic_vad`, `none` y el modo Live. Escriba el entero entre comillas en YAML. |
 | `options.input_transcription_model` | string | Solo OpenAI Realtime. Modelo de transcripción de la voz del alumno. Use `none` para desactivar la transcripción de entrada. |
-| `options.realtime_auth_header` | string | Solo OpenAI Realtime. Nombre del encabezado de la clave de API, por ejemplo `api-key` en algunas pasarelas. |
+| `options.realtime_auth_header` | string | OpenAI Realtime y xAI. Nombre del encabezado de la clave de API, por ejemplo `api-key` en algunas pasarelas. |
 | `options.avatar_provider` | string | Avatar en tiempo real predeterminado: `beyond_presence`, `anam`, `simli`, `tavus`, `heygen`, `livekit_datastream` o `websocket`. Las salas pueden sustituirlo. |
 | `options.avatar_id` | string | Avatar o rostro predeterminado de `avatar_provider`. |
 | `options.avatar_account_id` | string | `id` de la cuenta en `providers.<avatar_provider>` de la que se toma la clave. |
 | `pricing` | mapa | Tabla de precios por modelo usada para las estimaciones de costo en `AI_AGENT_USAGE` y `AI_AGENT_AVATAR_USAGE`. Vea a continuación. |
 
-#### Cómo elegir Google u OpenAI para el agente de voz
+#### Cómo elegir un proveedor para el agente de voz
 
-| Aspecto | Google | OpenAI |
-| --- | --- | --- |
-| Sesión de voz | `realtime_model` | `realtime_model` (SDK Realtime) o `live_model` (SDK Live) |
-| Modelo para delegar herramientas | Gestionado por el proveedor con `realtime_model` | Se requiere `delegation_model` con el SDK Live |
-| Resumen | `summarize_model` | `summarize_model` |
-| Examinador de pronunciación | `speech_eval_model` (o `speech_eval_provider: azure`) | `speech_eval_model` (o `speech_eval_provider: azure`) |
-| Lectura de imágenes | `vision_model`; si no, `summarize_model` | `vision_model`; si no, `summarize_model` |
-| Opciones de detección de turnos | Valor predeterminado del proveedor | `semantic_vad`, `server_vad`, `none` |
-| Forma de facturación | Por token y por modalidad | Realtime: por token. Live: por minuto en voz y por token en delegación. |
+| Aspecto | Google | OpenAI | xAI |
+| --- | --- | --- | --- |
+| Sesión de voz | `realtime_model` | `realtime_model` (SDK Realtime) o `live_model` (SDK Live) | `realtime_model` (`grok-voice-3.0` predeterminado) |
+| Modelo para delegar herramientas | Gestionado por el proveedor | Se requiere `delegation_model` con el SDK Live | Gestionado por el proveedor |
+| Resumen | `summarize_model` | `summarize_model` | `summarize_model` (`grok-4.7` predeterminado) |
+| Examinador de pronunciación | `speech_eval_model` (o `speech_eval_provider: azure`) | `speech_eval_model` (o `speech_eval_provider: azure`) | `speech_eval_model` (`grok-4.7` predeterminado; requiere acceso de cuenta para audio) |
+| Lectura de imágenes | `vision_model`; si no, `summarize_model` | `vision_model`; si no, `summarize_model` | Modelo auxiliar REST; no recibe imágenes realtime de la pizarra |
+| Opciones de detección de turnos | Valor predeterminado del proveedor | `semantic_vad`, `server_vad`, `none` | Gestionadas por el proveedor |
+| Forma de facturación | Por token y por modalidad | Realtime: por token. Live: por minuto en voz y por token en delegación. | Por minuto y por entrada de texto en voz; modelos auxiliares por token. |
 
 Cualquier nombre de modelo que empiece por `gpt-live` usa el SDK Live. El resto de los modelos de OpenAI usan el SDK Realtime, incluidos los servidores autoalojados compatibles con OpenAI.
 
@@ -390,6 +392,17 @@ pricing:
     input_price_per_million_tokens: 0.25
     output_price_per_million_tokens: 2.00
 ```
+
+Grok Voice de xAI cobra por la duración de la conexión y por cada entrada de texto. Defina ambas tarifas bajo la misma clave de precios realtime:
+
+```yaml
+pricing:
+  realtime_model:
+    price_per_minute: 0.08
+    price_per_text_item: 0.004
+```
+
+Con estas tarifas de ejemplo, 12 entradas de texto suman `$0.048` al costo por duración. El desglose de uso indica la cantidad en `text_items` y su costo en millonésimas en `text_items_cost_micros`; consulte la [guía de xAI Grok Voice](/docs/ai-agent/providers/xai).
 
 Un examinador con precio por duración (Azure Pronunciation Assessment) usa una tarifa de duración: una sola tarifa cubre la evaluación base y la prosodia.
 
@@ -545,6 +558,7 @@ Las funciones basadas en texto, como la traducción del chat y el chat de texto 
 - [Guía del proveedor Google Gemini](/docs/ai-agent/providers/google)
 - [Guía del proveedor OpenAI y autoalojados](/docs/ai-agent/providers/openai)
 - [Guía del proveedor Microsoft Azure](/docs/ai-agent/providers/azure)
+- [Guía del proveedor xAI Grok Voice](/docs/ai-agent/providers/xai)
 - [Subtítulos en vivo, STT y traducción](/docs/ai-agent/speech-to-text-and-translation)
 - [Resumen de reuniones con IA](/docs/ai-agent/meeting-summarization)
 - [Chat de IA en la reunión](/docs/ai-agent/ai-text-chat)
