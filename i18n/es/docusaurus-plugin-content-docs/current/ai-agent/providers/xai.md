@@ -8,7 +8,7 @@ sidebar_position: 5
 
 # Guía del proveedor xAI Grok Voice
 
-El proveedor `xai` ejecuta el agente de IA de plugNmeet con Grok Voice. Admite la sesión de voz a voz en tiempo real y las solicitudes auxiliares del agente para resúmenes, evaluación de pronunciación y lectura de imágenes de conocimiento. **No** implementa `ai_text_chat`, transcripción, traducción, síntesis de voz ni el servicio independiente `meeting_summarizing`.
+El proveedor `xai` ejecuta el agente de IA de plugNmeet con Grok Voice. Admite la sesión de voz a voz en tiempo real y las solicitudes auxiliares del agente para resúmenes y lectura de imágenes de conocimiento. **No** admite la evaluación de pronunciación ni implementa `ai_text_chat`, transcripción, traducción, síntesis de voz o el servicio independiente `meeting_summarizing`.
 
 ## Cuenta del proveedor y agente de IA
 
@@ -32,7 +32,6 @@ insights:
       options:
         realtime_model: "grok-voice-3.0"
         summarize_model: "grok-4.7"
-        speech_eval_model: "grok-4.7"
         vision_model: "grok-4.7"
         default_voice: "luna"
       pricing:
@@ -42,9 +41,6 @@ insights:
         summarize_model:
           input_price_per_million_tokens: 2.00
           cached_input_price_per_million_tokens: 0.50
-          output_price_per_million_tokens: 6.00
-        speech_eval_model:
-          input_price_per_million_tokens: 2.00
           output_price_per_million_tokens: 6.00
         vision_model:
           input_price_per_million_tokens: 2.00
@@ -60,7 +56,6 @@ El endpoint de la cuenta es opcional. El endpoint de voz en tiempo real predeter
 | --- | --- | --- |
 | `realtime_model` | `grok-voice-3.0` | Modelo de voz a voz de Grok Voice en tiempo real. |
 | `summarize_model` | `grok-4.7` | Modelo de texto que redacta el resumen de la sesión del agente. |
-| `speech_eval_model` | `grok-4.7` | Modelo de audio para evaluar la pronunciación. Use `none` para desactivarlo. El uso de audio con `grok-4.7` requiere acceso de equipo o de cuenta en xAI. |
 | `vision_model` | `grok-4.7`, o `summarize_model` si se configuró | Modelo que lee páginas escaneadas e imágenes de conocimiento aprobadas. Use `none` para desactivar la lectura de imágenes. |
 | `default_voice` | `luna` | Voz que se usa si la sala no define `ai_agent_features.voice`. |
 
@@ -99,7 +94,7 @@ La entrada `session` de `AI_AGENT_SESSION_SUMMARY` muestra el recuento y su cost
 
 `prompt_tokens` y `completion_tokens` pueden ser cero aunque el costo total estimado incluya duración y entradas de texto. `text_items` es un recuento, no una cantidad de tokens. `text_items_cost_micros` es el costo total de esas entradas en millonésimas de la unidad monetaria (`48000` equivale a `$0.048`). Si no se configura un `price_per_text_item` aplicable, se informa el recuento, pero el componente de costo es `0`. Si ve `text_items: "12"` y `text_items_cost_micros: "0"`, compruebe que la tarifa esté en el bloque de precios realtime activo; en ese caso, el total solo refleja la duración. En sesiones BYOK se conserva el recuento de uso, pero se omiten los costos estimados para la plataforma. Consulte [Resúmenes y artefactos de uso](/docs/ai-agent/artifacts-and-billing#calculo-de-costos-por-modalidad).
 
-Las solicitudes auxiliares de resumen, evaluación de pronunciación y lectura de imágenes informan el uso de tokens y utilizan sus respectivos bloques de precios por modelo. Las tarifas publicadas de Grok 4.7 incluidas en el ejemplo del servidor son `$2.00` por millón de tokens de entrada (incluidas las imágenes), `$0.50` por millón de tokens de entrada en caché y `$6.00` por millón de tokens de salida. El ejemplo no define una tarifa de entrada de audio aparte para la evaluación de pronunciación; por eso, el audio usa la tarifa de entrada configurada, salvo que se indique otra.
+Las solicitudes auxiliares de resumen y lectura de imágenes informan el uso de tokens y utilizan sus respectivos bloques de precios por modelo. Las tarifas publicadas de Grok 4.7 incluidas en el ejemplo del servidor son `$2.00` por millón de tokens de entrada (incluidas las imágenes), `$0.50` por millón de tokens de entrada en caché y `$6.00` por millón de tokens de salida.
 
 ## Páginas relacionadas
 

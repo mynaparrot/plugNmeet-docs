@@ -8,7 +8,7 @@ sidebar_position: 5
 
 # xAI Grok Voice Provider Guide
 
-The `xai` provider runs the plugNmeet AI Agent on Grok Voice. It supports the realtime speech-to-speech session and the agent's auxiliary summary, speech-evaluation, and knowledge-image requests. It does **not** implement `ai_text_chat`, transcription, translation, speech synthesis, or the separate `meeting_summarizing` service.
+The `xai` provider runs the plugNmeet AI Agent on Grok Voice. It supports the realtime speech-to-speech session and the agent's auxiliary summary and knowledge-image requests. It does not support speech evaluation or implement `ai_text_chat`, transcription, translation, speech synthesis, or the separate `meeting_summarizing` service.
 
 ## Provider Account and AI Agent
 
@@ -32,7 +32,6 @@ insights:
       options:
         realtime_model: "grok-voice-3.0"
         summarize_model: "grok-4.7"
-        speech_eval_model: "grok-4.7"
         vision_model: "grok-4.7"
         default_voice: "luna"
       pricing:
@@ -42,9 +41,6 @@ insights:
         summarize_model:
           input_price_per_million_tokens: 2.00
           cached_input_price_per_million_tokens: 0.50
-          output_price_per_million_tokens: 6.00
-        speech_eval_model:
-          input_price_per_million_tokens: 2.00
           output_price_per_million_tokens: 6.00
         vision_model:
           input_price_per_million_tokens: 2.00
@@ -60,7 +56,6 @@ The account endpoint is optional. The default realtime endpoint is `wss://api.gr
 | --- | --- | --- |
 | `realtime_model` | `grok-voice-3.0` | Realtime Grok Voice speech-to-speech model. |
 | `summarize_model` | `grok-4.7` | Text model used for the agent's session summary. |
-| `speech_eval_model` | `grok-4.7` | Audio model for pronunciation evaluation. Set to `none` to disable it. Using audio input with `grok-4.7` requires xAI team/account access. |
 | `vision_model` | `grok-4.7`, or `summarize_model` when configured | Model for reading scanned pages and knowledge images. Set to `none` to disable image reading. |
 | `default_voice` | `luna` | Voice used when the room does not set `ai_agent_features.voice`. |
 
@@ -99,7 +94,7 @@ The `session` entry in `AI_AGENT_SESSION_SUMMARY` reports the count and its cost
 
 `prompt_tokens` and `completion_tokens` can be zero while the total estimate includes duration and text-item costs. `text_items` is a count, not a token count. `text_items_cost_micros` is the total item charge in millionths of the currency unit (`48000` is `$0.048`). If no matching `price_per_text_item` is configured, the count is still reported but its cost component is `0`. If you see `text_items: "12"` with `text_items_cost_micros: "0"`, check that the rate is in the active realtime pricing block; the total then reflects duration only. For BYOK sessions, usage counts remain available while platform cost estimates are omitted. See [Summaries & Usage Artifacts](/docs/ai-agent/artifacts-and-billing#per-modality-cost-accounting).
 
-Auxiliary summary, speech-evaluation, and image-reading requests report token usage and use their respective model pricing blocks. xAI's published Grok 4.7 rates in the server sample are `$2.00` per million input tokens (including images), `$0.50` per million cached input tokens, and `$6.00` per million output tokens. The sample does not set a separate audio-input rate for speech evaluation, so audio input uses the configured input rate unless you provide another rate.
+Auxiliary summary and image-reading requests report token usage and use their respective model pricing blocks. xAI's published Grok 4.7 rates in the server sample are `$2.00` per million input tokens (including images), `$0.50` per million cached input tokens, and `$6.00` per million output tokens.
 
 ## Related Pages
 
