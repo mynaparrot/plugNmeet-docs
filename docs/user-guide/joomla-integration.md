@@ -164,10 +164,6 @@ You have two menu item types under **Plug N Meet**:
 -   **An admin in the main room is an observer, not the assigned participant.** Microphone, private chat and AI chat are unavailable; public chat works. Moderator agent controls stay available.
 :::
 
-:::info AI Agent Availability (beta)
-The plugNmeet AI Agent (a 1-on-1 voice and whiteboard assistant) is still in **beta** and has not been released for general availability. The Joomla integration details in this section describe the beta implementation and may change before general release. In beta it is configured per room with a **Room mode** setting. See the [AI Agent overview](/docs/ai-agent/overview) and the [Developer & API Guide](/docs/ai-agent/developer-guide).
-:::
-
 The agent runs on your plugNmeet server, so the server must have the AI Agent service enabled — either the plugNmeet hosted AI service or your own provider (BYOK). Joomla cannot start a session without it.
 
 **Global configuration** (**System > Global Configuration > plugNmeet > AI Agent**):

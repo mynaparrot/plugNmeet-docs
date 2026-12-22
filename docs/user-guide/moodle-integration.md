@@ -123,10 +123,6 @@ plugNmeet is packed with tools to foster interaction and collaboration.
 -   **An admin in the main room is an observer, not the assigned participant.** Microphone, private chat and AI chat are unavailable; public chat works. Moderator agent controls stay available.
 :::
 
-:::info AI Agent Availability (beta)
-The plugNmeet AI Agent is still in **beta** and has not been released for general availability. Everything in this section describes the beta Moodle plugin implementation and may change before general release. See the [AI Agent overview](/docs/ai-agent/overview) and the [Education guide](/docs/ai-agent/educator-guide).
-:::
-
 The AI agent is a realtime voice tutor that runs on your plugNmeet server. Moodle adds two things on top of it: an **AI Autonomous Tutor** activity mode that turns the whole activity into a private 1-on-1 study room, and an optional in-room agent for standard conference activities.
 
 ### Prerequisites and Site-Wide Settings
@@ -210,7 +206,7 @@ AI sessions are reported from the session summary artifact that the server gener
 -   **Guest access**: still governed by the site-wide guest switch and the per-activity checkbox. In AI tutor activities guest access forces open session mode, since guests can never be controlled users.
 -   **Hard limits** enforced by the plugin: 32 assigned students per controlled session; concurrent sessions capped by the site setting; 1–120 minutes per session; 200-character lesson topic; 3–12 turn re-anchoring; 0–20 per mandatory action; 16 milestones of 240 characters; two MCP servers, HTTPS only, with up to 16 headers.
 -   **Encryption**: AI tutor rooms are created with end-to-end encryption disabled, because the server has to process the audio.
--   Because this is a beta integration, test AI sessions, completion rules, and grades on a test course before using them for real assessment.
+-   Test AI sessions, completion rules, and grades in a test course before using them for real assessment.
 
 ---
 

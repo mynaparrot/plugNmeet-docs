@@ -18,10 +18,6 @@ It works as agentic AI inside your WebRTC room — it doesn't just answer, it ac
 
 <AiAgentShowcase />
 
-:::info Under Active Development
-Live transcription, translation, AI Text Chat, and meeting summarization are stable. Only the voice AI Agent is still under active development. One-click support for **Moodle, WordPress, and Joomla** will come after release. Until then, setup is done through the plugNmeet API.
-:::
-
 ## What the AI Agent Does
 
 - **Talks by voice.** Have a real conversation. You can interrupt it at any time.

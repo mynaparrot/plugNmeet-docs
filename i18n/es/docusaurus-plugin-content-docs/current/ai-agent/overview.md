@@ -18,10 +18,6 @@ Funciona como IA agéntica dentro de su sala WebRTC: no solo responde, sino que 
 
 <AiAgentShowcase locale="es" />
 
-:::info En desarrollo activo
-La transcripción en vivo, la traducción, el chat de texto con IA y el resumen de reuniones son funciones estables. Solo el agente de IA por voz sigue en desarrollo activo. La integración con un solo clic en **Moodle, WordPress y Joomla** llegará tras el lanzamiento. Mientras tanto, la configuración se realiza mediante la API de plugNmeet.
-:::
-
 ## Qué hace el agente de IA
 
 - **Habla por voz.** Mantenga una conversación natural. Puede interrumpirlo en cualquier momento.

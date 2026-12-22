@@ -87,10 +87,6 @@ Algunas salas ofrecen un agente de IA individual para el aprendizaje o para expl
 
 Para saber más sobre el funcionamiento de las sesiones de IA, consulte [Educación y profesor virtual](/docs/ai-agent/educator-guide) y [Demostraciones de producto, ventas y negocios](/docs/ai-agent/business-and-use-cases).
 
-:::info En Desarrollo Activo
-El Agente de IA está en desarrollo activo, y los controles con un solo clic en los plugins de Moodle, WordPress y Joomla están previstos para una versión futura.
-:::
-
 ---
 
 ## Sección 3: Visualización de contenido

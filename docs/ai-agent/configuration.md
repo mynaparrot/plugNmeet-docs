@@ -10,10 +10,6 @@ sidebar_position: 9
 
 This page is the reference for server operators. It explains how to define AI provider accounts in `config.yaml`, how to map each Insights service to a provider and model, how pricing is declared, how artifacts are stored, and which limits the server enforces.
 
-:::info Under Active Development
-**Live transcription (STT), translation, speech synthesis (TTS), AI Text Chat, and meeting summarization are stable production features**, and their configuration keys are documented below. Only the Voice AI Agent (`ai_agent`) and the newer agentic MCP tool-calling capabilities are under active development: keys, defaults, and supported providers for the agent may change before general release. One-click UI integration for **Moodle, WordPress, and Joomla plugins** is planned once the agent is finalized and released; until then, enable and configure the agent through the plugNmeet API.
-:::
-
 ## How Configuration Is Structured
 
 The `insights` section has two parts:

@@ -19,10 +19,6 @@ Every AI Agent session produces a summary and a usage artifact, plus a transcrip
 
 This page describes all three, with the exact field names used in `plugnmeet_room_artifacts.proto`.
 
-:::info Under Active Development
-**Live transcription (STT), translation, speech synthesis (TTS), AI Text Chat, and meeting summarization are stable production features**, and their artifact formats are stable. Only the Voice AI Agent (`ai_agent`) and the newer agentic MCP tool-calling capabilities are under active development: their artifact fields, and fields not yet listed here, may change before general release. One-click UI integration for **Moodle, WordPress, and Joomla plugins** is planned once the agent is finalized and released.
-:::
-
 ## How You Receive Artifacts
 
 1. The session ends, and the server writes the artifacts to the parent room.

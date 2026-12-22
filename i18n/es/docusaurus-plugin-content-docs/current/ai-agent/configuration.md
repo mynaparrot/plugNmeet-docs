@@ -10,10 +10,6 @@ sidebar_position: 9
 
 Esta página es la referencia para los administradores del servidor. Explica cómo definir cuentas de proveedor de IA en `config.yaml`, cómo asignar cada servicio de Insights a un proveedor y a un modelo, cómo se declaran los precios, dónde se almacenan los artefactos y qué límites aplica el servidor.
 
-:::info En desarrollo activo
-**La transcripción en vivo (STT), la traducción, la síntesis de voz (TTS), el chat de texto con IA y el resumen de reuniones son funciones estables de producción**, y sus claves de configuración se documentan a continuación. Solo el Agente de IA por voz (`ai_agent`) y la invocación de herramientas MCP por parte del agente siguen en desarrollo activo; sus claves, valores predeterminados y proveedores compatibles pueden cambiar antes del lanzamiento general. La integración con un solo clic en los plugins de **Moodle, WordPress y Joomla** está prevista para cuando el agente esté terminado y publicado; mientras tanto, se configura mediante la API de plugNmeet.
-:::
-
 ## Cómo se estructura la configuración
 
 La sección `insights` tiene dos partes:

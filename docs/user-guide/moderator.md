@@ -170,11 +170,7 @@ If the AI Agent is enabled for your room, it can hold one-on-one voice sessions 
 - **Pause and resume:** Use the AI controls to pause the agent while you speak, then resume it.
 - **Automatic sessions:** In some rooms, participants are routed to their own AI session automatically, and webcams and screen sharing are turned off.
 
-The AI Agent is configured through the API. For classroom and business workflows, see [Education & Virtual Teacher](/docs/ai-agent/educator-guide) and [Product Demos, Sales & Business](/docs/ai-agent/business-and-use-cases).
-
-:::info Under Active Development
-The AI Agent is under active development, and one-click controls in the Moodle, WordPress, and Joomla plugins are planned for a future release.
-:::
+For AI Agent classroom and business workflows, see [Education & Virtual Teacher](/docs/ai-agent/educator-guide) and [Product Demos, Sales & Business](/docs/ai-agent/business-and-use-cases).
 
 ### Transcription & Translation
 - **Activation:** Open the **More Options** menu (...) in the main footer control bar and select **Transcription & Translation**.

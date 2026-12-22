@@ -21,7 +21,7 @@ El plugin de plugNmeet es más que una simple forma de incrustar una videollamad
 *   **Análisis Avanzados Post-Sesión:** Vaya más allá de la simple asistencia. Obtenga informes detallados sobre la participación de los asistentes, el tiempo de habla y la calidad de la conexión, todo exportable a Excel.
 *   **Control Total de Activos:** Acceda, descargue y gestione fácilmente todos los activos de la sala, incluyendo grabaciones, transcripciones de voz y resúmenes de reuniones generados por IA.
 *   **Permisos Basados en Roles:** Utilice los roles de usuario estándar de WordPress para controlar quién puede unirse a las reuniones como moderador y quién puede gestionar las grabaciones.
-*   **Salas con agente de IA (beta):** Ejecute un agente autónomo de voz y pizarra 1 a 1, o deje que un agente se una a una conferencia normal, desde la misma pantalla de configuración de la sala.
+*   **Salas con agente de IA:** Ejecute un agente autónomo de voz y pizarra 1 a 1, o deje que un agente se una a una conferencia normal, desde la misma pantalla de configuración de la sala.
 *   **Amigable para Desarrolladores:** Amplíe la funcionalidad del plugin conectándose a eventos de webhook para procesar datos de sus reuniones en tiempo real.
 
 ---
@@ -116,7 +116,7 @@ Esta pestaña ofrece una amplia gama de ajustes para controlar funcionalidades e
 - **Cifrado de Extremo a Extremo:** Habilite E2EE para una máxima seguridad.
 
 #### Insights e IA
-Esta pestaña contiene dos tarjetas. **Herramientas para reuniones de Insights e IA** (Insights & AI meeting tools) habilita la transcripción, la traducción del chat y los resúmenes de reuniones. **Agente de IA y sesión autónoma 1 a 1** (AI Agent & 1-on-1 autonomous session; beta, visible cuando el Agente de IA está habilitado en todo el sitio) contiene las instrucciones del agente, las salvaguardas, las herramientas del espacio de trabajo y los límites; véase la [Sección 4](#4-salas-con-agente-de-ia).
+Esta pestaña contiene dos tarjetas. **Herramientas para reuniones de Insights e IA** (Insights & AI meeting tools) habilita la transcripción, la traducción del chat y los resúmenes de reuniones. **Agente de IA y sesión autónoma 1 a 1** (AI Agent & 1-on-1 autonomous session, visible cuando el Agente de IA está habilitado en todo el sitio) contiene las instrucciones del agente, las salvaguardas, las herramientas del espacio de trabajo y los límites; véase la [Sección 4](#4-salas-con-agente-de-ia).
 
 #### Ajustes de bloqueo predeterminados
 Configure el estado inicial de "bloqueo" para varias funciones cuando un participante se une. Por ejemplo, puede iniciar la reunión con los micrófonos, webcams o la pizarra bloqueados para mantener el orden. Los moderadores pueden desbloquear estas funciones durante la reunión.
@@ -182,10 +182,6 @@ Ahora, todos sus enlaces directos a las salas se abrirán en un diseño limpio y
 -   **Los usuarios autorizados que no son administradores pasan directamente a su propia sesión 1 a 1.** En el modo controlado, un usuario autenticado que no está en la lista queda rechazado.
 -   **Cada participante tiene su propia sesión individual con el agente de IA.** Los participantes entran directamente en ella; los administradores pueden abrir cualquier sesión activa desde la sala principal para observar y ayudar.
 -   **Un administrador en la sala principal es observador, no el participante asignado.** El micrófono, el chat privado y el chat con IA no están disponibles; el chat público sí. Los controles de agente de moderador siguen disponibles.
-:::
-
-:::info Disponibilidad del Agente de IA (beta)
-El Agente de IA de plugNmeet sigue en fase beta y aún no está disponible de forma general. La integración con WordPress descrita en esta sección documenta la implementación beta y puede cambiar antes de su lanzamiento general. Consulte la [descripción general del Agente de IA](/docs/ai-agent/overview) y la [guía para desarrolladores y de la API](/docs/ai-agent/developer-guide).
 :::
 
 El agente se ejecuta en su servidor de plugNmeet, por lo que el servidor debe tener habilitado el servicio de Agente de IA: ya sea el servicio de IA alojado por plugNmeet o su propio proveedor (BYOK). Sin él, WordPress no puede iniciar una sesión.
@@ -279,7 +275,7 @@ La página de **Artefactos** contiene todos los demás archivos y datos generado
 - **Informes de Análisis:** Descargue análisis completos post-reunión en formato Excel, detallando la participación de los asistentes, tiempo de habla, calidad de la conexión y más.
 - **Resúmenes Generados por IA:** Acceda y descargue resúmenes de reuniones creados por la IA.
 - **Archivos de Transcripción:** Descargue transcripciones de voz a texto del audio de la reunión.
-- **Informes de Sesión de IA (beta)** (AI Session Reports): abra el artefacto de una sesión de agente 1 a 1 para ver su informe —puntuaciones, resumen narrativo, evaluación del cuestionario, registro de progreso, actividad en el espacio de trabajo, uso de tokens y uso del avatar— y expórtelo con **Descargar Excel** (Download Excel). Véase la [Sección 4](#4-salas-con-agente-de-ia).
+- **Informes de Sesión de IA** (AI Session Reports): abra el artefacto de una sesión de agente 1 a 1 para ver su informe —puntuaciones, resumen narrativo, evaluación del cuestionario, registro de progreso, actividad en el espacio de trabajo, uso de tokens y uso del avatar— y expórtelo con **Descargar Excel** (Download Excel). Véase la [Sección 4](#4-salas-con-agente-de-ia).
 
 ![Detalles del artefacto](/img/wordpress/8.png)
 

@@ -21,7 +21,7 @@ The plugNmeet plugin is more than just a way to embed a video call; it's a deep 
 *   **Advanced Post-Session Analytics:** Go beyond simple attendance. Get detailed reports on participant engagement, talk time, and connection quality, all exportable to Excel.
 *   **Full Asset Control:** Easily access, download, and manage all room assets, including recordings, speech transcripts, and AI-generated meeting summaries.
 *   **Role-Based Permissions:** Use standard WordPress user roles to control who can join meetings as a moderator and who can manage recordings.
-*   **AI Agent Rooms (beta):** Run an autonomous 1-on-1 voice and whiteboard agent, or let an agent join a normal conference, from the same room configuration screen.
+*   **AI Agent Rooms:** Run an autonomous 1-on-1 voice and whiteboard agent, or let an agent join a normal conference, from the same room configuration screen.
 *   **Developer Friendly:** Extend the plugin's functionality by hooking into webhook events to process real-time meeting data.
 
 ---
@@ -117,7 +117,7 @@ This tab provides a wide range of settings to control specific functionalities w
 - **End-to-End Encryption:** Enable E2EE for maximum security.
 
 #### Insights AI
-This tab holds two cards. **Insights & AI meeting tools** enables transcription, chat translation and meeting summaries. **AI Agent & 1-on-1 autonomous session** (beta, visible when the AI Agent is enabled site-wide) holds the agent instructions, guardrails, workspace tools and limits — see [Section 4](#4-ai-agent-rooms).
+This tab holds two cards. **Insights & AI meeting tools** enables transcription, chat translation and meeting summaries. **AI Agent & 1-on-1 autonomous session** (visible when the AI Agent is enabled site-wide) holds the agent instructions, guardrails, workspace tools and limits — see [Section 4](#4-ai-agent-rooms).
 
 #### Default Lock Settings
 Configure the initial "locked" state for various features when a participant joins. For example, you can start the meeting with microphones, webcams, or the whiteboard locked to maintain order. Moderators can unlock these features during the meeting.
@@ -183,10 +183,6 @@ Now, all your direct room links will open in a clean, professional layout using 
 -   **Allowed non-admin users go straight to their own 1-on-1 agent session.** In controlled mode, a logged-in user who is not on the list is denied.
 -   **Each participant has a separate 1-on-1 AI session.** Participants join their own session directly, while admins can open any running session from the main room to observe and help.
 -   **An admin in the main room is an observer, not the assigned participant.** Microphone, private chat and AI chat are unavailable; public chat works. Moderator agent controls stay available.
-:::
-
-:::info AI Agent Availability (beta)
-The plugNmeet AI Agent is still in beta and has not been released for general availability. The WordPress integration described in this section documents the beta implementation and may change before general release. See the [AI Agent overview](/docs/ai-agent/overview) and the [Developer & API Guide](/docs/ai-agent/developer-guide).
 :::
 
 The agent runs on your plugNmeet server, so the server must have the AI Agent service enabled — either the plugNmeet hosted AI service or your own provider (BYOK). WordPress cannot start a session without it.
@@ -280,7 +276,7 @@ The **Artifacts** page contains all other files and data generated during the se
 - **Analytics Reports:** Download comprehensive post-meeting analytics in Excel format, detailing participant engagement, talk time, connection quality, and more.
 - **AI-Generated Summaries:** Access and download meeting summaries created by the AI.
 - **Transcription Files:** Download speech-to-text transcripts of the meeting audio.
-- **AI Session Reports (beta):** Open a 1-on-1 agent session artifact to see its report — scores, narrative summary, quiz evaluation, progress log, workspace activity, token usage and avatar usage — and export it with **Download Excel**. See [Section 4](#4-ai-agent-rooms).
+- **AI Session Reports:** Open a 1-on-1 agent session artifact to see its report — scores, narrative summary, quiz evaluation, progress log, workspace activity, token usage and avatar usage — and export it with **Download Excel**. See [Section 4](#4-ai-agent-rooms).
 
 ![Artifact details](/img/wordpress/8.png)
 

@@ -19,10 +19,6 @@ Cada sesión del Agente de IA genera un resumen y un artefacto de uso, más la t
 
 Esta página describe los tres, con los nombres de campo exactos que se utilizan en `plugnmeet_room_artifacts.proto`.
 
-:::info En desarrollo activo
-**La transcripción en vivo (STT), la traducción, la síntesis de voz (TTS), el chat de texto con IA y el resumen de reuniones son funciones estables de producción**, y sus formatos de artefacto no están sujetos a cambios. Solo el Agente de IA por voz (`ai_agent`) y la invocación de herramientas MCP por parte del agente siguen en desarrollo activo; los campos de sus artefactos y otros detalles pueden cambiar antes del lanzamiento general. La integración con un solo clic en los plugins de **Moodle, WordPress y Joomla** está prevista para cuando el agente esté terminado y publicado.
-:::
-
 ## Cómo recibe los artefactos
 
 1. La sesión finaliza y el servidor escribe los artefactos en la sala principal.

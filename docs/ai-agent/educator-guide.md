@@ -10,10 +10,6 @@ sidebar_position: 2
 
 Every student learns at a different pace. The plugNmeet AI Agent gives each learner a patient, private 1-on-1 tutor inside your video classroom. The agent talks with the student, works through problems on the whiteboard, asks questions, and checks understanding with quizzes. You stay in control of the topic, the tone, and the schedule.
 
-:::info Under Active Development
-The AI Agent engine and its APIs are under active development. Features described here may change before general release. One-click UI integration for **Moodle, WordPress, and Joomla plugins** is planned once the feature is finalized and released. Your technical team can set up the feature through the plugNmeet API in the meantime.
-:::
-
 ## What the Agent Does in Your Class
 
 - **Explains** a concept in plain language, in the language you choose, at a speaking pace you set.

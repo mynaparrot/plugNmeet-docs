@@ -164,10 +164,6 @@ Dispone de dos tipos de menú en **Plug N Meet**:
 -   **Un administrador en la sala principal es observador, no el participante asignado.** El micrófono, el chat privado y el chat con IA no están disponibles; el chat público sí. Los controles de agente de moderador siguen disponibles.
 :::
 
-:::info Disponibilidad del agente de IA (beta)
-El Agente de IA de plugNmeet (un asistente de voz y pizarra 1 a 1) sigue en **beta** y aún no está disponible de forma general. Los detalles de la integración con Joomla descritos en esta sección corresponden a la implementación beta y pueden cambiar antes del lanzamiento general. En la beta se configura por sala con el ajuste **Modo de sala** (Room mode). Consulte la [descripción general del Agente de IA](/docs/ai-agent/overview) y la [guía para desarrolladores y de la API](/docs/ai-agent/developer-guide).
-:::
-
 El agente se ejecuta en su servidor plugNmeet, por lo que el servidor debe tener habilitado el servicio de Agente de IA, ya sea el servicio de IA alojado de plugNmeet o su propio proveedor (BYOK). Joomla no puede iniciar una sesión sin él.
 
 **Configuración global** (**Sistema > Configuración Global > plugNmeet > Agente de IA**):

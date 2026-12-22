@@ -87,10 +87,6 @@ Some rooms offer a one-on-one AI agent for learning or product exploration. You 
 
 For more about how AI sessions work, see [Education & Virtual Teacher](/docs/ai-agent/educator-guide) and [Product Demos, Sales & Business](/docs/ai-agent/business-and-use-cases).
 
-:::info Under Active Development
-The AI Agent is under active development, and one-click controls in the Moodle, WordPress, and Joomla plugins are planned for a future release.
-:::
-
 ---
 
 ## Section 3: Viewing Content

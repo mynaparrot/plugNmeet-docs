@@ -10,10 +10,6 @@ sidebar_position: 5
 
 Esta guía es la referencia técnica para integrar el Agente de IA de plugNmeet. Abarca la API de creación de salas para la comunicación entre servidores, los endpoints protobuf a los que accede el cliente de navegador dentro de la sala y el flujo de webhooks que permite mantener la continuidad entre sesiones.
 
-:::info En desarrollo activo
-El motor del Agente de IA y sus API están en desarrollo activo. Los nombres de los campos, las reglas de validación y el comportamiento de los endpoints pueden cambiar antes de la publicación general. La integración con un solo clic en los plugins de **Moodle, WordPress y Joomla** está prevista una vez que la función se finalice y se publique. Mientras tanto, realice la integración mediante la API que se describe a continuación.
-:::
-
 ## Dónde se ubica la configuración
 
 El Agente de IA se configura en el objeto `insights_features` de la sala, dentro de `ai_agent_features`. Este objeto se encuentra dentro de `metadata.room_features` cuando llama a [`/auth/room/create`](/docs/api/room/create).

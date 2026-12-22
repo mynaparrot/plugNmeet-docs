@@ -10,10 +10,6 @@ sidebar_position: 4
 
 This page explains what the AI Agent can see, which tools it can call, and how the platform keeps it on topic and resistant to misuse. Read it if you are evaluating the agent for a classroom, a product demo, or a regulated training program.
 
-:::info Under Active Development
-The AI Agent engine and its APIs are under active development. Tool names, limits, and guardrail thresholds described here reflect the current implementation and may change before general release. One-click UI integration for **Moodle, WordPress, and Joomla plugins** is planned once the feature is finalized and released.
-:::
-
 ## 1. Vision Scope: Whiteboard and Shared Notepad Only
 
 The agent's vision is deliberately narrow. It sees two workspaces:

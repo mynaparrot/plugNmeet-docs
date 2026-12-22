@@ -170,11 +170,7 @@ Si el Agente de IA está habilitado en su sala, puede mantener sesiones de voz i
 - **Pausar y reanudar:** Utilice los controles de IA para pausar al agente mientras usted habla y reanudarlo después.
 - **Sesiones automáticas:** En algunas salas, los participantes se dirigen automáticamente a su propia sesión de IA, y las cámaras web y la compartición de pantalla se desactivan.
 
-El Agente de IA se configura mediante la API. Para flujos de trabajo educativos y empresariales, consulte [Educación y profesor virtual](/docs/ai-agent/educator-guide) y [Demostraciones de producto, ventas y negocios](/docs/ai-agent/business-and-use-cases).
-
-:::info En Desarrollo Activo
-El Agente de IA está en desarrollo activo, y los controles con un solo clic en los plugins de Moodle, WordPress y Joomla están previstos para una versión futura.
-:::
+Para conocer los flujos de trabajo educativos y empresariales con el Agente de IA, consulte [Educación y profesor virtual](/docs/ai-agent/educator-guide) y [Demostraciones de producto, ventas y negocios](/docs/ai-agent/business-and-use-cases).
 
 ### Transcripción y traducción
 - **Activación:** Acceda al menú **Más Opciones** (...) y seleccione **Transcripción y Traducción**.

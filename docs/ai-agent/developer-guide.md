@@ -10,10 +10,6 @@ sidebar_position: 5
 
 This guide is the technical reference for integrating the plugNmeet AI Agent. It covers the server-to-server room creation API, the in-room protobuf endpoints used by the browser client, and the webhook flow for multi-session continuity.
 
-:::info Under Active Development
-The AI Agent engine and its APIs are under active development. Field names, validation rules, and endpoint behavior may change before general release. One-click UI integration for **Moodle, WordPress, and Joomla plugins** is planned once the feature is finalized and released. Until then, integrate through the API described below.
-:::
-
 ## Where the Configuration Lives
 
 The AI Agent is configured in the room's `insights_features` object, under `ai_agent_features`. The object sits inside `metadata.room_features` when you call [`/auth/room/create`](/docs/api/room/create).

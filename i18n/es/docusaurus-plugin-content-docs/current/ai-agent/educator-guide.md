@@ -10,10 +10,6 @@ sidebar_position: 2
 
 Cada alumno aprende a su propio ritmo. El Agente de IA de plugNmeet ofrece a cada estudiante un tutor individual, paciente y privado dentro de su aula virtual. El agente conversa con el alumno, resuelve problemas en la pizarra, hace preguntas y comprueba la comprensión con cuestionarios. Usted mantiene el control del tema, del tono y del horario.
 
-:::info En desarrollo activo
-El motor del Agente de IA y sus API están en desarrollo activo. Las funciones descritas aquí pueden cambiar antes de la publicación general. La integración con un solo clic en los plugins de **Moodle, WordPress y Joomla** está prevista para cuando la función esté terminada y publicada. Mientras tanto, su equipo técnico puede configurar la función mediante la API de plugNmeet.
-:::
-
 ## Qué hace el agente en su clase
 
 - **Explica** un concepto con un lenguaje sencillo, en el idioma que usted elija y a la velocidad de habla que establezca.

@@ -12,10 +12,6 @@ Product teams and sales teams lose time repeating the same demo, the same setup 
 
 This guide describes four business workflows and gives you templates you can adapt. It is written for SaaS founders, product marketers, sales teams, support engineers, and corporate trainers.
 
-:::info Under Active Development
-The AI Agent engine and its APIs are under active development. Settings and behavior may change before general release. One-click UI integration for **Moodle, WordPress, and Joomla plugins** is planned once the feature is finalized and released. Until then, your engineering team configures rooms through the plugNmeet API.
-:::
-
 ## How the Agent Fits a Sales or Support Call
 
 Each visitor is placed in a private 1-on-1 room with the agent. The agent can:

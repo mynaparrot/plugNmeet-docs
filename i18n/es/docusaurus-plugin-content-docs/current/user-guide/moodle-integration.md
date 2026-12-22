@@ -123,10 +123,6 @@ plugNmeet está repleto de herramientas para fomentar la interacción y la colab
 -   **Un administrador en la sala principal es observador, no el participante asignado.** El micrófono, el chat privado y el chat con IA no están disponibles; el chat público sí. Los controles de agente de moderador siguen disponibles.
 :::
 
-:::info Disponibilidad del agente de IA (beta)
-El agente de IA de plugNmeet sigue en **beta** y aún no se ha publicado para disponibilidad general. Todo lo que se describe en esta sección corresponde a la implementación beta del plugin de Moodle y puede cambiar antes del lanzamiento general. Consulte la [descripción general del agente de IA](/docs/ai-agent/overview) y la [guía para educadores](/docs/ai-agent/educator-guide).
-:::
-
 El agente de IA es un tutor de voz en tiempo real que se ejecuta en su servidor plugNmeet. Moodle permite usarlo de dos maneras: como tutor de apoyo dentro de una conferencia estándar o mediante el modo de actividad **tutor autónomo de IA**, que convierte la actividad en una sala de estudio privada 1 a 1.
 
 ### Requisitos previos y ajustes del sitio
@@ -210,7 +206,7 @@ Los informes de las sesiones de IA se basan en el resumen de la sesión que el s
 -   **Acceso de invitados**: sigue sujeto al interruptor global del sitio y a la casilla de cada actividad. En las actividades de tutor de IA, el acceso de invitados fuerza el modo de sesión abierta, ya que los invitados nunca pueden ser usuarios controlados.
 -   **Límites estrictos** que aplica el plugin: 32 estudiantes asignados por sesión controlada; sesiones simultáneas limitadas por el ajuste del sitio; de 1 a 120 minutos por sesión; tema de la lección de 200 caracteres; reconducción al tema cada 3 a 12 turnos; de 0 a 20 por acción obligatoria; 16 hitos de 240 caracteres; dos servidores MCP, solo por HTTPS y con hasta 16 cabeceras.
 -   **Cifrado**: las salas de tutor de IA se crean con el cifrado de extremo a extremo desactivado, porque el servidor tiene que procesar el audio.
--   Puesto que esta integración está en beta, pruebe las sesiones de IA, las reglas de finalización y las calificaciones en un curso de prueba antes de utilizarlas para una evaluación real.
+-   Pruebe las sesiones de IA, las reglas de finalización y las calificaciones en un curso de prueba antes de utilizarlas para una evaluación real.
 
 ---
 

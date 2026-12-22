@@ -10,10 +10,6 @@ sidebar_position: 4
 
 Esta página explica qué puede ver el Agente de IA, qué herramientas puede invocar y cómo la plataforma lo mantiene dentro del tema y protegido frente al uso indebido. Léala si está evaluando el agente para un aula, una demostración de producto o un programa de formación regulado.
 
-:::info En desarrollo activo
-El motor del Agente de IA y sus API están en desarrollo activo. Los nombres de las herramientas, los límites y los umbrales de las salvaguardas que se describen aquí reflejan la implementación actual y pueden cambiar antes de la publicación general. La integración con un solo clic en los plugins de **Moodle, WordPress y Joomla** está prevista para cuando la función esté terminada y publicada.
-:::
-
 ## 1. Alcance de la visión: solo la pizarra y el bloc de notas compartido
 
 La visión del agente es deliberadamente limitada. Ve dos espacios de trabajo:

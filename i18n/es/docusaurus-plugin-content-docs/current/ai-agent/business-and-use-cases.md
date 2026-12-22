@@ -12,10 +12,6 @@ Los equipos de producto y de ventas pierden tiempo repitiendo la misma demostrac
 
 Esta guía describe cuatro flujos de trabajo empresariales y ofrece plantillas que puede adaptar. Está dirigida a fundadores de SaaS, responsables de marketing de producto, equipos comerciales, ingenieros de soporte y formadores corporativos.
 
-:::info En desarrollo activo
-El motor del Agente de IA y sus API están en desarrollo activo. La configuración y el comportamiento pueden cambiar antes de la publicación general. La integración con un solo clic en los plugins de **Moodle, WordPress y Joomla** está prevista para cuando la función esté terminada y publicada. Mientras tanto, su equipo de ingeniería configura las salas mediante la API de plugNmeet.
-:::
-
 ## Cómo encaja el agente en una llamada de ventas o soporte
 
 Cada visitante se coloca en una sala privada 1 a 1 con el agente. El agente puede:
