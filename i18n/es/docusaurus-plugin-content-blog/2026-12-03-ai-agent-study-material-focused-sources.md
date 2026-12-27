@@ -41,6 +41,14 @@ Un tema rara vez cabe en una sesión. Ajuste el tema y las instrucciones a una p
 
 El mismo patrón sirve para la incorporación: primero los conceptos, después el paso difícil de configuración y al final los ejemplos. Cada sala en WordPress o Joomla — o cada actividad en Moodle — cubre una parte con su propio tema.
 
+```mermaid
+flowchart LR
+  A["Manual completo adjunto"] --> B["Respuestas vagas y costo mayor"]
+  C["Solo la parte necesaria adjunta"] --> D["Respuestas precisas"]
+  D --> E["Resumen de la sesión"]
+  E --> F["Siguiente parte, con el contexto conservado"]
+```
+
 ## Regla 3: deje que el resumen mantenga el contexto
 
 No necesita volver a adjuntar páginas anteriores para mantener la continuidad. El agente escribe un resumen estructurado tras cada sesión y la siguiente lo retoma de forma automática: en Moodle, active **Recordar el progreso del estudiante**; en salas por API, envíe el resumen como `previous_session_context`.

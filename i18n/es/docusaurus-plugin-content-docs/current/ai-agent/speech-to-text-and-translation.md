@@ -18,6 +18,15 @@ La plataforma Insights convierte una sala en vivo en una sesión con subtítulos
 | `translation` | Traduce los fragmentos finales de los subtítulos a cada idioma de destino seleccionado y traduce mensajes de chat a petición. | Texto de subtítulos traducido y mensajes de chat traducidos. |
 | `speech-synthesis` | Para cada idioma de destino autorizado, inicia un proceso TTS que lee los fragmentos de subtítulos traducidos. | Pistas de audio sintetizadas publicadas en la sala de plugNmeet. |
 
+```mermaid
+flowchart LR
+  A["Voz del participante"] --> B["Transcripción"]
+  B --> C["Subtítulos en vivo"]
+  B --> D["Traducción"]
+  D --> E["Subtítulos traducidos"]
+  D --> F["Traducción hablada"]
+```
+
 ### 1. `transcription`
 
 El servidor no captura el audio en el navegador. Entra en la sala como un participante `RoomAgent` oculto, se suscribe únicamente a las pistas de micrófono de los oradores que el moderador haya autorizado y envía ese audio al proveedor configurado.

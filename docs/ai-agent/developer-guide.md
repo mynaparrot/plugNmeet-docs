@@ -453,6 +453,16 @@ Continuity lets a returning learner or prospect pick up where they left off. The
 }
 ```
 
+```mermaid
+flowchart LR
+  A["Session ends"] --> B["Transcript and summary artifacts"]
+  B --> C["artifact_created webhook"]
+  C --> D["Backend fetches summary"]
+  D --> E["Build previous-session context"]
+  E --> F["Next room join"]
+  F --> G["Agent resumes"]
+```
+
 Room-level settings such as `session_mode` and `topic` stay in `ai_agent_features` at [`/room/create`](/docs/api/room/create). Only the learner's context travels with the join request.
 
 Per-user continuity works best with `OPEN_PER_USER` and `CONTROLLED_USERS`, where your backend knows the learner's identity. Use the `user_info.ex_user_id` field from the summary to match the learner to your own records. For the full artifact schemas, see [Summaries & Usage Artifacts](/docs/ai-agent/artifacts-and-billing).

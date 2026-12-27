@@ -26,6 +26,15 @@ Sin equipo de ML. Sin entrenar modelos. Usted aporta las páginas de la lección
 
 Solo ve la pizarra y el bloc. No mira la cámara. Detalles: [descripción general del Agente de IA](/docs/ai-agent/overview).
 
+```mermaid
+flowchart LR
+  A["Prepare el servidor y las claves"] --> B["Elija un modo de sala"]
+  B --> C["Adjunte solo la parte de la lección"]
+  C --> D["Inicie la sesión del tutor"]
+  D --> E["Lea el informe de dominio"]
+  E -.->|"¿Respuestas genéricas? Recorte la parte"| C
+```
+
 ## Antes de empezar (5 minutos)
 
 1. Servidor plugNmeet con IA de Insights activada (IA alojada o sus propias claves).

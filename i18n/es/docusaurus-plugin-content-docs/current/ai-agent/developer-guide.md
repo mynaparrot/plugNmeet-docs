@@ -453,6 +453,16 @@ La continuidad permite que un alumno que regresa retome donde lo dejó. El sigui
 }
 ```
 
+```mermaid
+flowchart LR
+  A["Termina la sesión"] --> B["Artefactos de transcripción y resumen"]
+  B --> C["Webhook artifact_created"]
+  C --> D["El backend obtiene el resumen"]
+  D --> E["Preparar el contexto de la sesión anterior"]
+  E --> F["Unión a la siguiente sala"]
+  F --> G["El agente continúa"]
+```
+
 Los ajustes de la sala, como `session_mode` y `topic`, siguen en `ai_agent_features` al llamar a [`/room/create`](/docs/api/room/create). Solo el contexto del alumno viaja con la solicitud de unión a la sala.
 
 La continuidad por usuario funciona mejor con `OPEN_PER_USER` y `CONTROLLED_USERS`, modos en los que su backend conoce la identidad del alumno. Utilice el campo `user_info.ex_user_id` del resumen para asociar al alumno con sus propios registros. Los esquemas completos están en [Resúmenes y artefactos de uso](/docs/ai-agent/artifacts-and-billing).

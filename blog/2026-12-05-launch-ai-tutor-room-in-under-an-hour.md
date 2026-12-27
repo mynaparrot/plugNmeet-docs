@@ -26,6 +26,15 @@ No ML team. No model training. You bring the lesson pages, plugNmeet brings the 
 
 It sees only the whiteboard and notepad. No webcam watching. Details: [AI Agent overview](/docs/ai-agent/overview).
 
+```mermaid
+flowchart LR
+  A["Prepare server and keys"] --> B["Pick a room mode"]
+  B --> C["Attach the focused lesson slice"]
+  C --> D["Launch the tutor session"]
+  D --> E["Read the mastery report"]
+  E -.->|"Too generic? Shrink the slice"| C
+```
+
 ## Before you start (5 minutes)
 
 1. plugNmeet server with Insights AI enabled (hosted AI or your own keys).

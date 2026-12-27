@@ -41,6 +41,14 @@ One topic rarely fits one session. Set the topic and instructions to one slice a
 
 The same pattern works for onboarding: concepts first, the hard configuration step alone, examples last. Each room in WordPress or Joomla — or each activity in Moodle — covers one slice with its own topic.
 
+```mermaid
+flowchart LR
+  A["Whole book attached"] --> B["Vague answers and higher cost"]
+  C["Focused slice attached"] --> D["Precise answers"]
+  D --> E["Session summary"]
+  E --> F["Next slice, with context carried over"]
+```
+
 ## Rule 3: let the summary carry the context
 
 You do not need to re-attach old pages to keep continuity. The agent writes a structured summary after every session, and the next session picks it up automatically — in Moodle, turn on **Remember student progress**; on API rooms, pass the summary as `previous_session_context`.

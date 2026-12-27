@@ -85,6 +85,18 @@ El resumen es asíncrono. Mientras la reunión está en curso no se genera nada 
 4. **El proceso de mantenimiento consulta el estado del trabajo.** Espera a que termine y después crea los artefactos.
 5. **La limpieza va al final.** Se elimina el archivo temporal subido al proveedor y también el archivo local `mixed_audio_<ts>.wav`. No se conserva ninguno de los dos.
 
+```mermaid
+flowchart LR
+  A["El moderador inicia la captura"] --> B["RoomAgent oculto mezcla el audio"]
+  B --> C["Termina la reunión o se detiene la captura"]
+  C --> D["Se cierra el flujo WAV"]
+  D --> E["Trabajo encolado en JetStream"]
+  E --> F["El proveedor genera el resumen"]
+  F --> G["Artefactos de resumen y uso"]
+  G --> H["Archivos temporales eliminados"]
+  F -.->|"Reintentar hasta 3 veces"| E
+```
+
 ## Artefactos, webhooks y obtención del resumen
 
 El resumen genera dos artefactos mediante el webhook [`artifact_created`](/docs/others/webhooks#artifact-created). Ambos se envían de forma forzada a la cola fiable de webhooks, así que un endpoint inaccesible durante un tiempo no los descarta sin aviso.

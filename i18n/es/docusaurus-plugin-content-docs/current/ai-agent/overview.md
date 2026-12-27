@@ -49,6 +49,16 @@ Cualquier persona que abra el enlace obtiene su propia sesión privada con la IA
 La enseñanza, las demostraciones y la incorporación usan las mismas tres formas. Empiece con el modo dirigido cuando quiera estar presente. Use el grupo fijo para una lista conocida de personas. Use el enlace de autoservicio cuando necesiten ayuda en cualquier momento.
 :::
 
+```mermaid
+flowchart LR
+  subgraph MAIN["Sala principal"]
+    A["El anfitrión o docente inicia la sesión"]
+  end
+  A -->|"Dirigido por el docente"| B["Sala privada de IA 1 a 1"]
+  A -->|"Grupo fijo"| C["Usuario autorizado inicia su sesión de IA"]
+  D["El visitante abre el enlace"] -->|"Autoservicio"| E["Sesión privada de IA"]
+```
+
 Su equipo técnico elige la forma al crear la sala. Consulte la [Guía para desarrolladores y API](/docs/ai-agent/developer-guide).
 
 ## Para qué puede usarlo

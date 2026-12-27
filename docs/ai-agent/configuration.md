@@ -480,6 +480,15 @@ The API key is handled as a secret from the moment it arrives:
 4. **Inherited by breakout rooms.** When a 1-on-1 child room starts, the provider configuration is copied to the child room with the same TTL, so the session can run without the parent room's key being sent again.
 5. **Removed with the room.** When the room's Redis data expires or the room ends, the key is gone.
 
+```mermaid
+flowchart LR
+  A["Room creation request"] --> B["Key stripped before broadcast"]
+  B --> C["Redis only, with TTL"]
+  C --> D["Breakout rooms inherit config"]
+  C --> E["Room ends or TTL expires"]
+  E --> F["Key removed"]
+```
+
 :::caution Rotate Keys After Room Use
 Treat any key sent through BYOK as exposed to your server's Redis. Use keys with spending limits, and rotate them if your Redis instance is shared or if you are unsure who can read it.
 :::

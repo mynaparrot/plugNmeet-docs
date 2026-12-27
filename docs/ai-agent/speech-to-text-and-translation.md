@@ -18,6 +18,15 @@ The Insights platform turns a live room into a captioned, searchable, multilingu
 | `translation` | Translates final caption chunks into each selected target language, and translates chat messages on demand. | Translated caption text and translated chat messages. |
 | `speech-synthesis` | For each allowed target language, spawns a TTS worker that speaks the translated caption chunks. | Synthesized audio tracks published into the plugNmeet room. |
 
+```mermaid
+flowchart LR
+  A["Participant speech"] --> B["Transcription"]
+  B --> C["Live captions"]
+  B --> D["Translation"]
+  D --> E["Translated captions"]
+  D --> F["Spoken translation"]
+```
+
 ### 1. `transcription`
 
 The server does not capture audio in the browser. It joins the room as a hidden `RoomAgent` participant, subscribes only to the microphone tracks of the speakers the moderator allowed, and forwards that audio to the configured provider.

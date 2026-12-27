@@ -477,6 +477,15 @@ La clave de API se trata como un secreto desde el momento en que llega:
 4. **La heredan las salas para grupos pequeños.** Cuando se inicia una sala secundaria 1 a 1, la configuración del proveedor se copia a esa sala con el mismo TTL, de modo que la sesión puede ejecutarse sin reenviar la clave de la sala principal.
 5. **Desaparece con la sala.** Cuando caducan los datos de Redis de la sala o la sala termina, la clave ya no existe.
 
+```mermaid
+flowchart LR
+  A["Solicitud de creación de la sala"] --> B["Clave eliminada antes de publicar"]
+  B --> C["Solo en Redis, con TTL"]
+  C --> D["Las salas de grupo heredan la configuración"]
+  C --> E["La sala termina o caduca el TTL"]
+  E --> F["Clave eliminada"]
+```
+
 :::caution Rote las claves después de usar la sala
 Considere cualquier clave enviada por BYOK como expuesta al Redis de su servidor. Use claves con límites de gasto y rótelas si su instancia de Redis es compartida o si no sabe con certeza quién puede leerla.
 :::

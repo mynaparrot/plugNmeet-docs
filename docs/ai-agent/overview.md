@@ -49,6 +49,16 @@ Anyone who opens the link gets their own private AI session right away, 24/7, wi
 Education, product demos, and onboarding all use the same three ways above. Start with teacher-led when you want to be present. Use a fixed group for a known list of people. Use a self-service link when people need help any time.
 :::
 
+```mermaid
+flowchart LR
+  subgraph MAIN["Main room"]
+    A["Host or teacher starts session"]
+  end
+  A -->|"Teacher-led"| B["Private 1-on-1 AI breakout"]
+  A -->|"Fixed group"| C["Allowed user starts own AI session"]
+  D["Visitor opens link"] -->|"Self-service"| E["Private AI session"]
+```
+
 Your technical team picks the way when the room is created. See the [Developer & API Guide](/docs/ai-agent/developer-guide).
 
 ## What You Can Use It For

@@ -85,6 +85,18 @@ Summarization is asynchronous. Nothing is generated while the meeting is running
 4. **The background janitor polls the job.** It waits for completion, then creates the artifacts.
 5. **Cleanup runs last.** The temporary file uploaded to the provider is deleted, and the local `mixed_audio_<ts>.wav` file is removed. Neither is kept.
 
+```mermaid
+flowchart LR
+  A["Moderator starts capture"] --> B["Hidden RoomAgent mixes audio"]
+  B --> C["Meeting ends or capture stops"]
+  C --> D["WAV stream closes"]
+  D --> E["JetStream job enqueued"]
+  E --> F["Provider summarizes"]
+  F --> G["Summary and usage artifacts"]
+  G --> H["Temporary files deleted"]
+  F -.->|"Retry up to 3 times"| E
+```
+
 ## Artifacts, Webhooks & Retrieval
 
 Summarization emits two artifacts through the [`artifact_created`](/docs/others/webhooks#artifact-created) webhook. Both are forced into the reliable webhook queue, so a temporarily unreachable endpoint does not silently drop them.
