@@ -102,7 +102,11 @@ $assets_path = $api_response['static_assets_path'] ?? $plugnmeet_server_url . '/
             // Opcional: Agregue cualquier otra configuración personalizada.
             // Ver: https://github.com/mynaparrot/plugNmeet-client/blob/main/src/assets/config_sample.js
             enableSimulcast: true,
-            enableDynacast: true
+            enableDynacast: true,
+
+            // Opcional: ID de una plantilla incluida en el cliente de plugNmeet
+            // (incluidas: "default", "media-room", "stage"). Consulte Plantillas.
+            // defaultTemplate: "default",
         };
     </script>
 </head>

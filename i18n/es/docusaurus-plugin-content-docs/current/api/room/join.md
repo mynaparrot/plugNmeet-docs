@@ -119,3 +119,13 @@ Para obtener una lista completa de los parámetros admitidos y sus descripciones
 ```
 https://Su-Dominio.com/conference/?access_token=<TOKEN_AQUÍ>&custom_design=%7B%22primary_color%22%3A%22%23004D90%22%2C%22secondary_color%22%3A%22%2324AEF7%22%7D
 ```
+
+## Plantilla
+
+Añada el parámetro `template` al enlace de acceso para elegir una [plantilla](/docs/developer-guide/templates): una distribución de sala y un conjunto de pantallas incluidos en el cliente de plugNmeet. Por ejemplo, `&template=stage`. Los IDs incluidos son `default`, `media-room` y `stage`; los IDs desconocidos usan `default`.
+
+**Nota:** Si la sala define una plantilla mediante [`template_features`](/docs/api/room/create#características-de-plantillas), esa configuración prevalece en la sala, especialmente cuando `lock_for_users` o `disable_runtime_change` están activados. El parámetro `template` se aplica a las pantallas previas a la entrada y a las salas sin una plantilla fijada. Consulte [cómo se determina la plantilla](/docs/developer-guide/templates#cómo-se-determina-la-plantilla).
+
+```
+https://Su-Dominio.com/conference/?access_token=<TOKEN_AQUÍ>&template=stage
+```

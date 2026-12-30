@@ -107,3 +107,8 @@ Si quisiera cambiar el tamaño de la fuente del título del encabezado, inspecci
 ```
 
 > **Nota:** Puede ser necesario usar `!important` para anular ciertos estilos predeterminados, especialmente las clases de utilidad.
+
+
+## Cuando la personalización del diseño no es suficiente: plantillas
+
+La personalización del diseño cambia la apariencia de la interfaz existente. Si necesita una distribución distinta para la sala o quiere reemplazar pantallas como la de acceso o la sala de espera, cree o seleccione una [plantilla de plugNmeet](/docs/developer-guide/templates). Las plantillas se compilan en el cliente de plugNmeet y se pueden seleccionar por sala; también puede usar la configuración `designCustomization` con ellas.

@@ -353,6 +353,7 @@ Estas acciones controlan la sesión general de la reunión.
 
 - En el menú de tres puntos (**superior derecha**), seleccione **Configuración**.
 - Aquí podrá cambiar el idioma, gestionar el ahorro de datos, alternar sonidos de notificación y configurar la retransmisión en directo.
+- Si el cliente incluye más de una plantilla, también puede cambiar aquí la **plantilla** de su propia vista. Como moderador, puede **sincronizarla** para aplicarla a toda la sala. Estas opciones no aparecen si la plantilla de la sala está bloqueada; consulte [Plantillas](/docs/developer-guide/templates#elegir-una-plantilla).
 
 ![app-settings.webp](/img/moderator/app-settings.webp)
 

@@ -10,6 +10,10 @@ sidebar_label: Design Customization
 
 This guide explains how to customize the look and feel of the plugNmeet user interface. You can achieve a fully branded, white-label experience by using a combination of simple configuration parameters and your own custom CSS.
 
+:::tip[Need a different arrangement, not just different colors?]
+Design customization restyles the standard interface. If you need a completely different arrangement of features — or custom screens such as your own join page or waiting room — use a [template](./templates). Templates are compiled into the plugNmeet client and can be selected per room, while everything on this page (`designCustomization`, `custom_css_url`, `custom_logo`) keeps working on top of any template.
+:::
+
 ## Method 1: Using `config.js` for Basic Customization
 
 For quick and easy branding, you can edit the `config.js` file located in the `dist/assets/` directory of the `plugNmeet-client` package.
@@ -107,3 +111,8 @@ If you wanted to change the font size of the header title, you would inspect the
 ```
 
 > **Note:** Using `!important` may be necessary to override certain default styles, especially utility classes.
+
+
+## When design customization isn't enough: templates
+
+Design customization changes the styling of the existing interface. If you need a different meeting-room arrangement or want to replace screens such as the join page or waiting room, build or select a [plugNmeet template](./templates). Templates are compiled into the plugNmeet client and can be selected per room; your `designCustomization` settings can still be used with them.

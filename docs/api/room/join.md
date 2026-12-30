@@ -119,3 +119,13 @@ For a full list of supported parameters and their descriptions, please refer to 
 ```
 https://Your-Domain.com/conference/?access_token=<TOKEN HERE>&custom_design=%7B%22primary_color%22%3A%22%23004D90%22%2C%22secondary_color%22%3A%22%24AEF7%22%7D
 ```
+
+## Template
+
+You can also add a `template` query parameter to the join link to select a [template](/docs/developer-guide/templates) (custom meeting arrangement and screens) compiled into the plugNmeet client, for example `&template=stage`. Built-in ids are `default`, `media-room`, and `stage`; unknown ids fall back to `default`.
+
+**Note:** A room template set at creation with [`template_features`](/docs/api/room/create#template-features) takes precedence inside the room — especially when `lock_for_users` or `disable_runtime_change` is set — while the `template` parameter applies to the pre-room screens and to rooms without a fixed template. See [how the template is resolved](/docs/developer-guide/templates#how-the-template-is-resolved).
+
+```
+https://Your-Domain.com/conference/?access_token=<TOKEN HERE>&template=stage
+```

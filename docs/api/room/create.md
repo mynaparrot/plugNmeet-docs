@@ -82,6 +82,7 @@ Once a session is over, the room is finalized, and all associated data (like cha
 | [insights_features](#insights-features)                              | object  | No       | AI-powered insights, transcription, and translation settings.                                          |
 | [sip_dial_in_features](#sip-dial-in-features)                        | object  | No       | SIP dial-in settings.                                                                                  |
 | [end_to_end_encryption_features](#end-to-end-encryption-e2ee-features) | object  | No       | End-to-End Encryption (E2EE) settings.                                                                 |
+| [template_features](#template-features)                              | object  | No       | Default template for the room and whether participants may switch templates during the session.        |
 
 ### Recording Features
 <details>
@@ -93,7 +94,6 @@ Once a session is over, the room is finalized, and all associated data (like cha
 | is_allow_cloud              | boolean | Yes      | Enable or disable cloud recording.                                                    |
 | is_allow_local              | boolean | Yes      | Enable or disable local recording.                                                    |
 | enable_auto_cloud_recording | boolean | No       | Automatically start cloud recording when a moderator or admin joins.                  |
-| only_record_admin_webcams   | boolean | No       | If `true`, only the webcams of admin users will be included in the recording.           |
 | [recorder_bot_options](#recorder-bot-options) | object | No | Advanced options for the recorder bot.                                        |
 
 </details>
@@ -335,6 +335,20 @@ Please refer to the server configuration guide and the [livekit/sip GitHub repos
 
 </details>
 
+### Template Features
+<details>
+<summary>View Details</summary>
+
+| Field                       | Type   | Required | Description                                                                                                                                                                                              |
+| --------------------------- | ------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| template_id                 | string | No       | ID of a template compiled into the plugNmeet client (built-ins: `default`, `media-room`, `stage`). The plugNmeet server does not validate the ID against the client bundle; an unknown ID falls back to `default`. If omitted or empty, the client decides (in-session selection, `?template=` URL parameter, then `config.js` `defaultTemplate`). See [Templates](/docs/developer-guide/templates). |
+| disable_runtime_change      | boolean| No       | If `true`, nobody can switch templates during the session: the in-meeting picker is hidden and the server rejects in-session template updates. Default: `false`.                                             |
+| lock_for_users              | boolean| No       | If `true`, participants cannot switch templates for themselves, but admins can still pick a template and sync it to everyone. Default: `false`.                                                              |
+
+See [Templates](/docs/developer-guide/templates) for how template selection and locking work.
+
+</details>
+
 ### Recorder Bot Options
 <details>
 <summary>View Details</summary>
@@ -343,6 +357,7 @@ Please refer to the server configuration guide and the [livekit/sip GitHub repos
 | ----------------------------- | ------ | -------- | ------------------------------------------------------------------------ |
 | enable_auto_close_chat_panel  | boolean| No       | If `true`, the chat panel will be closed automatically after a certain duration. |
 | duration_after_last_message   | number | No       | Duration in seconds. After this duration, the chat panel will be closed. |
+| template_id                   | string | No       | ID of a template compiled into the plugNmeet client to use for full-screen cloud recordings and RTMP broadcasts, independent of the template participants see. See [Recording with a template](/docs/developer-guide/templates#recording-with-a-template). |
 
 </details>
 
@@ -399,7 +414,6 @@ This feature is available only if the server configuration `client > copyright_c
         "is_allow_cloud": true,
         "is_allow_local": true,
         "enable_auto_cloud_recording": false,
-        "only_record_admin_webcams": false,
         "recorder_bot_options": {
           "enable_auto_close_chat_panel": true,
           "duration_after_last_message": 10
@@ -478,6 +492,11 @@ This feature is available only if the server configuration `client > copyright_c
       "end_to_end_encryption_features": {
         "is_enabled": false,
         "enabled_self_insert_encryption_key": false
+      },
+      "template_features": {
+        "template_id": "stage",
+        "disable_runtime_change": false,
+        "lock_for_users": false
       }
     },
     "default_lock_settings": {

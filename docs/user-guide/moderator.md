@@ -353,6 +353,7 @@ These actions control the overall meeting session.
 
 - Click the three-dot menu in the **top-right** corner and select **Settings**.
 - Here you can change the application language, manage data-saving preferences, toggle notification sounds, and manage Live Stream settings.
+- If more than one template is compiled into the client, you can also switch the meeting **template** here (your own view only), and as a moderator **sync** it so the template changes for everyone in the room. These options are hidden when the room template is locked — see [Templates](/docs/developer-guide/templates#choosing-a-template).
 
 ![app-settings.webp](/img/moderator/app-settings.webp)
 

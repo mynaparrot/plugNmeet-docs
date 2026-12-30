@@ -82,6 +82,7 @@ Una vez que una sesión ha concluido, la sala se da por finalizada y todos los d
 | [insights_features](#insights-features)                              | object  | No       | Configuraciones de análisis, transcripción y traducción impulsadas por IA.                                          |
 | [sip_dial_in_features](#características-de-acceso-telefónico-sip)                        | object  | No       | Configuración de llamadas SIP.                                                                                  |
 | [end_to_end_encryption_features](#características-de-cifrado-de-extremo-a-extremo-e2ee) | object  | No       | Configuraciones de Cifrado de Extremo a Extremo (E2EE).                                                                 |
+| [template_features](#características-de-plantillas) | object | No | Plantilla predeterminada de la sala y opciones para cambiarla durante la sesión. |
 
 ### Características de grabación
 <details>
@@ -93,7 +94,6 @@ Una vez que una sesión ha concluido, la sala se da por finalizada y todos los d
 | is_allow_cloud              | boolean | Sí       | Habilitar o deshabilitar la grabación en la nube.                                                    |
 | is_allow_local              | boolean | Sí       | Habilitar o deshabilitar la grabación local.                                                    |
 | enable_auto_cloud_recording | boolean | No       | Iniciar automáticamente la grabación en la nube cuando un moderador o administrador se una.                  |
-| only_record_admin_webcams   | boolean | No       | Si es `true`, solo se incluirán en la grabación las cámaras web de los usuarios administradores. |
 | [recorder_bot_options](#opciones-del-bot-grabador) | object | No | Opciones avanzadas para el bot grabador.                                        |
 
 </details>
@@ -339,6 +339,18 @@ Consulte la guía de configuración del servidor y el [repositorio de GitHub de 
 
 </details>
 
+### Características de plantillas
+<details>
+<summary>Ver Detalles</summary>
+
+| Campo | Tipo | Requerido | Descripción |
+| --- | --- | --- | --- |
+| template_id | string | No | ID de una plantilla incluida en el cliente de plugNmeet (`default`, `media-room` o `stage`). El servidor de plugNmeet no verifica si el ID existe en el cliente; si no se reconoce, se usa `default`. Si se omite o está vacío, el cliente determina la plantilla. Consulte la [guía de plantillas](/docs/developer-guide/templates). |
+| disable_runtime_change | boolean | No | Si es `true`, nadie puede cambiar la plantilla durante la sesión: se ocultan el selector y la opción de sincronización del moderador, y el servidor de plugNmeet rechaza las actualizaciones de plantilla durante la sesión. Predeterminado: `false`. |
+| lock_for_users | boolean | No | Si es `true`, los participantes no pueden elegir su propia plantilla, pero los administradores aún pueden elegir una y sincronizarla para todos. Predeterminado: `false`. |
+
+</details>
+
 ### Opciones del bot grabador
 <details>
 <summary>Ver Detalles</summary>
@@ -347,6 +359,7 @@ Consulte la guía de configuración del servidor y el [repositorio de GitHub de 
 | ----------------------------- | ------ | -------- | ------------------------------------------------------------------------ |
 | enable_auto_close_chat_panel  | boolean| No       | Si es `true`, el panel de chat se cerrará automáticamente después de una cierta duración. |
 | duration_after_last_message   | number | No       | Duración en segundos. Después de esta duración, el panel de chat se cerrará. |
+| template_id                   | string | No       | ID de una plantilla incluida en el cliente de plugNmeet para usar en grabaciones a pantalla completa y transmisiones RTMP, independientemente de la plantilla que ven los participantes. Consulte [Usar una plantilla para grabar](/docs/developer-guide/templates#usar-una-plantilla-para-grabar). |
 
 </details>
 
@@ -403,7 +416,6 @@ Esta característica solo está disponible si la configuración del servidor `cl
         "is_allow_cloud": true,
         "is_allow_local": true,
         "enable_auto_cloud_recording": false,
-        "only_record_admin_webcams": false,
         "recorder_bot_options": {
           "enable_auto_close_chat_panel": true,
           "duration_after_last_message": 10
@@ -482,6 +494,11 @@ Esta característica solo está disponible si la configuración del servidor `cl
       "end_to_end_encryption_features": {
         "is_enabled": false,
         "enabled_self_insert_encryption_key": false
+      },
+      "template_features": {
+        "template_id": "stage",
+        "disable_runtime_change": false,
+        "lock_for_users": false
       }
     },
     "default_lock_settings": {
