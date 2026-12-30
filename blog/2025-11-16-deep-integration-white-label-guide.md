@@ -145,7 +145,7 @@ h2.header-title {
 
 By combining the `getClientFiles` API with robust design customization, you elevate your application from a simple integration to a professional, white-labeled platform. You are no longer just embedding a tool; you are delivering a seamless experience that reinforces your brand and gives your users confidence.
 
-This is the power of an API-first platform. It provides the building blocks not just to create a feature, but to build a product that is truly your own.
+This is the power of an API-first platform. It provides the building blocks not just to create a feature, but to build a product that is truly your own. If you also want to rearrange the meeting client’s room blocks or replace its pre-room screens, see our [guide to custom video conferencing templates](/blog/custom-video-conferencing-ui-templates).
 
 ---
 **Ready to get started?**

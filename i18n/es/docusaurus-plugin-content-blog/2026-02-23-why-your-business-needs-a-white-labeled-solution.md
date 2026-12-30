@@ -48,7 +48,7 @@ Las plataformas genéricas ofrecen la misma configuración básica para todos. C
 *   **Para un taller interactivo:** Puede habilitar la pizarra, las salas de grupo pequeños y las encuestas para fomentar la colaboración.
 *   **Para una presentación formal:** Puede bloquear todos los controles de los participantes para asegurar que el enfoque permanezca en el orador.
 
-Poder diseñar la experiencia del usuario de forma programada le permite crear la herramienta adecuada para cada situación, algo que las plataformas genéricas normalmente no pueden igualar.
+Poder diseñar la experiencia del usuario de forma programada le permite crear la herramienta adecuada para cada situación, algo que las plataformas genéricas normalmente no pueden igualar. Si además desea adaptar la distribución de la sala y elegir qué bloques aparecen en la interfaz, consulte nuestra guía de [plantillas de videoconferencia personalizadas](/blog/custom-video-conferencing-ui-templates).
 
 
 ### 4. Convierte un centro de costos en una posible fuente de ingresos

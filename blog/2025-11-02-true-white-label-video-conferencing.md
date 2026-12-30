@@ -37,7 +37,7 @@ For example, you can:
 *   **Design a Virtual Classroom:** Enable the whiteboard, polls, and breakout rooms, while disabling features like screen sharing for students.
 *   **Host a Webinar:** Give all power to the moderator and disable chat and microphone access for attendees by default.
 
-This API-driven approach means you can use the exact same client to power wildly different products and experiences, all controlled from your backend.
+This API-driven approach means you can use the exact same client to power wildly different products and experiences, all controlled from your backend. Room settings define which capabilities are allowed; to customize how the client arranges and presents its interface, see our [guide to custom video conferencing templates](/blog/custom-video-conferencing-ui-templates).
 
 ## Level 3: Deep Styling (The Custom CSS URL)
 

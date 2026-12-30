@@ -48,7 +48,7 @@ Generic platforms offer a one-size-fits-all approach. A white-label, API-first p
 *   **For an interactive workshop:** You can enable the whiteboard, breakout rooms, and polling to foster collaboration.
 *   **For a formal presentation:** You can lock down all participant controls to ensure the focus remains on the speaker.
 
-This ability to programmatically define the user journey means you can deliver the perfect, purpose-built tool for every interaction, which is a level of service generic platforms can't match.
+This ability to programmatically define the user journey means you can deliver the perfect, purpose-built tool for every interaction, which is a level of service generic platforms can't match. For developers who also want to shape the in-room layout and choose which interface blocks appear, see our guide to [custom video conferencing templates](/blog/custom-video-conferencing-ui-templates).
 
 ### 4. It Turns a Cost Center into a Potential Revenue Stream
 
