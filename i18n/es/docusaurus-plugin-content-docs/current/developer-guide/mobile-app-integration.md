@@ -32,7 +32,28 @@ El núcleo del modelo híbrido es representar a un único usuario lógico con do
 
 El cliente web renderiza la interfaz de usuario y se suscribe a todos los flujos multimedia, mientras que la aplicación nativa se conecta por separado para publicar su propio contenido multimedia. El cliente web reconoce que las pistas de una identidad `*-native` que coinciden con su propio `userID` deben tratarse como medios locales, mostrándolos en el mosaico de la interfaz de usuario correcto sin eco. Esto permite que la interfaz de usuario web actual funcione con cambios mínimos.
 
-![Arquitectura de Integración Híbrida](/img/hybrid-architecture.png)
+```mermaid
+flowchart TD
+  backend["Su backend"]
+  server["Servidor de plugNmeet"]
+  room["Sala de LiveKit"]
+
+  subgraph device["Dispositivo del usuario"]
+    webview["WebView<br/>cliente web de plugNmeet<br/>identidad: [userID]"]
+    native["Aplicación nativa<br/>SDK nativo de LiveKit<br/>identidad: [userID]-native"]
+  end
+
+  backend -->|"getJoinToken<br/>client_type = HYBRID_WEB"| server
+  backend -->|"access_token (JWT)"| native
+  native -->|"carga el cliente web<br/>URL alojada o shell HTML propio"| webview
+  webview -->|"POST /api/verifyToken"| server
+  server -->|"token de solo suscripción +<br/>token de solo publicación"| webview
+  webview -->|"INITIALIZE_NATIVE_PUBLISHER<br/>livekitUrl, token,<br/>nativeUserId, e2ee?"| native
+  webview -->|"se suscribe a todas las pistas"| room
+  native -->|"publica micrófono, cámara<br/>y pantalla"| room
+  webview -.->|"PUBLISH / MUTE /<br/>UNPUBLISH_NATIVE_MEDIA"| native
+  native -.->|"NATIVE_TRACK_PUBLISHED /<br/>NATIVE_MEDIA_STATUS"| webview
+```
 
 ## Flujo de trabajo de extremo a extremo
 

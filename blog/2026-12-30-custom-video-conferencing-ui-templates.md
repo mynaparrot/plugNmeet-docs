@@ -30,21 +30,21 @@ That makes feature curation a first-class design choice. A focused room can incl
 The built-in `default` template provides the standard plugNmeet meeting room and serves as the fallback for screens another template does not provide.
 
 <figure>
-  <img src="/img/blog/default_template_room.png" alt="The classic plugNmeet meeting room with participant videos and familiar meeting controls" />
+  <img src="/img/templates/default_template_room.webp" alt="The classic plugNmeet meeting room with participant videos and familiar meeting controls" />
   <figcaption>Default — the classic plugNmeet meeting room.</figcaption>
 </figure>
 
 The built-in `media-room` template is a more curated composition: it arranges webcams, active speakers, screen sharing, chat, and participants around a compact control rail, without adding Whiteboard or Polls blocks to its room composition. A custom template can be narrower still.
 
 <figure>
-  <img src="/img/blog/media-room_template_room.png" alt="The plugNmeet media-room template with a media stage and compact control rail" />
+  <img src="/img/templates/media-room_template_room.webp" alt="The plugNmeet media-room template with a media stage and compact control rail" />
   <figcaption>Media Room — a media-focused composition with panels and a compact rail.</figcaption>
 </figure>
 
 The `stage` template takes a presentation-first approach, with its own bottom control console and a room composition that looks distinctly different from the standard meeting room.
 
 <figure>
-  <img src="/img/blog/stage_template_room.png" alt="The plugNmeet stage template with a presentation-style room and dedicated bottom control console" />
+  <img src="/img/templates/stage_template_room.webp" alt="The plugNmeet stage template with a presentation-style room and dedicated bottom control console" />
   <figcaption>Stage — a presentation-style room with its own bottom control console.</figcaption>
 </figure>
 
@@ -55,12 +55,12 @@ Create a folder under `src/templates/` and define the template. The room screen 
 The built-in templates also show how screens can be reused: `media-room` uses the `default` pre-room screens, while `stage` supplies its own loading, error, landing, and waiting screens. These landing screenshots show the difference without repeating the shared `media-room` screen.
 
 <figure>
-  <img src="/img/blog/default_template_landing.png" alt="The default plugNmeet landing screen for checking devices before joining a room" />
+  <img src="/img/templates/default_template_landing.webp" alt="The default plugNmeet landing screen for checking devices before joining a room" />
   <figcaption>Default landing — also used by Media Room.</figcaption>
 </figure>
 
 <figure>
-  <img src="/img/blog/stage_template_landing.png" alt="The stage template's custom plugNmeet landing screen before entering a meeting" />
+  <img src="/img/templates/stage_template_landing.webp" alt="The stage template's custom plugNmeet landing screen before entering a meeting" />
   <figcaption>Stage landing — a template-specific pre-room experience.</figcaption>
 </figure>
 

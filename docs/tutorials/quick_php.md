@@ -12,7 +12,21 @@ This tutorial provides a complete, step-by-step example of how to use the `plugN
 
 The logic follows a common workflow: check if a room exists, create it if it doesn't, and then generate a URL for a user to join.
 
-<img src="/img/tutorials/quick_join_flow.png" width="400" alt="Quick Join Logic Flow" loading="lazy"/>
+```mermaid
+flowchart TD
+    Start([Start]) --> Active{Room already active?}
+    Active -- Yes --> Token[Generate join token]
+    Active -- No --> Create[Create room]
+    Create --> Token
+    Token --> Join([Redirect user to meeting])
+
+    classDef terminal fill:#e8f4fd,stroke:#1684c4,color:#12344a,stroke-width:2px
+    classDef decision fill:#fff4d6,stroke:#d69e00,color:#4d3900,stroke-width:2px
+    classDef action fill:#f2f7fb,stroke:#6f8da5,color:#17324d
+    class Start,Join terminal
+    class Active decision
+    class Token,Create action
+```
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Desarrolle Su Propia Aplicación de Video Móvil con la Integración Híbrida de plugNmeet"
+slug: build-custom-video-conference-app
 authors: [jibon, simon]
 tags: [videoconferencia, aplicacion-móvil, sdk, autoalojado, código-abierto, webrtc, marca-blanca, ios, android, flutter, react-native]
 description: "Aprende a crear una aplicación de videoconferencia autoalojada y de marca blanca para iOS, Android o escritorio utilizando la integración híbrida de plugNmeet. Obtén el poder de los medios nativos y la simplicidad de nuestra interfaz web."
@@ -34,7 +35,28 @@ La idea central es simple pero potente: un usuario lógico está representado po
 *   El **participante web** se ejecuta en un WebView dentro de su aplicación. Gestiona toda la interfaz de usuario y se suscribe a todos los flujos de medios de otros usuarios.
 *   El **participante nativo** se ejecuta en el código de su aplicación nativa. Su único trabajo es capturar y publicar la cámara, el micrófono y la pantalla compartida del propio usuario utilizando las APIs nativas.
 
-![Hybrid Integration Architecture](/img/hybrid-architecture.png)
+```mermaid
+flowchart TD
+  backend["Su backend"]
+  server["Servidor de plugNmeet"]
+  room["Sala de LiveKit"]
+
+  subgraph device["Dispositivo del usuario"]
+    webview["WebView<br/>cliente web de plugNmeet<br/>identidad: [userID]"]
+    native["Aplicación nativa<br/>SDK nativo de LiveKit<br/>identidad: [userID]-native"]
+  end
+
+  backend -->|"getJoinToken<br/>client_type = HYBRID_WEB"| server
+  backend -->|"access_token (JWT)"| native
+  native -->|"carga el cliente web<br/>URL alojada o shell HTML propio"| webview
+  webview -->|"POST /api/verifyToken"| server
+  server -->|"token de solo suscripción +<br/>token de solo publicación"| webview
+  webview -->|"INITIALIZE_NATIVE_PUBLISHER<br/>livekitUrl, token,<br/>nativeUserId, e2ee?"| native
+  webview -->|"se suscribe a todas las pistas"| room
+  native -->|"publica micrófono, cámara<br/>y pantalla"| room
+  webview -.->|"PUBLISH / MUTE /<br/>UNPUBLISH_NATIVE_MEDIA"| native
+  native -.->|"NATIVE_TRACK_PUBLISHED /<br/>NATIVE_MEDIA_STATUS"| webview
+```
 
 Un "puente" de comunicación ligero permite que la interfaz de usuario web y el código nativo se comuniquen sin problemas. Cuando un usuario toca el botón "Silenciar" en la interfaz web, se envía un mensaje a través del puente, indicando a su código nativo que silencie el micrófono. Esta arquitectura proporciona una experiencia de usuario fluida mientras te da los beneficios de rendimiento del código nativo.
 

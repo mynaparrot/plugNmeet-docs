@@ -36,6 +36,21 @@ Ambas opciones se pueden combinar: `designCustomization` sigue funcionando con c
 
 Consulte en [GitHub el código de las plantillas incluidas y del SDK](https://github.com/mynaparrot/plugNmeet-client/tree/main/src/templates) para ver cómo se construyen antes de crear la suya.
 
+<figure>
+  <img src="/img/templates/default_template_room.webp" alt="La plantilla default con la interfaz estándar de una sala de reuniones" />
+  <figcaption>Default — la sala de reuniones estándar de plugNmeet.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/templates/media-room_template_room.webp" alt="La plantilla media-room con cámaras, chat, participantes y una barra compacta de controles" />
+  <figcaption>Media Room — una sala centrada en los medios, con paneles de chat y participantes.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/templates/stage_template_room.webp" alt="La plantilla stage con una sala de presentación y una consola de controles inferior" />
+  <figcaption>Stage — una sala de presentación con su propia consola de controles inferior.</figcaption>
+</figure>
+
 Pruebe una plantilla incluida añadiendo el parámetro `template` al enlace de acceso, por ejemplo `?access_token=<TOKEN>&template=stage`. Consulte [Unirse a una sala](/docs/api/room/join#plantilla) para más información sobre el enlace.
 
 ## Elegir una plantilla
@@ -142,6 +157,18 @@ Puede reemplazar pantallas sin volver a implementar la lógica para unirse. El S
 - `useE2EEKeyController()`: envío y validación de la clave E2EE.
 
 La plantilla `stage` es un ejemplo funcional: sus pantallas de acceso y espera se crean con estos controladores y componentes compartidos como `DevicePanel` y `QueuePanel` de `sdk/landing`. Puede adaptar esas pantallas sin reimplementar el flujo para unirse, las reglas de acceso, la aprobación de la sala de espera ni la selección de dispositivos.
+
+Estas capturas muestran cómo una plantilla puede reemplazar solo la pantalla de acceso y conservar el mismo flujo principal:
+
+<figure>
+  <img src="/img/templates/default_template_landing.webp" alt="Pantalla de acceso de la plantilla default con la configuración de dispositivos" />
+  <figcaption>Default — la pantalla de acceso estándar, también utilizada por la plantilla media-room.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/templates/stage_template_landing.webp" alt="Pantalla de acceso personalizada de stage con un diseño de presentación propio" />
+  <figcaption>Stage — una pantalla de acceso personalizada que conserva el flujo principal de dispositivos y entrada.</figcaption>
+</figure>
 
 ### 4. Aplicar estilos
 

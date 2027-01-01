@@ -1,5 +1,6 @@
 ---
 title: "Build Your Own Mobile Video App with plugNmeet's Hybrid Integration"
+slug: build-custom-video-conference-app
 authors: [jibon, simon]
 tags: [video-conferencing, mobile-app, sdk, self-hosted, open-source, webrtc, white-label, ios, android, flutter, react-native]
 description: "Learn to build a self-hosted, white-label video conference app for iOS, Android, or desktop using plugNmeet's hybrid integration. Get the power of native media and the simplicity of our web UI."
@@ -34,7 +35,28 @@ The core idea is simple yet powerful: one logical user is represented by two par
 *   The **web participant** runs in a WebView inside your app. It handles the entire user interface and subscribes to all media streams from other users.
 *   The **native participant** runs in your native app code. Its only job is to capture and publish the user's own camera, microphone, and screen share using native APIs.
 
-![Hybrid Integration Architecture](/img/hybrid-architecture.png)
+```mermaid
+flowchart TD
+  backend["Your backend"]
+  server["plugNmeet server"]
+  room["LiveKit room"]
+
+  subgraph device["User device"]
+    webview["WebView<br/>plugNmeet web client<br/>identity: [userID]"]
+    native["Native app<br/>LiveKit native SDK<br/>identity: [userID]-native"]
+  end
+
+  backend -->|"getJoinToken<br/>client_type = HYBRID_WEB"| server
+  backend -->|"access_token (JWT)"| native
+  native -->|"load web client<br/>hosted URL or custom HTML shell"| webview
+  webview -->|"POST /api/verifyToken"| server
+  server -->|"subscribe-only +<br/>publish-only tokens"| webview
+  webview -->|"INITIALIZE_NATIVE_PUBLISHER<br/>livekitUrl, token,<br/>nativeUserId, e2ee?"| native
+  webview -->|"subscribe to all tracks"| room
+  native -->|"publish mic, camera,<br/>screen share"| room
+  webview -.->|"PUBLISH / MUTE /<br/>UNPUBLISH_NATIVE_MEDIA"| native
+  native -.->|"NATIVE_TRACK_PUBLISHED /<br/>NATIVE_MEDIA_STATUS"| webview
+```
 
 A lightweight communication "bridge" allows the web UI and the native code to communicate seamlessly. When a user taps the "Mute" button in the web interface, a message is sent across the bridge, telling your native code to mute the microphone. This architecture provides a seamless user experience while giving you the performance benefits of native code.
 

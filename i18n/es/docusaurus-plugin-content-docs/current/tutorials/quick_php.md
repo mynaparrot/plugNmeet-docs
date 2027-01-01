@@ -12,7 +12,21 @@ Este tutorial proporciona un ejemplo completo y paso a paso de cómo utilizar la
 
 La lógica sigue un flujo de trabajo común: verificar si una sala ya existe, crearla si no es así, y luego generar una URL para que un usuario pueda unirse.
 
-<img src="/img/tutorials/quick_join_flow.png" width="400" alt="Flujo lógico de unión rápida" loading="lazy"/>
+```mermaid
+flowchart TD
+    Inicio([Inicio]) --> Activa{¿La sala ya está activa?}
+    Activa -- Sí --> Token[Generar token de acceso]
+    Activa -- No --> Crear[Crear la sala]
+    Crear --> Token
+    Token --> Unirse([Redirigir a la reunión])
+
+    classDef terminal fill:#e8f4fd,stroke:#1684c4,color:#12344a,stroke-width:2px
+    classDef decision fill:#fff4d6,stroke:#d69e00,color:#4d3900,stroke-width:2px
+    classDef action fill:#f2f7fb,stroke:#6f8da5,color:#17324d
+    class Inicio,Unirse terminal
+    class Activa decision
+    class Token,Crear action
+```
 
 ---
 

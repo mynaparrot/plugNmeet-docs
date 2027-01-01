@@ -36,6 +36,21 @@ The two combine: `designCustomization` continues to work on top of any template.
 
 Browse the built-in templates and the SDK they are built with in the [plugNmeet client source on GitHub](https://github.com/mynaparrot/plugNmeet-client/tree/main/src/templates) — the fastest way to see how a real template is put together before writing your own.
 
+<figure>
+  <img src="/img/templates/default_template_room.webp" alt="The default plugNmeet template showing the standard meeting room interface" />
+  <figcaption>Default — the standard plugNmeet meeting room.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/templates/media-room_template_room.webp" alt="The media-room template with webcams, chat, participants, and a compact control rail" />
+  <figcaption>Media Room — a media-focused room with chat and participant panels.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/templates/stage_template_room.webp" alt="The stage template showing a presentation-style meeting room with a bottom control console" />
+  <figcaption>Stage — a presentation-style room with its own bottom control console.</figcaption>
+</figure>
+
 Try a built-in template immediately by adding `template` to the join link — for example `?access_token=<TOKEN>&template=stage`. See [Join Room](/docs/api/room/join#template) for how the join link is built.
 
 ## Choosing a template
@@ -142,6 +157,18 @@ Screens are fully replaceable without re-implementing any join logic. The SDK ex
 - `useE2EEKeyController()` — E2EE key submission and validation.
 
 The built-in `stage` template is a working reference: its landing and waiting screens are small components built on these controllers plus the shared `DevicePanel`/`QueuePanel` pieces from `sdk/landing`. Copy one, restyle it, and the join flow — including landing-skip rules, waiting-room approval, and device handling — keeps working unchanged.
+
+These screenshots show how a template can replace just the join screen while retaining the same core flow:
+
+<figure>
+  <img src="/img/templates/default_template_landing.webp" alt="The default template's join screen with device setup before entering a meeting" />
+  <figcaption>Default — the standard join screen, also used by the media-room template.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/templates/stage_template_landing.webp" alt="The stage template's custom join screen with a distinct presentation-style design" />
+  <figcaption>Stage — a custom join screen using the same core device and join flow.</figcaption>
+</figure>
 
 ### 4. Style it
 

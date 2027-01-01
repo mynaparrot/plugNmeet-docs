@@ -32,7 +32,28 @@ The core of the hybrid model is representing a single logical user with two part
 
 The web client renders the UI and subscribes to all media streams, while the native app connects separately to publish its own media. The web client recognizes that tracks from a `*-native` identity matching its own `userID` should be treated as local media, displaying them in the correct UI tile without echo. This allows the existing web UI to function with minimal changes.
 
-![Hybrid Integration Architecture](/img/hybrid-architecture.png)
+```mermaid
+flowchart TD
+  backend["Your backend"]
+  server["plugNmeet server"]
+  room["LiveKit room"]
+
+  subgraph device["User device"]
+    webview["WebView<br/>plugNmeet web client<br/>identity: [userID]"]
+    native["Native app<br/>LiveKit native SDK<br/>identity: [userID]-native"]
+  end
+
+  backend -->|"getJoinToken<br/>client_type = HYBRID_WEB"| server
+  backend -->|"access_token (JWT)"| native
+  native -->|"load web client<br/>hosted URL or custom HTML shell"| webview
+  webview -->|"POST /api/verifyToken"| server
+  server -->|"subscribe-only +<br/>publish-only tokens"| webview
+  webview -->|"INITIALIZE_NATIVE_PUBLISHER<br/>livekitUrl, token,<br/>nativeUserId, e2ee?"| native
+  webview -->|"subscribe to all tracks"| room
+  native -->|"publish mic, camera,<br/>screen share"| room
+  webview -.->|"PUBLISH / MUTE /<br/>UNPUBLISH_NATIVE_MEDIA"| native
+  native -.->|"NATIVE_TRACK_PUBLISHED /<br/>NATIVE_MEDIA_STATUS"| webview
+```
 
 ## End-to-End Workflow
 

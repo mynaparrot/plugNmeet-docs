@@ -30,21 +30,21 @@ De este modo, seleccionar las funciones visibles pasa a formar parte del diseño
 La plantilla integrada `default` presenta la sala estándar de plugNmeet y sirve como alternativa predeterminada para las pantallas que otra plantilla no proporciona.
 
 <figure>
-  <img src="/img/blog/default_template_room.png" alt="Sala clásica de plugNmeet con videos de participantes y controles habituales de reunión" />
+  <img src="/img/templates/default_template_room.webp" alt="Sala clásica de plugNmeet con videos de participantes y controles habituales de reunión" />
   <figcaption>Default — la sala clásica de reuniones de plugNmeet.</figcaption>
 </figure>
 
 La plantilla integrada `media-room` ofrece una composición más selectiva: organiza las cámaras, los participantes activos, la pantalla compartida, el chat y la lista de participantes alrededor de una barra de controles compacta, sin añadir los bloques de Pizarra ni Encuestas a la composición de la sala. Una plantilla propia puede ser aún más sencilla.
 
 <figure>
-  <img src="/img/blog/media-room_template_room.png" alt="Plantilla media-room de plugNmeet con un escenario multimedia y una barra compacta de controles" />
+  <img src="/img/templates/media-room_template_room.webp" alt="Plantilla media-room de plugNmeet con un escenario multimedia y una barra compacta de controles" />
   <figcaption>Media Room — una composición centrada en los medios, con paneles y una barra compacta de controles.</figcaption>
 </figure>
 
 La plantilla `stage` adopta un enfoque centrado en las presentaciones: incorpora su propia consola de controles inferior y una composición muy distinta de la sala estándar.
 
 <figure>
-  <img src="/img/blog/stage_template_room.png" alt="Plantilla stage de plugNmeet con una sala para presentaciones y una consola de controles inferior" />
+  <img src="/img/templates/stage_template_room.webp" alt="Plantilla stage de plugNmeet con una sala para presentaciones y una consola de controles inferior" />
   <figcaption>Stage — una sala para presentaciones con su propia consola de controles inferior.</figcaption>
 </figure>
 
@@ -55,12 +55,12 @@ Cree una carpeta en `src/templates/` y defina la plantilla. La pantalla de la sa
 Las plantillas integradas también muestran cómo se pueden reutilizar las pantallas: `media-room` utiliza las pantallas previas de `default`, mientras que `stage` incluye pantallas propias de carga, error, acceso y espera. Estas capturas muestran la diferencia sin repetir la pantalla que comparten `default` y `media-room`.
 
 <figure>
-  <img src="/img/blog/default_template_landing.png" alt="Pantalla de acceso predeterminada de plugNmeet para comprobar los dispositivos antes de entrar a una sala" />
+  <img src="/img/templates/default_template_landing.webp" alt="Pantalla de acceso predeterminada de plugNmeet para comprobar los dispositivos antes de entrar a una sala" />
   <figcaption>Pantalla de acceso de Default — también utilizada por Media Room.</figcaption>
 </figure>
 
 <figure>
-  <img src="/img/blog/stage_template_landing.png" alt="Pantalla de acceso personalizada de la plantilla stage antes de entrar a una reunión" />
+  <img src="/img/templates/stage_template_landing.webp" alt="Pantalla de acceso personalizada de la plantilla stage antes de entrar a una reunión" />
   <figcaption>Pantalla de acceso de Stage — una experiencia propia antes de la reunión.</figcaption>
 </figure>
 
